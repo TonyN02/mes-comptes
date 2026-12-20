@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Mes comptes">
 <style>
 :root{
-  --bg:#F3F0E8; --bg2:#ECE8DE; --card:#FFFFFF; --card2:#F6F3EC; --line:rgba(23,25,35,.08);
+  --bg:#F3F0E8; --bg2:#ECE8DE; --card:#FFFFFF; --card2:#F6F3EC; --line:rgba(var(--n),.08);
   --txt:#15171C; --mut:#6B6F7B; --dim:#A3A6AE; --ink:#15171C;
   --green:#1E9E6A; --red:#E0533D; --blue:#2F5BEA; --amber:#E8A33D; --violet:#7A5AF8; --pink:#D9558C; --orange:#EE7B3A;
   --r:24px; --sh:0 1px 2px rgba(23,25,35,.04),0 8px 24px rgba(23,25,35,.06);
@@ -36,7 +36,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;fl
 .brand p{font-size:12.5px;color:var(--mut);margin-top:2px}
 .nav{display:flex;align-items:center;gap:8px}
 .btn{border:1px solid var(--line);background:var(--card);color:var(--txt);height:42px;min-width:42px;border-radius:13px;font:600 14px inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;transition:.2s}
-.btn:hover{background:var(--card2);border-color:rgba(23,25,35,.14)}
+.btn:hover{background:var(--card2);border-color:rgba(var(--n),.14)}
 .btn.icon{padding:0}
 .btn.primary{background:linear-gradient(135deg,#3DDC97,#2BB4A0);border:0;color:#062218;box-shadow:0 8px 24px rgba(61,220,151,.25)}
 .btn.primary:hover{filter:brightness(1.08)}
@@ -52,7 +52,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;fl
 .range .lbl{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:10px}
 .range .lbl span{color:var(--mut);font-weight:600}
 .dual{position:relative;height:28px}
-.dual .trk{position:absolute;left:0;right:0;top:12px;height:5px;border-radius:5px;background:rgba(23,25,35,.08)}
+.dual .trk{position:absolute;left:0;right:0;top:12px;height:5px;border-radius:5px;background:rgba(var(--n),.08)}
 .dual .sel{position:absolute;top:12px;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--blue),var(--violet))}
 .dual input{position:absolute;left:0;width:100%;top:0;height:28px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
 .dual input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--blue);box-shadow:0 4px 14px rgba(91,140,255,.5);cursor:grab}
@@ -77,7 +77,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;fl
 .banner{margin:14px 0 4px;padding:12px 16px;border-radius:14px;background:rgba(255,200,87,.09);border:1px solid rgba(255,200,87,.28);color:#FFD98A;font-size:13px;display:flex;gap:10px;align-items:center}
 /* grid */
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:18px}
-.card{background:linear-gradient(180deg,rgba(23,25,35,.035),rgba(23,25,35,.01)),var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative;overflow:hidden;opacity:0;transform:translateY(10px);animation:in .6s cubic-bezier(.2,.8,.2,1) forwards}
+.card{background:linear-gradient(180deg,rgba(var(--n),.035),rgba(var(--n),.01)),var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative;overflow:hidden;opacity:0;transform:translateY(10px);animation:in .6s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes in{to{opacity:1;transform:none}}
 .s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
 .ct{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:10px}
@@ -102,7 +102,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;fl
 .stat .k{font-size:12.5px;color:var(--mut);font-weight:600;display:flex;align-items:center;gap:8px}
 .stat .k i{width:9px;height:9px;border-radius:3px;display:inline-block}
 .stat .v{white-space:nowrap;font-size:clamp(22px,2.1vw,30px);font-weight:800;letter-spacing:-.03em;margin:8px 0 14px}
-.split{height:10px;border-radius:999px;background:rgba(23,25,35,.06);overflow:hidden;display:flex}
+.split{height:10px;border-radius:999px;background:rgba(var(--n),.06);overflow:hidden;display:flex}
 .split i{display:block;height:100%;transition:width 1.2s cubic-bezier(.2,.8,.2,1);width:0}
 .leg{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--mut)}
 .leg b{color:var(--txt);font-weight:700}
@@ -112,7 +112,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;fl
 .donut{display:flex;gap:22px;align-items:center}
 .dlist{flex:1;display:flex;flex-direction:column;gap:9px;min-width:0}
 .drow{display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;padding:6px 8px;border-radius:10px;transition:.15s}
-.drow:hover,.drow.hl{background:rgba(23,25,35,.05)}
+.drow:hover,.drow.hl{background:rgba(var(--n),.05)}
 .drow i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}
 .drow .n{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .drow .a{font-weight:700}
@@ -120,21 +120,21 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;fl
 /* categories */
 .cats{display:flex;flex-direction:column;gap:4px;max-height:470px;overflow:auto;padding-right:4px;scrollbar-width:thin}
 .cat{padding:10px 10px;border-radius:12px;transition:.15s}
-.cat:hover{background:rgba(23,25,35,.035)}
+.cat:hover{background:rgba(var(--n),.035)}
 .cat .top{display:flex;align-items:center;gap:10px;font-size:13.5px;margin-bottom:8px}
 .cat .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
 .cat .nm{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cat .am{font-weight:700}
 .cat .am small{color:var(--mut);font-weight:500}
 .cat .rs{font-size:11.5px;font-weight:700;min-width:96px;text-align:right}
-.bar{height:7px;border-radius:999px;background:rgba(23,25,35,.06);overflow:hidden;position:relative}
+.bar{height:7px;border-radius:999px;background:rgba(var(--n),.06);overflow:hidden;position:relative}
 .bar i{display:block;height:100%;border-radius:999px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
 .tabs{display:flex;gap:4px;background:var(--bg2);padding:4px;border-radius:12px;border:1px solid var(--line)}
 .tabs button{border:0;background:transparent;color:var(--mut);font:600 12px inherit;font-family:inherit;padding:6px 10px;border-radius:9px;cursor:pointer}
 .tabs button.on{background:var(--card2);color:var(--txt)}
 /* timeline */
 .tl{position:relative;height:170px;margin:6px 4px 0}
-.axis{position:absolute;left:0;right:0;top:84px;height:2px;background:rgba(23,25,35,.08);border-radius:2px}
+.axis{position:absolute;left:0;right:0;top:84px;height:2px;background:rgba(var(--n),.08);border-radius:2px}
 .axis .done{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--blue),var(--violet));border-radius:2px;transition:width 1.2s}
 .tick{position:absolute;top:92px;font-size:10px;color:var(--dim);transform:translateX(-50%)}
 .today{position:absolute;top:70px;width:2px;height:30px;background:#fff;border-radius:2px;box-shadow:0 0 12px #fff;transform:translateX(-50%)}
@@ -147,7 +147,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;fl
 .ev .t{font-size:10.5px;font-weight:700;white-space:nowrap;padding:3px 7px;border-radius:7px;background:var(--card2);border:1px solid var(--line);color:var(--txt)}
 .ev.l0 .d{margin-top:16px}.ev.l1 .t{margin-top:0}
 .flist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:16px}
-.fx{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(23,25,35,.025);border:1px solid var(--line);font-size:12.5px}
+.fx{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(var(--n),.025);border:1px solid var(--line);font-size:12.5px}
 .fx .st{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:800;flex:0 0 auto}
 .fx .n{flex:1;min-width:0}
 .fx .n b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -160,17 +160,17 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;fl
 .gchips{display:flex;gap:6px;flex-wrap:wrap}
 .gchip{border:1px solid var(--line);background:transparent;color:var(--mut);padding:7px 11px;border-radius:10px;font:600 12px inherit;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:6px}
 .gchip i{width:8px;height:8px;border-radius:50%}
-.gchip.on{background:var(--card2);color:var(--txt);border-color:rgba(23,25,35,.18)}
+.gchip.on{background:var(--card2);color:var(--txt);border-color:rgba(var(--n),.18)}
 .day{font-size:11.5px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:18px 4px 6px;display:flex;justify-content:space-between}
 .op{display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:12px;transition:.15s}
-.op:hover{background:rgba(23,25,35,.035)}
+.op:hover{background:rgba(var(--n),.035)}
 .op .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:14px;flex:0 0 auto}
 .op .n{flex:1;min-width:0}
 .op .n b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .op .n small{font-size:11.5px;color:var(--mut)}
 .op .a{font-weight:700;font-size:14px;white-space:nowrap}
 .op.hb{opacity:.5}
-.tag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:rgba(23,25,35,.07);color:var(--mut);margin-left:6px}
+.tag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:rgba(var(--n),.07);color:var(--mut);margin-left:6px}
 .empty{color:var(--mut);font-size:13px;padding:24px;text-align:center}
 /* accounts */
 .acc{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line);font-size:13px}
@@ -182,7 +182,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;fl
 /* modal */
 .ov{position:fixed;inset:0;background:rgba(4,6,14,.7);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:50;padding:18px}
 .ov.on{display:flex}
-.modal{width:100%;max-width:440px;background:var(--card);border:1px solid rgba(23,25,35,.1);border-radius:24px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:in .35s forwards}
+.modal{width:100%;max-width:440px;background:var(--card);border:1px solid rgba(var(--n),.1);border-radius:24px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:in .35s forwards}
 .modal h3{font-size:18px;font-weight:800;margin-bottom:18px}
 .f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
 .f label{font-size:12px;color:var(--mut);font-weight:600}
@@ -198,7 +198,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;fl
 .toast.on{opacity:1;transform:translateX(-50%)}
 .load{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:80;transition:opacity .5s}
 .load.off{opacity:0;pointer-events:none}
-.spin{width:44px;height:44px;border-radius:50%;border:3px solid rgba(23,25,35,.08);border-top-color:var(--blue);animation:sp 1s linear infinite}
+.spin{width:44px;height:44px;border-radius:50%;border:3px solid rgba(var(--n),.08);border-top-color:var(--blue);animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 .foot{margin-top:26px;text-align:center;font-size:12px;color:var(--dim)}
 /* responsive */
@@ -253,7 +253,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;fl
 .search{background-color:var(--card2)}
 .f input,.f select{background:var(--card2)}
 .modal{background:#fff;border-color:transparent}
-.ov{background:rgba(23,25,35,.35)}
+.ov{background:rgba(var(--n),.35)}
 .seg{background:var(--card2)}
 .toast{background:var(--ink);color:#fff}
 .today{background:var(--ink);box-shadow:none}.today:after{color:var(--ink)}
@@ -278,7 +278,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;fl
   .wrap{padding:0 14px calc(104px + env(safe-area-inset-bottom))}
   header{position:sticky;top:0;z-index:30;margin:0 -14px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:rgba(243,240,232,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
   .brand,.nav .btn.primary,.fab{display:none!important}
-  .nav{gap:6px}.nav .btn{height:44px;box-shadow:none;border-color:rgba(23,25,35,.08)}
+  .nav{gap:6px}.nav .btn{height:44px;box-shadow:none;border-color:rgba(var(--n),.08)}
   .month{font-size:17px}
   .perBtn{display:inline-flex}.perBtn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
   .per{display:none;margin-top:6px}.per.open{display:flex}
@@ -313,7 +313,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;fl
   .tabbar .add{flex:0 0 56px;height:56px;border-radius:19px;background:var(--ink);color:#fff;font-size:30px;font-weight:400;justify-content:center;margin-top:-30px;box-shadow:0 12px 26px rgba(23,25,35,.32)}
   .ov{align-items:flex-end;padding:0}
   .modal{max-width:none;border-radius:28px 28px 0 0;padding:12px 18px calc(20px + env(safe-area-inset-bottom));animation:up .35s cubic-bezier(.2,.8,.2,1) forwards}
-  .modal:before{content:'';display:block;width:42px;height:5px;border-radius:5px;background:rgba(23,25,35,.15);margin:0 auto 14px}
+  .modal:before{content:'';display:block;width:42px;height:5px;border-radius:5px;background:rgba(var(--n),.15);margin:0 auto 14px}
   .toast{bottom:calc(96px + env(safe-area-inset-bottom));white-space:nowrap}
 }
 @keyframes up{from{transform:translateY(100%)}to{transform:none}}
@@ -363,7 +363,7 @@ button,input,select{font-family:inherit}
 .fi table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0;table-layout:fixed}.fi td{padding:5px 0;border-top:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fi td:first-child{width:46px;color:var(--mut)}.fi td:last-child{width:88px;text-align:right;font-weight:700}
 .fi .f{margin:0}.lnk{border:0;background:none;color:var(--mut);font:600 12.5px 'Inter',sans-serif;text-decoration:underline;padding:8px 0;cursor:pointer}
-.drop{display:block;border:1.5px dashed rgba(23,25,35,.2);border-radius:20px;padding:26px 18px;text-align:center;cursor:pointer;background:var(--card2);font-weight:700;font-size:15px;margin-bottom:12px}
+.drop{display:block;border:1.5px dashed rgba(var(--n),.2);border-radius:20px;padding:26px 18px;text-align:center;cursor:pointer;background:var(--card2);font-weight:700;font-size:15px;margin-bottom:12px}
 .drop small{display:block;color:var(--mut);font-weight:500;font-size:13px;margin-top:5px;line-height:1.4}.drop input{position:absolute;opacity:0;width:1px;height:1px}
 .drop:focus-within{outline:2px solid var(--blue)}
 details.h{font-size:13.5px;line-height:1.55;color:var(--mut);margin-bottom:12px}details.h summary{font-weight:700;color:var(--txt);cursor:pointer;padding:6px 0}details.h ol{padding-left:20px}details.h li{margin:5px 0}
@@ -376,10 +376,10 @@ details.h{font-size:13.5px;line-height:1.55;color:var(--mut);margin-bottom:12px}
 .ob{position:fixed;inset:0;background:var(--bg);z-index:48;overflow:auto;display:none}.ob.on{display:block}
 .ob .in{max-width:460px;margin:0 auto;min-height:100%;padding:calc(26px + env(safe-area-inset-top)) 22px calc(30px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
 .ob h2{font:600 32px/1.12 'Fraunces',Georgia,serif;letter-spacing:-.02em;margin:22px 0 10px}.ob .p{color:var(--mut);font-size:15px;line-height:1.55;margin-bottom:22px}
-.ob .btm{margin-top:auto;padding-top:22px}.ob .pr{display:flex;gap:6px}.ob .pr i{flex:1;height:4px;border-radius:4px;background:rgba(23,25,35,.1)}.ob .pr i.on{background:var(--ink)}
+.ob .btm{margin-top:auto;padding-top:22px}.ob .pr{display:flex;gap:6px}.ob .pr i{flex:1;height:4px;border-radius:4px;background:rgba(var(--n),.1)}.ob .pr i.on{background:var(--ink)}
 .ob .lst{background:var(--card);border-radius:20px;padding:4px 16px;box-shadow:var(--sh)}
 .ob .big3{display:flex;flex-direction:column;gap:12px;margin-bottom:10px}.ob .big3 div{display:flex;gap:14px;font-size:14.5px;line-height:1.5}.ob .big3 b{flex:0 0 30px;height:30px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px}
-.ch svg{display:block;width:100%;overflow:visible}.ch text{font:600 10.5px 'Inter',sans-serif;fill:var(--mut)}.ch .hit{fill:transparent;cursor:pointer}.ch .hit:hover{fill:rgba(23,25,35,.035)}
+.ch svg{display:block;width:100%;overflow:visible}.ch text{font:600 10.5px 'Inter',sans-serif;fill:var(--mut)}.ch .hit{fill:transparent;cursor:pointer}.ch .hit:hover{fill:rgba(var(--n),.035)}
 .clg{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-bottom:14px}.clg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}.clg b{color:var(--txt)}
 .toast{z-index:95;pointer-events:none;width:max-content;max-width:calc(100vw - 32px);text-align:center}
 .foot{line-height:1.6}
@@ -392,6 +392,32 @@ details.h{font-size:13.5px;line-height:1.55;color:var(--mut);margin-bottom:12px}
 .note{background:#FFF3DC;color:#7A4E0E;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;margin-bottom:12px}
 .gh{display:flex;justify-content:space-between;align-items:center}.gh span{display:inline-flex;align-items:center;gap:8px}.gh i{width:9px;height:9px;border-radius:50%}.cg .gh .lnk{text-transform:none;letter-spacing:0;padding:8px 0 8px 14px}
 .cols{flex-wrap:wrap}#ngl .ngc{margin-bottom:8px}
+/* thème sombre, grand texte */
+:root{--n:23,25,35;--ok:#15794F;--warn:#8A5A12}
+html[data-th=n]{color-scheme:dark;--n:255,255,255;--bg:#111318;--bg2:#181B22;--card:#1B1F27;--card2:#262B35;--line:rgba(255,255,255,.08);--txt:#F1EFE8;--mut:#A3A8B4;--dim:#7B808C;--green:#3CC78A;--red:#F27E6B;--blue:#7F9DFF;--ok:#5AD6A0;--warn:#E9B75C;--sh:0 1px 2px rgba(0,0,0,.25)}
+.ok{color:var(--ok)}.more,.rf{color:var(--txt)}.modal{background:var(--card)}
+html[data-th=n] .ko{color:var(--red)}
+html[data-th=n] .ov{background:rgba(0,0,0,.55)}
+html[data-th=n] .banner,html[data-th=n] .note{background:#33291A;border-color:#54431F;color:#F0CB85}html[data-th=n] .banner.info{background:#1D2740;border-color:#324272;color:#B9C9FF}
+html[data-th=n] .cols button{border-color:var(--card)}html[data-th=n] .mo .lab{color:var(--mut)}html[data-th=n] .mo.on .lab,html[data-th=n] .mo.in .lab{color:#fff}
+html[data-th=n] .op .ic{filter:brightness(1.35)}html[data-th=n] .toast{background:#F1EFE8;color:#15171C}
+html[data-th=n] .banner button{background:#C08A35;color:#1B1404}html[data-th=n] .banner.info button,html[data-th=n] .bb{background:#B9C9FF;color:#131B33}
+.danger{color:var(--red)!important}
+@media (max-width:700px){html[data-th=n] header{background:rgba(17,19,24,.88)}html[data-th=n] .tabbar{background:rgba(32,36,45,.92)}.tabbar button.on{color:var(--txt)}.tabbar .add{color:#fff!important}html[data-th=n] .tabbar button{color:#8B909C}html[data-th=n] .tabbar button.on{color:#fff}
+  .hero-card{order:-3}.soldec{order:-2}.cptc{order:3}}
+html.gr .wrap,html.gr .modal,html.gr .ob .in{zoom:1.14}html.gr .tabbar button:not(.add){font-size:11.5px}
+/* nouveautés */
+.toast button{border:0;background:none;color:inherit;font:700 14px 'Inter',sans-serif;text-decoration:underline;margin-left:14px;padding:4px;cursor:pointer;pointer-events:none}.toast.on button{pointer-events:auto}
+.soldec{cursor:pointer}.soldec .ct{margin-bottom:10px;align-items:baseline}.ct .sv{font:600 24px 'Fraunces',Georgia,serif;color:var(--txt)}
+.sl{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--mut);padding:5px 0}.sl b{color:var(--txt);font-weight:600}.sl.tt{border-top:1px solid var(--line);margin-top:6px;padding-top:11px;color:var(--txt);font-weight:600;font-size:14.5px}.sl.tt b{font-weight:700;font-size:16px}.sl.tt b.ok{color:var(--ok)}.sl.tt b.ko{color:var(--red)}
+.sn{font-size:12.5px;line-height:1.5;color:var(--mut);margin-top:6px}.sn b{color:var(--txt)}
+.sa{display:flex;align-items:center;gap:13px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}.sa:last-child{border:0;padding-bottom:0}.sa i{width:38px;height:38px;border-radius:13px;background:var(--card2);display:grid;place-items:center;flex:0 0 auto;color:var(--txt)}.sa span{flex:1;min-width:0}.sa b{display:block;font-size:14px;font-weight:600;line-height:1.35}.sa small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}.sa em{font-style:normal;font-size:20px;color:var(--dim)}
+.es{display:block;font-size:12px;color:var(--mut);margin-top:7px}
+.mc{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--mut);margin-top:5px;cursor:pointer}.mc input[type=checkbox]{width:16px!important;height:16px!important}
+.pt select{flex:1;min-width:0;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--txt);padding:0 12px;font:600 16px 'Inter',sans-serif}.pt #ptR{width:96px;text-align:right}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:10px}.bh h3{margin:0!important}.bg{font:600 40px/1.1 'Fraunces',Georgia,serif;text-align:center;margin:20px 0 4px}
+.wrapc button{width:34px;height:34px}.row2>.full{margin-top:8px}
+.chk[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -661,7 +687,7 @@ function lire(txt, nom, map) {
   const ce = hi >= 0 && rows[hi].map(plat).includes("LIBELLE SIMPLIFIE") && rows[hi].map(plat).includes("POINTAGE OPERATION");
   const banque = ce ? "Caisse d'Épargne" : (BANQUES.find(b => b[1].test(tete)) || ["Compte courant"])[0];
   const g = (r, k) => cols[k] >= 0 ? String(r[cols[k]] == null ? "" : r[cols[k]]).trim() : "";
-  const ops = []; let ign = 0;
+  const ops = [], idv = ce ? rows[hi].findIndex(x => plat(x) === "DATE DE VALEUR") : -1; let ign = 0;
   for (const r of rows.slice(hi + 1)) {
     const d = date(g(r, "date")); if (!d) { ign++; continue; }
     let m = null;
@@ -676,11 +702,26 @@ function lire(txt, nom, map) {
     if (!lib) lib = det || typ || "Opération";
     if (!r2(m)) continue;
     ops.push({ d, m: r2(m), l: propre(lib), brut: (lib + " " + det).replace(/\s+/g, " ").trim().slice(0, 160), ty: typeOp(typ + (ce ? " " + g(r, "sous").replace(/.*(Transaction differee).*/i, "$1") : ""), lib, det), so: g(r, "sous") });
+    if (ce && idv >= 0) { const v = date(r[idv]); if (v && v > d) ops[ops.length - 1].dv = v; }
   }
   if (!ops.length) return { err: "colonnes", rows: rows.slice(0, 60) };
+  const solde = lireSolde(rows, hi, cols);
   const carte = ce && ops.length > 1 && ops.every(o => o.ty === "carte");
   if (carte) ops.forEach(o => o.cd = 1);
-  return { banque, ops, ign, cols, hi, rows: rows.slice(0, 60), carte };
+  return { banque, ops, ign, cols, hi, rows: rows.slice(0, 60), carte, solde };
+}
+// solde indiqué par la banque : en haut du fichier ou dans une colonne « Solde »
+function lireSolde(rows, hi, cols) {
+  if (hi < 0) return null; const av = rows.slice(0, hi), L = av.filter(r => /\bSOLDE\b/.test(plat(r.join(" "))));
+  if (L.length > 1) return null;
+  if (L.length) {
+    const t = L[0].join(" "), m = (t.replace(/\d\d[./]\d\d[./]\d{2,4}/g, " ").match(/[+-]?\s?\d[\d\s\u00a0\u202f.]*,\d\d(?!\d)/g) || []).pop(), dd = x => { const z = /\d\d[./]\d\d[./]\d{2,4}/.exec(x); return z ? date(z[0]) : null; };
+    const d = dd(t) || av.map(r => dd(r.join(" "))).filter(Boolean).sort().pop(); return m && d ? { d, m: montant(m) } : null;
+  }
+  const i = rows[hi].findIndex(x => /^(SOLDE|BALANCE|ACCOUNTBALANCE)/.test(plat(x))); if (i < 0) return null;
+  const K = rows.slice(hi + 1).filter(r => date(r[cols.date]) && montant(r[i]) != null); if (!K.length) return null;
+  const a = date(K[0][cols.date]), b = date(K[K.length - 1][cols.date]); if (a === b && K.length > 1 && montant(K[0][i]) !== montant(K[K.length - 1][i])) return null;
+  const z = a >= b ? K[0] : K[K.length - 1]; return { d: a >= b ? a : b, m: montant(z[i]) };
 }
 function tr(rows, hi) {
   const h = rows[hi].map(x => x.trim()), ix = n => h.indexOf(n), ops = []; let ign = 0;
@@ -700,7 +741,7 @@ function ofx(txt) {
     const d = date(g("DTPOSTED")), m = montant(g("TRNAMT")), lib = g("NAME") || g("MEMO"); if (!d || !m) continue;
     ops.push({ d, m: r2(m), l: propre(lib), brut: (lib + " " + g("MEMO")).slice(0, 160), ty: typeOp(({ DIRECTDEBIT: "PRELEV", XFER: "VIR", POS: "CARTE", ATM: "RETRAIT", CHECK: "CHEQUE" })[g("TRNTYPE").toUpperCase()] || "", lib, g("MEMO")), so: "", id: g("FITID") });
   }
-  return ops.length ? { banque: bk ? bk[1].trim() : "Compte courant", ops, ign: 0 } : { err: "vide" };
+  return ops.length ? { banque: bk ? bk[1].trim() : "Compte courant", ops, ign: 0, solde: (b => { const m = b && montant((/<BALAMT>([^<\r\n]*)/i.exec(b) || [])[1]), d = b && date((/<DTASOF>([^<\r\n]*)/i.exec(b) || [])[1]); return m != null && d ? { d, m } : null; })(txt.split(/<LEDGERBAL>/i)[1]) } : { err: "vide" };
 }
 
 /* ---------- catégorie ---------- */
@@ -738,9 +779,9 @@ function fusion(etat, ops, compte) {
   const main = etat.ops.filter(o => o.man && o.a !== "Espèces"), lie = new Set(); let ajout = 0, doublon = 0, retrouve = 0; const neuf = [];
   for (const x of ops) {
     const o = Object.assign({}, x, { a: compte, i: uid() }); const k = cle(o);
-    if (vu[k] > 0) { vu[k]--; doublon++; continue; }
+    if (vu[k] > 0) { vu[k]--; doublon++; if (o.dv) { const e = etat.ops.find(z => !z.dv && !z.man && cle(z) === k); if (e) e.dv = o.dv; } continue; }
     const c = main.filter(z => !lie.has(z.i) && Math.abs(z.m - o.m) < .005 && Math.abs(jours(z.d, o.d)) <= 5).sort((a, b) => Math.abs(jours(a.d, o.d)) - Math.abs(jours(b.d, o.d)))[0];
-    if (c) { lie.add(c.i); o.c = c.c; o.v = 1; o.l0 = o.l; retrouve++; }
+    if (c) { lie.add(c.i); o.c = c.c; o.v = 1; if (c.ap) o.ap = 1; if (c.p) o.p = c.p; o.l0 = o.l; retrouve++; }
     else { o.c = categorie(o, etat); ajout++; }
     neuf.push(o);
   }
@@ -788,15 +829,15 @@ if (typeof module !== "undefined") module.exports = root.Moteur;
 </script>
 <script>"use strict";
 const M = Moteur, CL = M.CLASSER;
-const GC = { "Logement": "#2F5BEA", "Transport": "#E8A33D", "Vie courante": "#1E9E6A", "Santé": "#D9558C", "Loisirs & achats": "#7A5AF8", "Banque & épargne": "#EE7B3A", "Revenus": "#1E9E6A", "Hors budget": "#9A9DA6", [CL]: "#9A9DA6" };
-const GBASE = Object.keys(GC), GP = ["#0E9AA7", "#B8348B", "#C2410C", "#5B7C1E", "#8B5E34", "#6B4FA0", "#3B7EA1", "#C79A12"];
+const GC = { "Revenus": "#1E9E6A", "Hors budget": "#9A9DA6", [CL]: "#9A9DA6" };
+const GBASE = Object.keys(GC), GP = ["#0E9AA7", "#B8348B", "#C2410C", "#5B7C1E", "#8B5E34", "#6B4FA0", "#3B7EA1", "#C79A12", "#2F5BEA", "#E8A33D", "#1E9E6A", "#D9558C", "#7A5AF8", "#EE7B3A"]; // les 6 dernières : groupes de départ
 const GDEF = ["Logement", "Transport", "Vie courante", "Santé", "Loisirs & achats", "Banque & épargne"];
 let GROUPES = GDEF;
-const COUL = ["#15171C", "#1F2F5C", "#17402F", "#4A2545", "#6E2C22"];
+const COUL = ["#15171C", "#1F2F5C", "#17402F", "#4A2545", "#6E2C22"], COUL_N = ["#3D4252", "#3C56A6", "#24694D", "#7B4072", "#A14A37"];
 const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"], MAB = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."], JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
 const $ = i => document.getElementById(i);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const eur = (v, d = 0) => { const z = +v.toFixed(d); return (z < 0 ? "−" : "") + Math.abs(z).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d }) + " €"; };
+const eur = (v, d = 0) => { const z = +v.toFixed(d); return (z < 0 ? "−" : "") + Math.abs(z).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d }) + "\u00a0€"; };
 const sg = (v, d = 0) => (+v.toFixed(d) > 0 ? "+" : "") + eur(v, d);
 const cap = t => t.replace(/^./, c => c.toUpperCase());
 const moLab = m => MOIS[+m.slice(5) - 1] + " " + m.slice(0, 4), moShort = m => MAB[+m.slice(5) - 1] + " " + m.slice(2, 4);
@@ -810,41 +851,46 @@ const INSTALLE = matchMedia("(display-mode: standalone)").matches || navigator.s
 const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
 /* ---------- état + enregistrement sur l'appareil ---------- */
-const neuf = () => ({ v: 1, pret: false, prof: { prenom: "", nom: "", debut: 1, coul: 0, ryt: 15 }, cats: M.CATS.map(([n, g, t]) => ({ n, g, t, b: 0 })), groupes: [], alias: [], fixes: [], regles: [], ops: [], formats: [], imp: "", sauv: "", demo: false });
+const neuf = () => ({ v: 1, pret: false, prof: { prenom: "", nom: "", debut: 1, coul: 0, ryt: 15, th: 0, gr: 0 }, cats: M.CATS.map(([n, g, t]) => ({ n, g, t, b: 0 })), groupes: GDEF.map((n, i) => ({ n, k: 8 + i })), gv: 2, alias: [], soldes: [], env: [], vus: [], fixes: [], regles: [], ops: [], formats: [], imp: "", sauv: "", demo: false });
 let E = neuf(), DB = null;
 const ouvrirDB = () => new Promise((ok, ko) => { const r = indexedDB.open("mes-comptes", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });
 const dbGet = k => new Promise((ok, ko) => { const r = DB.transaction("kv").objectStore("kv").get(k); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });
 const dbPut = (k, v) => new Promise((ok, ko) => { const t = DB.transaction("kv", "readwrite"); t.objectStore("kv").put(v, k); t.oncomplete = () => ok(); t.onerror = t.onabort = () => ko(t.error); });
-function garder() { if (!DB) { toast("⚠️ Ce navigateur n'enregistre rien : ouvre l'appli hors navigation privée"); return Promise.resolve(); } return dbPut("etat", JSON.stringify(E)).catch(() => toast("⚠️ Enregistrement impossible : mémoire du téléphone pleine ?")); }
+let COURS = "", PREC = ""; // dernier état enregistré et celui d'avant : c'est ce qui permet d'annuler
+function garder() { const s = JSON.stringify(E); if (s !== COURS) { PREC = COURS; COURS = s; } if (E.demo) return Promise.resolve(); if (!DB) { toast("⚠️ Ce navigateur n'enregistre rien : ouvre l'appli hors navigation privée"); return Promise.resolve(); } return dbPut("etat", s).catch(() => toast("⚠️ Enregistrement impossible : mémoire du téléphone pleine ?")); }
 const ctx = () => ({ regles: E.regles, prenom: E.prof.prenom, nom: E.prof.nom });
 const etatFusion = () => Object.assign(E, { prenom: E.prof.prenom, nom: E.prof.nom });
 
 /* ---------- données dérivées ---------- */
-let MODE = "mois", RA = 0, RB = 0, SEL = null, MLIST = [], FILT = { q: "", g: "Tout" }, CATMODE = "tout", TAB = "accueil", OPLIM = 200, CATI = {};
+let MODE = "mois", RA = 0, RB = 0, SEL = null, MLIST = [], FILT = { q: "", g: "Tout" }, CATMODE = "tout", TAB = "accueil", OPLIM = 200, CATI = {}, OPS = [];
+const poser = (o, c) => { if (o.src) o.src.c = c; o.c = c; }, orig = n => (CATI[n] && CATI[n].o) || n;
 const estFixe = (o, f) => f.s[0] === "=" ? o.c === f.s.slice(1) : M.signature(o.l) === f.s || (f.man && M.plat(o.l + " " + (o.brut || "")).includes(M.plat(f.nom)));
 // une catégorie supprimée renvoie vers celle qui l'a remplacée, sinon vers « À classer »
 function existe(c) { for (let k = 0; k < 20 && !CATI[c]; k++) { const a = E.alias.find(x => x[0] === c); if (!a) return CL; c = a[1]; } return CATI[c] ? c : CL; }
 const parDefaut = (c, t) => { const x = existe(c); return x !== CL ? x : (E.cats.find(z => z.t === t) || { n: CL }).n; };
 function deriver() {
   CATI = Object.create(null); E.cats.forEach(c => CATI[c.n] = c);
-  E.groupes = E.groupes.filter(g => E.cats.some(c => c.g === g.n)); Object.keys(GC).forEach(k => { if (!GBASE.includes(k)) delete GC[k]; }); E.groupes.forEach(g => GC[g.n] = GP[g.k] || GP[0]);
-  GROUPES = GDEF.filter(g => E.cats.some(c => c.g === g)).concat(E.groupes.map(g => g.n)); if (FILT.g !== "Tout" && !GC[FILT.g]) FILT.g = "Tout";
+  E.cats.forEach(c => { if (c.t === "D" && !E.groupes.some(g => g.n === c.g)) E.groupes.push({ n: c.g, k: 0 }); }); E.groupes = E.groupes.filter(g => E.cats.some(c => c.g === g.n));
+  Object.keys(GC).forEach(k => { if (!GBASE.includes(k)) delete GC[k]; }); E.groupes.forEach(g => GC[g.n] = GP[g.k] || GP[0]); GROUPES = E.groupes.map(g => g.n); if (FILT.g !== "Tout" && !GC[FILT.g]) FILT.g = "Tout";
   E.fixes.forEach(f => { if (!CATI[f.c]) { const o = E.ops.find(o => CATI[o.c] && CATI[o.c].t === "D" && estFixe(o, f)); if (o) f.c = o.c; } });
-  E.ops.forEach(o => { o.c = existe(o.c); const c = CATI[o.c]; o.mo = M.moisDe(o.d, E.prof.debut); o.g = c ? c.g : CL; o.t = c ? c.t : (o.m < 0 ? "D" : "E"); o.n = o.t === "D" && E.fixes.some(f => estFixe(o, f)) ? 1 : 0; });
+  const der1 = o => { o.c = existe(o.c); const c = CATI[o.c]; o.mo = M.moisDe(o.d, E.prof.debut); o.g = c ? c.g : CL; o.t = c ? c.t : (o.m < 0 ? "D" : "E"); o.n = o.t === "D" && E.fixes.some(f => estFixe(o, f)) ? 1 : 0; return o; };
+  // OPS : ce que l'on compte et affiche. Une opération partagée y devient une ligne par part.
+  OPS = []; E.ops.forEach(o => { if (o.p && o.p.length > 1) { o.p.forEach(q => { q.c = existe(q.c); OPS.push(der1(Object.assign({}, o, { m: q.m, c: q.c, p: null, src: q }))); }); o.c = o.p[0].c; der1(o); } else { der1(o); OPS.push(o); } });
   const cur = M.moisDe(auj(), E.prof.debut), ms = E.ops.map(o => o.mo), mi = ms.reduce((a, m) => m < a ? m : a, cur), ma = ms.reduce((a, m) => m > a ? m : a, cur);
   MLIST = []; for (let m = mi; m <= ma; m = M.addM(m, 1)) MLIST.push(m);
   if (!SEL || !MLIST.includes(SEL)) { const der = E.ops.reduce((a, o) => o.d > a && o.d <= auj() ? o.d : a, ""); SEL = der && M.jours(der, auj()) > 35 ? M.moisDe(der, E.prof.debut) : cur; }
   RB = Math.min(RB, MLIST.length - 1); RA = Math.min(RA, RB);
   if (MODE === "mois") { RB = MLIST.indexOf(SEL); RA = Math.max(0, RB - 2); }
+  tournerEnv(cur);
 }
 const moisSel = () => MODE === "mois" ? [SEL] : MLIST.slice(RA, RB + 1);
 function stats(ms) {
-  const s = new Set([].concat(ms)), ops = E.ops.filter(o => s.has(o.mo)); let ent = 0, dep = 0, fix = 0, sal = 0;
-  ops.forEach(o => { if (o.t === "E") { ent += o.m; if (/^(Salaire|Retraite|Allocations)/.test(o.c)) sal += o.m; } else if (o.t === "D") { dep -= o.m; if (o.n) fix -= o.m; } });
+  const s = new Set([].concat(ms)), ops = OPS.filter(o => s.has(o.mo)); let ent = 0, dep = 0, fix = 0, sal = 0;
+  ops.forEach(o => { if (o.t === "E") { ent += o.m; if (/^(Salaire|Retraite|Allocations)/.test(orig(o.c))) sal += o.m; } else if (o.t === "D") { dep -= o.m; if (o.n) fix -= o.m; } });
   return { ops, ent, dep, fix, vari: dep - fix, sal, aut: ent - sal, sol: ent - dep };
 }
 function aClasser() {
-  const g = {}; E.ops.forEach(o => { if (o.c === CL) { const s = M.signature(o.l), k = (o.m < 0 ? "-" : "+") + s; const x = g[k] = g[k] || { s, g: o.m < 0 ? -1 : 1, ops: [], tot: 0 }; x.ops.push(o); x.tot += o.m; } });
+  const g = {}; OPS.forEach((o, i) => { if (o.c === CL) { const s = M.signature(o.l), k = o.src ? "p" + i : (o.m < 0 ? "-" : "+") + s; const x = g[k] = g[k] || { s, g: o.m < 0 ? -1 : 1, ops: [], tot: 0 }; x.ops.push(o); x.tot += o.m; } });
   return Object.values(g).sort((a, b) => Math.abs(b.tot) - Math.abs(a.tot));
 }
 function etatFixes(MS) {
@@ -859,8 +905,9 @@ function etatFixes(MS) {
 function moyennes() { // dépense moyenne par catégorie sur les derniers mois complets
   const B = E.ops.filter(o => !o.man); const L = B.length ? B : E.ops; if (!L.length) return {};
   const de = L.reduce((a, o) => o.d < a ? o.d : a, "9"), fi = L.reduce((a, o) => o.d > a ? o.d : a, "");
-  let ms = MLIST.filter(m => { const [a, b] = M.bornes(m, E.prof.debut); return a >= de && M.jours(fi, b) <= 3; }).slice(-3); if (!ms.length) ms = MLIST.filter(m => E.ops.some(o => o.mo === m)).slice(-2);
-  const r = {}; E.ops.forEach(o => { if (o.t === "D" && o.c !== CL && ms.includes(o.mo)) r[o.c] = (r[o.c] || 0) - o.m / ms.length; }); return r;
+  let ms = MLIST.filter(m => { const [a, b] = M.bornes(m, E.prof.debut); return a >= de && M.jours(fi, b) <= 3; }).slice(-3); moyennes.ok = ms.length > 0; if (!ms.length) ms = MLIST.filter(m => E.ops.some(o => o.mo === m)).slice(-2);
+  const r = {}; moyennes.vari = -OPS.filter(o => o.t === "D" && !o.n && ms.includes(o.mo) && !estAnnuel(o)).reduce((a, o) => a + o.m, 0) / ms.length;
+  OPS.forEach(o => { if (o.t === "D" && o.c !== CL && ms.includes(o.mo) && !estAnnuel(o)) r[o.c] = (r[o.c] || 0) - o.m / ms.length; }); return r;
 }
 function proposer() {
   const a = moyennes(), r = {}; E.fixes.forEach(f => { if (f.c) r[f.c] = (r[f.c] || 0) + f.montant; });
@@ -869,16 +916,18 @@ function proposer() {
 }
 
 /* ---------- petits outils d'affichage ---------- */
-function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 3200); }
+function toast(t, avant) { const e = $("toast"); e.textContent = t; ANNUL = avant || null; if (avant) { const b = document.createElement("button"); b.textContent = "Annuler"; b.dataset.a = "annuler"; e.append(b); } e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => { e.classList.remove("on"); ANNUL = null; }, avant ? 8000 : 3200); }
+let ANNUL = null;
 function anime(el, to, fmt) { if (!el) return; const t0 = performance.now(); (function f(t) { const k = Math.min(1, Math.max(0, (t - t0) / 900)), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(to * e); if (k < 1) requestAnimationFrame(f); })(t0); el.textContent = fmt(to); }
 let GN = 0;
-function ring(size, w, pct, col, tr = "rgba(23,25,35,.07)") {
+function ring(size, w, pct, col, tr = "rgba(var(--n),.07)") {
   const r = (size - w) / 2, c = 2 * Math.PI * r, id = "g" + (GN++);
-  return `<svg width="${size}" height="${size}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${col[0]}"/><stop offset="1" stop-color="${col[1]}"/></linearGradient></defs><circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="${tr}" stroke-width="${w}" fill="none"/>${pct > .003 ? `<circle class="arc" data-off="${c * (1 - Math.min(pct, 1))}" cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="url(#${id})" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c}"/>` : ""}</svg>`;
+  return `<svg width="${size}" height="${size}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${col[0]}"/><stop offset="1" stop-color="${col[1]}"/></linearGradient></defs><circle cx="${size / 2}" cy="${size / 2}" r="${r}" style="stroke:${tr}" stroke-width="${w}" fill="none"/>${pct > .003 ? `<circle class="arc" data-off="${c * (1 - Math.min(pct, 1))}" cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="url(#${id})" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c}"/>` : ""}</svg>`;
 }
 const LOGO = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 4a8 8 0 1 1-7.6 5.5"/><circle cx="12" cy="12" r="1.7" fill="#fff" stroke="none"/></svg>';
 const fine = h => h.replace(/>([^<]*)</g, (m, t) => ">" + t.replace(/ ([:?!;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0") + "<");
 const I = {
+  xls: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/>', aff: '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>', bil: '<path d="M5 20V10M12 20V4M19 20v-7"/>', up: '<path d="M4 16l5-5 4 4 7-8M15 7h5v5"/>', neu: '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>', sol: '<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2"/>', ann: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>',
   imp: '<path d="M12 4v11M7 10l5 5 5-5M4 20h16"/>', sav: '<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>', res: '<path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/>', moi: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>', fix: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>', bud: '<path d="M4 6h10M4 12h16M4 18h7"/><circle cx="18" cy="6" r="2"/><circle cx="15" cy="18" r="2"/>', cat: '<path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1"/>', del: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>', reg: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>'
 };
 const svg = (k, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
@@ -886,7 +935,7 @@ const ligneOp = (o, act = true) => { const col = GC[o.g] || "#2F5BEA", hb = o.t 
 
 /* ---------- écran principal ---------- */
 function rendre() {
-  deriver(); document.documentElement.style.setProperty("--ink", COUL[E.prof.coul] || COUL[0]);
+  deriver(); habiller();
   document.body.className = "t-" + TAB; document.querySelectorAll("#tabbar [data-t]").forEach(b => b.classList.toggle("on", b.dataset.t === TAB));
   const MS = moisSel(), NM = MS.length, PER = MODE === "periode" && NM > 1, LAST = MS[NM - 1], FIRST = MS[0], S = stats(MS), t = auj(), CUR = M.moisDe(t, E.prof.debut);
   const [, FIN] = M.bornes(LAST, E.prof.debut), [DEB] = M.bornes(FIRST, E.prof.debut), moi = E.prof.prenom;
@@ -909,13 +958,13 @@ function rendre() {
       : bruit ? `<div class="banner"><span>${E.sauv ? "Ta dernière sauvegarde date du <b>" + jma(E.sauv) + "</b>." : "Tes données sont <b>uniquement sur cet appareil</b>. Pense à faire une sauvegarde."}</span><button data-a="sauver">Sauvegarder</button></div>` : "";
   if ($("fb")) $("fb").onchange = e => lireFichiers([...e.target.files]);
   // budget
-  const bud = E.cats.filter(c => c.t === "D").map(c => Object.assign({}, c, { b: (+c.b || 0) * NM })); if (S.ops.some(o => o.c === CL && o.t === "D")) bud.push({ n: CL, g: CL, t: "D", b: 0 });
+  const avB = E.cats.some(c => c.t === "D" && c.b > 0), bud = E.cats.filter(c => c.t === "D").map(c => Object.assign({}, c, { b: (+c.b || 0) * NM + (avB ? annuelsDe(c.n, MS) : 0) })); if (S.ops.some(o => o.c === CL && o.t === "D")) bud.push({ n: CL, g: CL, t: "D", b: 0 });
   const btot = bud.reduce((a, c) => a + c.b, 0), AB = btot > 0, base = AB ? btot : S.ent, pct = base > 0 ? S.dep / base : 0, reste = AB ? btot - S.dep : S.sol;
   const jr = !PER && SEL === CUR ? M.jours(t, FIN) + 1 : 0, rc = pct > 1 ? ["#FF9B8A", "#E0533D"] : pct > .85 ? ["#F5C46B", "#EE7B3A"] : ["#6FE0AE", "#9FB4FF"];
   const cats = bud.map(c => Object.assign(c, { sp: -S.ops.filter(o => o.c === c.n && o.t === "D").reduce((a, o) => a + o.m, 0) })).filter(c => c.b > 0 || Math.abs(c.sp) > .005).sort((a, b) => b.sp - a.sp);
   const dpas = AB ? cats.filter(c => c.n !== CL && c.sp > c.b + .5) : [], fx = etatFixes(MS), ep = S.ent > 0 ? S.sol / S.ent : 0;
   const grp = GROUPES.concat(CL).map(g => ({ g, v: Math.max(0, -S.ops.filter(o => o.g === g && o.t === "D").reduce((a, o) => a + o.m, 0)), b: bud.filter(c => c.g === g).reduce((a, c) => a + c.b, 0) })).filter(x => x.g !== CL || x.v > 0), gt = grp.reduce((a, x) => a + x.v, 0) || 1;
-  const TT = { accueil: [moi ? "Bonjour " + esc(moi) : "Vue globale", PER ? `${NM} mois · ${moShort(FIRST)} → ${moShort(LAST)}` : cap(moLab(SEL)) + (E.prof.debut > 1 ? ` · du ${jm(DEB)} au ${jm(FIN)}` : "")], budget: ["Budget", "par groupe et par catégorie"], ops: ["Opérations", PER ? "de la période" : "du mois"], evol: ["Évolution", "mois par mois, charges fixes, comptes"] }[TAB];
+  const TT = { accueil: [moi ? "Bonjour " + esc(moi) : "Vue globale", PER ? `${NM} mois · ${moShort(FIRST)} → ${moShort(LAST)}` : cap(moLab(SEL)) + (E.prof.debut > 1 ? ` · du ${jm(DEB)} au ${jm(FIN)}` : "")], budget: ["Budget", "par groupe et par catégorie"], ops: ["Opérations", PER ? "de la période" : "du mois"], evol: ["Évolution", "mois par mois, charges, projets"] }[TAB];
   $("ptitle").innerHTML = `<div class="ico"><button class="rf" data-a="importer" aria-label="Importer un fichier">${svg("imp")}</button><button class="rf" data-a="reglages" aria-label="Réglages">${svg("reg")}</button></div><h2>${TT[0]}</h2><p>${TT[1]}</p>`;
   let h = "";
   h += `<div class="card s5 hero-card tg-accueil"><div class="hero"><div class="ring">${ring(MOB() ? 124 : 190, MOB() ? 13 : 16, pct, rc, "rgba(255,255,255,.12)")}<div class="c"><b class="num" id="pctN"></b><small>${AB ? "du budget" : "des entrées"}</small></div></div>
@@ -926,28 +975,28 @@ function rendre() {
   h += `<div class="card s7 tg-accueil" style="padding:0;border:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;overflow:visible" id="trio">
     <div class="card stat"><div class="k"><i style="background:var(--green)"></i>Entrées</div><div class="v num ok" id="entN"></div>${sp(S.sal, Math.max(S.aut, 0), "#1E9E6A", "#9FD8BE")}<div class="leg"><span><i style="background:#1E9E6A"></i>Régulières <b>${eur(S.sal)}</b></span><span><i style="background:#9FD8BE"></i>Autres <b>${eur(S.aut)}</b></span></div></div>
     <div class="card stat"><div class="k"><i style="background:var(--red)"></i>Dépenses</div><div class="v num ko" id="depN"></div>${sp(Math.max(S.fix, 0), Math.max(S.vari, 0), "#E0533D", "#F2B2A5")}<div class="leg"><span><i style="background:#E0533D"></i>Fixes <b>${eur(S.fix)}</b></span><span><i style="background:#F2B2A5"></i>Variables <b>${eur(S.vari)}</b></span></div></div>
-    <div class="card stat"><div class="k"><i style="background:var(--blue)"></i>Solde ${PER ? "de la période" : "du mois"}</div><div style="display:flex;align-items:center;gap:14px;margin-top:8px"><div class="ring">${ring(74, 9, Math.max(0, ep), S.sol >= 0 ? ["#2F5BEA", "#1E9E6A"] : ["#E0533D", "#E0533D"])}<div class="c"><b style="font-size:15px" class="num">${S.ent > 0 && ep >= 0 ? Math.round(ep * 100) + "%" : "–"}</b></div></div><div><div class="v num ${S.sol >= 0 ? "ok" : "ko"}" id="solN" style="margin:0"></div><div style="font-size:12px;color:var(--mut);margin-top:4px">${S.ent <= 0 ? "aucune entrée notée" : S.sol >= 0 ? "de tes entrées mis de côté" : "de plus que tes entrées"}</div></div></div></div></div>`;
-  const AC = aClasser();
-  if (AC.length) h += `<div class="card s12 tg-accueil"><div class="cl"><span class="nb num">${AC.length}</span><div><b>À classer</b><small>L'appli retient chaque choix pour la prochaine fois.</small></div><button class="btn primary" data-a="classer">Classer</button></div></div>`;
+    <div class="card stat"><div class="k"><i style="background:var(--blue)"></i>Solde ${PER ? "de la période" : "du mois"}</div><div style="display:flex;align-items:center;gap:14px;margin-top:8px"><div class="ring">${ring(74, 9, Math.max(0, ep), S.sol >= 0 ? ["#2F5BEA", "#1E9E6A"] : ["#E0533D", "#E0533D"])}<div class="c"><b style="font-size:15px" class="num">${S.ent > 0 && ep >= 0 ? Math.round(ep * 100) + "%" : "–"}</b></div></div><div><div class="v num ${S.sol >= 0 ? "ok" : "ko"}" id="solN" style="margin:0"></div><div style="font-size:12px;color:var(--mut);margin-top:4px">${S.ent <= 0 ? "aucune entrée notée" : S.sol >= 0 ? "de tes entrées non dépensées" : "de plus que tes entrées"}</div></div></div></div></div>`;
+  const ICI = !PER && SEL === CUR; if (ICI) h += carteSolde(fx, FIN, t); h += aSavoir(ICI, CUR);
   if (!E.ops.length) h += `<div class="card s12 tg-accueil tg-ops"><div class="empty">Rien pour l'instant.<br>Importe un fichier de ta banque ou note une première dépense.</div><div class="row2"><button class="btn" data-a="importer">Importer</button><button class="btn primary" data-a="ajouter">＋ Ajouter</button></div></div>`;
   h += bref(S, cats, dpas, fx, PER, NM, FIRST, CUR, ep, FIN, t);
   const rec = S.ops.filter(o => o.t !== "H").sort((a, b) => b.d.localeCompare(a.d)).slice(0, 5);
   if (rec.length) h += `<div class="card s12 tg-accueil mobonly"><div class="ct"><h2>Dernières opérations</h2></div>${rec.map(o => ligneOp(o)).join("")}<button class="more" data-a="onglet" data-x="ops">Voir toutes les opérations</button></div>`;
   // répartition
   let ac = 0; const R = 70, C = 2 * Math.PI * R, arcs = grp.filter(x => x.v > 0).map(x => { const l = x.v / gt * C, s = `<circle cx="90" cy="90" r="${R}" fill="none" stroke="${GC[x.g]}" stroke-width="22" stroke-dasharray="${Math.max(0, l - 2)} ${C}" stroke-dashoffset="${-ac}"/>`; ac += l; return s; }).join("");
-  h += `<div class="card s5 tg-budget"><div class="ct"><h2>Où part ton argent</h2><span>par groupe</span></div><div class="donut"><div class="ring"><svg width="180" height="180" style="transform:rotate(-90deg)" aria-hidden="true"><circle cx="90" cy="90" r="${R}" fill="none" stroke="rgba(23,25,35,.07)" stroke-width="22"/>${arcs}</svg><div class="c"><b class="num" style="font-size:24px">${eur(S.dep)}</b><small>dépensés</small></div></div><div class="dlist">${grp.map(x => `<div class="drow" data-a="filtre" data-x="${esc(x.g)}" role="button" tabindex="0"><i style="background:${GC[x.g]}"></i><span class="n">${esc(x.g)}</span><span class="a num ${x.b > 0 && x.v > x.b + .5 ? "ko" : ""}">${eur(x.v)}</span><span class="p num">${Math.round(x.v / gt * 100)}%</span></div>`).join("")}</div></div>
+  h += `<div class="card s5 tg-budget"><div class="ct"><h2>Où part ton argent</h2><span>par groupe</span></div><div class="donut"><div class="ring"><svg width="180" height="180" style="transform:rotate(-90deg)" aria-hidden="true"><circle cx="90" cy="90" r="${R}" fill="none" style="stroke:rgba(var(--n),.07)" stroke-width="22"/>${arcs}</svg><div class="c"><b class="num" style="font-size:24px">${eur(S.dep)}</b><small>dépensés</small></div></div><div class="dlist">${grp.map(x => `<div class="drow" data-a="filtre" data-x="${esc(x.g)}" role="button" tabindex="0"><i style="background:${GC[x.g]}"></i><span class="n">${esc(x.g)}</span><span class="a num ${x.b > 0 && x.v > x.b + .5 ? "ko" : ""}">${eur(x.v)}</span><span class="p num">${Math.round(x.v / gt * 100)}%</span></div>`).join("")}</div></div>
     <div class="ct" style="margin:22px 0 8px"><h2>Plus grosses dépenses</h2><span>hors charges fixes</span></div>${S.ops.filter(o => o.t === "D" && !o.n && o.m < 0).sort((a, b) => a.m - b.m).slice(0, 5).map(o => ligneOp(o)).join("") || '<div class="empty">Aucune dépense variable</div>'}</div>`;
   const lst = CATMODE === "over" ? dpas : cats;
   h += `<div class="card s7 tg-budget"><div class="ct"><h2>Par catégorie</h2><div class="tabs"><button class="${CATMODE === "tout" ? "on" : ""}" data-a="catmode" data-x="tout">Toutes</button><button class="${CATMODE === "over" ? "on" : ""}" data-a="catmode" data-x="over">Dépassées${dpas.length ? " (" + dpas.length + ")" : ""}</button></div></div><div class="cats">${lst.map(c => { const p = c.b > 0 ? c.sp / c.b : (c.sp > 0 ? 1 : 0), r = c.b - c.sp, nob = c.b <= 0, col = nob ? "#C9CBD1" : p > 1 ? "var(--red)" : p > .85 && !E.fixes.some(f => f.c === c.n) ? "var(--amber)" : GC[c.g];
     return `<div class="cat" data-a="${c.n === CL ? "classer" : "cat"}" data-x="${esc(c.n)}" role="button" tabindex="0"><div class="top"><span class="dot" style="background:${GC[c.g]}"></span><span class="nm">${esc(c.n)}</span><span class="am num">${eur(c.sp)}${nob ? "" : ` <small>/ ${eur(c.b)}</small>`}</span><span class="rs num ${nob ? "" : r < -.5 ? "ko" : "ok"}" ${nob ? 'style="color:var(--mut)"' : ""}>${nob ? (c.n === CL ? "à classer" : "sans budget") : r < -.5 ? "+" + eur(-r) : "reste " + eur(Math.max(0, r))}</span></div><div class="bar"><i data-w="${Math.min(100, Math.max(0, p * 100))}" style="background:${col}"></i></div></div>`; }).join("") || `<div class="empty">${CATMODE === "over" ? "Aucune catégorie dépassée" : "Aucune dépense ce mois-ci"}</div>`}</div><div class="row2"><button class="more" data-a="budgets">Tous les budgets</button><button class="more" data-a="gerer">Groupes et catégories</button></div></div>`;
   // graphique
-  h += `<div class="card s8 tg-evol chartc"><div class="ct"><h2>${PER && NM > 12 ? "Mois par mois" : "Sur 12 mois"}</h2><span>touche un mois pour l'ouvrir</span></div><div class="clg"><span><i style="background:var(--green)"></i>Entrées <b class="num">${eur(S.ent)}</b></span><span><i style="background:var(--red)"></i>Dépenses <b class="num">${eur(S.dep)}</b></span><span><i style="background:var(--txt);border-radius:50%"></i>Solde <b class="num">${sg(S.sol)}</b></span></div><div class="ch" id="ch"></div></div>`;
+  h += `<div class="card s8 tg-evol chartc"><div class="ct"><h2>${PER && NM > 12 ? "Mois par mois" : "Sur 12 mois"}</h2><span>touche un mois pour l'ouvrir</span></div><div class="clg"><span><i style="background:var(--green)"></i>Entrées <b class="num">${eur(S.ent)}</b></span><span><i style="background:var(--red)"></i>Dépenses <b class="num">${eur(S.dep)}</b></span><span><i style="background:var(--txt);border-radius:50%"></i>Solde <b class="num">${sg(S.sol)}</b></span></div><div class="ch" id="ch"></div><button class="more" data-a="bilan">Bilan de ${MOIS[+moisBilan().slice(5) - 1]}</button></div>`;
   // comptes
-  const cps = [...new Set(E.ops.map(o => o.a))].map(a => [a, E.ops.filter(o => o.a === a && o.d <= t).reduce((x, o) => o.d > x ? o.d : x, ""), E.ops.some(o => o.a === a && !o.man)]);
-  h += `<div class="card s4 tg-evol"><div class="ct"><h2>Tes comptes</h2></div>${cps.map(([n, d, b], i) => { const j = d ? M.jours(d, t) : 0; return `<div class="acc"><span class="lg" style="background:${["#2F5BEA", "#00875A", "#B23A2A", "#5B3FC4", "#6B7280"][i % 5]}">${n === "Espèces" ? "€" : ini(n)}</span><span class="n"><b>${esc(n)}</b><small>${d ? "dernière opération le " + jma(d) : ""}</small></span><span class="${!b || j <= 10 ? "ok" : "wa"}" style="font-size:12px;font-weight:700">${!b ? "manuel" : j <= 1 ? "à jour" : "il y a " + j + " j"}</span></div>`; }).join("") || '<div class="empty">Aucun compte</div>'}<button class="more" data-a="importer">Importer un fichier</button></div>`;
+  const cps = comptes().map(a => [a, E.ops.filter(o => o.a === a && o.d <= t).reduce((x, o) => o.d > x ? o.d : x, ""), soldeCpt(a)]);
+  h += `<div class="card s4 tg-evol cptc"><div class="ct"><h2>Tes comptes</h2></div>${cps.map(([n, d, v], i) => `<div class="acc" data-a="soldes" role="button" tabindex="0"><span class="lg" style="background:${["#2F5BEA", "#00875A", "#B23A2A", "#5B3FC4", "#6B7280"][i % 5]}">${n === "Espèces" ? "€" : ini(n)}</span><span class="n"><b>${esc(n)}</b><small>${d ? "dernière opération le " + jma(d) : "aucune opération"}</small></span><span class="num" style="font-weight:700;${v == null ? "color:var(--mut);font-size:12px" : ""}">${v == null ? "solde ?" : eur(v, 2)}</span></div>`).join("") || '<div class="empty">Aucun compte</div>'}<div class="row2"><button class="more" data-a="soldes">Mes soldes</button><button class="more" data-a="importer">Importer</button></div></div>`;
+  h += carteEnv(CUR);
   // charges fixes
-  const cE = { ok: "#15794F", wait: "var(--mut)", miss: "#A86A0B", part: "#A86A0B" }, prev = fx.reduce((a, f) => a + f.montant, 0), pas = fx.reduce((a, f) => a + f.p, 0);
-  h += `<div class="card s12 tg-evol"><div class="ct"><h2>Charges fixes</h2>${fx.length ? `<span class="pill num">${eur(pas)} sur ${eur(prev)}</span>` : ""}</div>${fx.length ? `<div class="flist" style="margin-top:0">${fx.map(f => `<div class="fx" data-a="fixe" data-x="${f.ix}" role="button" tabindex="0"><span class="st" style="background:rgba(23,25,35,.06);color:${cE[f.e]}">${f.e === "ok" ? "✓" : f.e === "wait" ? "…" : "!"}</span><span class="n"><b>${esc(f.nom)}</b><small>${PER ? `passé ${f.nm} / ${NM} mois` : f.e === "ok" ? "payé" : f.e === "wait" ? "prévu le " + jm(f.d) : "pas vu ce mois-ci"}</small></span><span class="a num">${eur(f.e === "ok" || f.e === "part" ? f.p : f.montant, 2)}</span></div>`).join("")}</div>` : '<div class="empty">Loyer, électricité, téléphone… ajoute ce qui revient tous les mois.</div>'}<div class="row2"><button class="more" data-a="chercherFixes">Les repérer</button><button class="more" data-a="fixe" data-x="-1">＋ Ajouter</button></div></div>`;
+  const cE = { ok: "var(--ok)", wait: "var(--mut)", miss: "var(--warn)", part: "var(--warn)" }, prev = fx.reduce((a, f) => a + f.montant, 0), pas = fx.reduce((a, f) => a + f.p, 0);
+  h += `<div class="card s12 tg-evol"><div class="ct"><h2>Charges fixes</h2>${fx.length ? `<span class="pill num">${eur(pas)} sur ${eur(prev)}</span>` : ""}</div>${fx.length ? `<div class="flist" style="margin-top:0">${fx.map(f => `<div class="fx" data-a="fixe" data-x="${f.ix}" role="button" tabindex="0"><span class="st" style="background:rgba(var(--n),.06);color:${cE[f.e]}">${f.e === "ok" ? "✓" : f.e === "wait" ? "…" : "!"}</span><span class="n"><b>${esc(f.nom)}</b><small>${PER ? `passé ${f.nm} / ${NM} mois` : f.e === "ok" ? "payé" : f.e === "wait" ? "prévu le " + jm(f.d) : "pas vu ce mois-ci"}</small></span><span class="a num">${eur(f.e === "ok" || f.e === "part" ? f.p : f.montant, 2)}</span></div>`).join("")}</div>` : '<div class="empty">Loyer, électricité, téléphone… ajoute ce qui revient tous les mois.</div>'}<div class="row2"><button class="more" data-a="chercherFixes">Les repérer</button><button class="more" data-a="fixe" data-x="-1">＋ Ajouter</button></div></div>`;
   // opérations
   h += `<div class="card s12 tg-ops" id="opsCard"><div class="ct"><h2>Opérations ${PER ? "de la période" : "du mois"}</h2><span id="opsN"></span></div><div class="tools"><input class="search" id="q" placeholder="Rechercher…" aria-label="Rechercher" value="${esc(FILT.q)}"><div class="gchips">${["Tout", "Revenus", ...GROUPES, CL, "Hors budget"].map(g => `<button class="gchip ${FILT.g === g ? "on" : ""}" data-a="filtre" data-x="${esc(g)}">${g !== "Tout" ? `<i style="background:${GC[g]}"></i>` : ""}${esc(g)}</button>`).join("")}</div></div><div id="opsL"></div></div>`;
   $("grid").innerHTML = h;
@@ -965,13 +1014,13 @@ function bref(S, cats, dpas, fx, PER, NM, FIRST, CUR, ep, FIN, t) {
   const dv = P.dep > 0 ? (S.dep - P.dep) / P.dep : null, w = dpas.slice().sort((a, b) => (b.sp - b.b) - (a.sp - a.b))[0], nx = cours ? fx.find(f => f.e === "wait") : null;
   const c = (k, v, s, a = "") => `<div class="ins ${a ? "click" : ""}" ${a}><div class="k">${k}</div><div class="v num">${v}</div><small>${s}</small></div>`;
   return `<div class="card s12 tg-accueil"><div class="ct"><h2>En bref</h2><span>${PER ? "sur la période" : "ce mois-ci"}</span></div><div class="insights">`
-    + (dv == null ? c("Dépenses", eur(S.dep), "premier mois suivi") : c("vs " + (PER ? "période d'avant" : moShort(prev[0])), `<span class="${dv > 0 ? "ko" : "ok"}">${dv > 0 ? "+" : "−"}${Math.abs(Math.round(dv * 100))} %</span>`, (cours ? eur(P.dep) + " à la même date" : "contre " + eur(P.dep))))
-    + (w ? c("Plus gros dépassement", `<span class="ko">+${eur(w.sp - w.b)}</span>`, esc(w.n), 'data-a="depassees" role="button" tabindex="0"') : c("Dépassements", '<span class="ok">Aucun</span>', "tout tient dans le budget"))
+    + (dv == null ? c("Dépenses", eur(S.dep), "premier mois suivi") : c("vs " + (PER ? "période d'avant" : moShort(prev[0])), `<span class="${dv > 0 ? "ko" : "ok"}">${dv > 0 ? "+" : "−"}${Math.abs(Math.round(dv * 100))} %</span>`, "contre " + eur(P.dep)))
+    + (w ? c("Plus gros dépassement", `<span class="ko">+${eur(w.sp - w.b)}</span>`, esc(w.n), 'data-a="depassees" role="button" tabindex="0"') : c("Dépassements", '<span class="ok">Aucun</span>', "budget tenu"))
     + (nx ? c("Prochaine charge", eur(nx.montant, nx.montant < 100 ? 2 : 0), esc(nx.nom) + " · le " + jm(nx.d), 'data-a="onglet" data-x="evol" role="button" tabindex="0"') : c("Charges fixes", fx.filter(f => f.p).length + " / " + fx.length, "passées", 'data-a="onglet" data-x="evol" role="button" tabindex="0"'))
-    + c("Rythme", eur(S.dep / Math.max(1, cours ? J + 1 : M.jours(cd, FIN) + 1)) + '<span style="font-size:14px;color:var(--mut)"> /jour</span>', S.ent > 0 ? (ep >= 0 ? Math.round(ep * 100) + " % de côté" : "dépenses > entrées") : "aucune entrée notée") + "</div></div>";
+    + c("Rythme", eur(S.dep / Math.max(1, cours ? J + 1 : M.jours(cd, FIN) + 1)) + '<span style="font-size:14px;color:var(--mut)"> /jour</span>', S.ent > 0 ? (ep >= 0 ? Math.round(ep * 100) + " % non dépensé" : "dépenses > entrées") : "aucune entrée notée") + "</div></div>";
 }
 function listeOps() {
-  const q = M.plat(FILT.q), s = new Set(moisSel()), L = E.ops.filter(o => (q ? true : s.has(o.mo)) && (FILT.g === "Tout" || o.g === FILT.g) && (!q || M.plat(o.l + " " + o.c + " " + o.a + " " + (o.brut || "")).includes(q))).sort((a, b) => b.d.localeCompare(a.d) || a.m - b.m);
+  const q = M.plat(FILT.q), s = new Set(moisSel()), L = OPS.filter(o => (q ? true : s.has(o.mo)) && (FILT.g === "Tout" || o.g === FILT.g) && (!q || M.plat(o.l + " " + o.c + " " + o.a + " " + (o.brut || "")).includes(q))).sort((a, b) => b.d.localeCompare(a.d) || a.m - b.m);
   $("opsN").textContent = pl(L.length, "opération") + (q ? " (tous les mois)" : "");
   let h = "", cur = ""; L.slice(0, OPLIM).forEach(o => { if (o.d !== cur) { cur = o.d; const d = new Date(cur + "T12:00:00"), tot = L.filter(x => x.d === cur && x.t !== "H").reduce((a, x) => a + x.m, 0); h += `<div class="day"><span>${JOURS[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]}${q ? " " + d.getFullYear() : ""}</span><span class="num">${tot ? sg(tot, 2) : ""}</span></div>`; } h += ligneOp(o, 2); });
   if (L.length > OPLIM) h += `<button class="more" data-a="plus">Afficher plus (${L.length - OPLIM})</button>`;
@@ -981,11 +1030,11 @@ function graphe(st, MS) {
   const el = $("ch"); if (!el) return; const W = el.clientWidth || (innerWidth - 64), H = 250, g = 44, bas = 24, hh = H - bas - 8; if (W < 60) return;
   let mx = Math.max(100, ...st.map(x => Math.max(x.ent, x.dep))), mn = Math.min(0, ...st.map(x => Math.min(x.sol, x.ent, x.dep))); const pas = (() => { const r = (mx - mn) / 4, p = Math.pow(10, Math.floor(Math.log10(r))); return [1, 2, 2.5, 5, 10].map(k => k * p).find(k => k >= r); })(); mx = Math.ceil(mx / pas) * pas; mn = Math.floor(mn / pas) * pas;
   const Y = v => 8 + (mx - v) / (mx - mn) * hh, cw = (W - g) / st.length, bw = Math.min(16, cw * .3), X = i => g + cw * (i + .5); let s = "";
-  for (let v = mn; v <= mx + .1; v += pas) s += `<line x1="${g}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(23,25,35,${Math.abs(v) < .1 ? .22 : .07})"/><text x="${g - 8}" y="${Y(v) + 4}" text-anchor="end">${Math.abs(v) >= 1000 ? (v / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " k" : Math.round(v)}</text>`;
+  for (let v = mn; v <= mx + .1; v += pas) s += `<line x1="${g}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:rgba(var(--n),${Math.abs(v) < .1 ? .22 : .08})"/><text x="${g - 8}" y="${Y(v) + 4}" text-anchor="end">${Math.abs(v) >= 1000 ? (v / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " k" : Math.round(v)}</text>`;
   const barre = (x, v, c, op) => { const h = Math.abs(Y(0) - Y(v)); return h < .5 ? "" : `<rect x="${x}" y="${Math.min(Y(0), Y(v))}" width="${bw}" height="${h}" rx="${Math.min(4, bw / 2, h / 2)}" fill="${c}" opacity="${op}"/>`; };
   st.forEach((x, i) => { const on = MS.includes(x.m) ? 1 : .45; s += barre(X(i) - bw - 1, x.ent, "var(--green)", on) + barre(X(i) + 1, x.dep, "var(--red)", on); if (cw > 44 || (st.length - 1 - i) % Math.ceil(44 / cw) === 0) s += `<text x="${X(i)}" y="${H - 4}" text-anchor="middle" ${on === 1 ? 'style="fill:var(--txt);font-weight:700"' : ""}>${cw > 60 ? moShort(x.m) : MAB[+x.m.slice(5) - 1]}</text>`; });
   const P = st.map((x, i) => x.ops.length ? [X(i), Y(x.sol), x] : null).filter(Boolean);
-  if (P.length) s += `<polyline points="${P.map(p => p[0] + "," + p[1]).join(" ")}" fill="none" stroke="var(--txt)" stroke-width="2.5" stroke-linejoin="round"/>` + P.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="${MS.includes(p[2].m) ? 5 : 3}" fill="#fff" stroke="var(--txt)" stroke-width="2"/>`).join("");
+  if (P.length) s += `<polyline points="${P.map(p => p[0] + "," + p[1]).join(" ")}" fill="none" stroke="var(--txt)" stroke-width="2.5" stroke-linejoin="round"/>` + P.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="${MS.includes(p[2].m) ? 5 : 3}" style="fill:var(--card)" stroke="var(--txt)" stroke-width="2"/>`).join("");
   st.forEach((x, i) => s += `<rect class="hit" x="${X(i) - cw / 2}" y="0" width="${cw}" height="${H}" data-a="choisir" data-x="${x.m}"><title>${moLab(x.m)} : entrées ${eur(x.ent)}, dépenses ${eur(x.dep)}, solde ${sg(x.sol)}</title></rect>`);
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Entrées, dépenses et solde par mois">${s}</svg>`;
 }
@@ -1000,13 +1049,16 @@ function feuille(h, fin) { $("toast").classList.remove("on"); $("mod").innerHTML
 function cacher() { OUV = false; $("ov").classList.remove("on"); document.activeElement && document.activeElement.blur(); const f = FERM; FERM = null; if (f) f(); }
 function fermer() { if (!OUV) return; const h = history.state && history.state.f; cacher(); if (h) { RETOUR = true; history.back(); } }
 let RETOUR = false; addEventListener("popstate", () => { if (RETOUR) { RETOUR = false; return; } if (OUV) cacher(); });
-const ok = (msg) => { garder(); fermer(); rendre(); if (msg) toast(msg); };
+const ok = (msg, definitif) => { garder(); const p = PREC; fermer(); rendre(); if (msg) toast(msg, definitif ? null : p); };
 
 const ordreG = (s, vir) => vir ? ["Hors budget", ...(s > 0 ? ["Revenus", ...GROUPES] : GROUPES)] : s > 0 ? ["Revenus", "Hors budget", ...GROUPES] : [...GROUPES, "Hors budget"];
 const grille = (s, sel, act = "gc", vir, sauf) => ordreG(s, vir).map(g => { const L = E.cats.filter(c => c.g === g && c.n !== "Carte à débit différé" && c.n !== sauf); return L.length ? `<div class="cg"><h4>${esc(g)}</h4><div>${L.map(c => `<button class="cc ${c.n === sel ? "on" : ""}" data-a="${act}" data-x="${esc(c.n)}"><i style="background:${GC[g]}"></i>${esc(c.n)}</button>`).join("")}</div></div>` : ""; }).join("");
 const num = id => M.montant($(id).value);
 
 let F = {}; // formulaire en cours
+const puces = (L, sel, act) => L.map(n => `<button class="cc ${n === sel ? "on" : ""}" data-a="${act}" data-x="${esc(n)}"><i style="background:${GC[CATI[n].g]}"></i>${esc(n)}</button>`).join("");
+// choix court : les plus probables, le reste sur demande
+const choix = () => { const L = suggerer(F.o || { l: $("fL") ? $("fL").value : F.f ? F.f.nom : "", m: F.s, ty: F.f !== undefined ? "prlv" : "", man: 1 }, 4); if (F.c && CATI[F.c] && !L.includes(F.c)) { L.unshift(F.c); L.length = Math.min(L.length, 4); } return F.tout ? grille(F.s, F.c) : `<div class="cg" style="margin-bottom:4px"><h4>Catégorie</h4><div>${puces(L, F.c, "gc")}</div></div><button class="lnk" data-a="gtout" style="margin-bottom:8px">Toutes les catégories</button>`; };
 function formOp(o) {
   F = o ? { o, c: o.c, s: o.m < 0 ? -1 : 1 } : { o: null, c: parDefaut("Courses", "D"), s: -1 }; const man = !o || o.man;
   const cp = [...new Set([...E.ops.map(x => x.a), "Espèces"])]; if (cp.length === 1) cp.unshift("Compte courant"); const pref = o ? o.a : (E.prof.cpt && cp.includes(E.prof.cpt) ? E.prof.cpt : cp[0]);
@@ -1015,20 +1067,21 @@ function formOp(o) {
     <div class="f"><label for="fM">Montant</label><input id="fM" class="amt num" inputmode="decimal" autocomplete="off" placeholder="0,00 €" value="${o ? String(Math.abs(o.m)).replace(".", ",") : ""}"></div>
     <div class="f"><label for="fL">Libellé</label><input id="fL" autocomplete="off" placeholder="Boulangerie, plein d'essence…" value="${o ? esc(o.l) : ""}"></div>
     <div class="row2"><div class="f"><label for="fD">Date</label><input id="fD" type="date" value="${o ? o.d : auj()}"></div><div class="f"><label for="fA">Compte</label><select id="fA">${cp.map(a => `<option ${a === pref ? "selected" : ""}>${esc(a)}</option>`).join("")}</select></div></div>`
-      : `<p class="sub">${sg(o.m, 2)} · ${jma(o.d)} · ${esc(o.a)}<br>${esc(o.brut || "")}</p><label class="chk"><input type="checkbox" id="fT" checked><span>Toujours classer « ${esc(o.l)} » dans la catégorie choisie</span></label>`}
-    <div id="grl">${grille(F.s, F.c)}</div>
-    <button class="btn primary full" data-a="opOk">Enregistrer</button>${o ? `<button class="btn ghost danger full" data-a="opDel">Supprimer</button>` : ""}<button class="btn ghost full" data-a="fermer">Annuler</button>`);
+      : `<p class="sub">${sg(o.m, 2)} · ${jma(o.d)} · ${esc(o.a)}<br>${esc(o.brut || "")}</p><label class="chk" ${o.p ? "hidden" : ""}><input type="checkbox" id="fT" ${o.p ? "" : "checked"}><span>Toujours classer « ${esc(o.l)} » ainsi</span></label>`}
+    ${o && o.p ? `<div class="cg" style="margin-bottom:8px"><h4>Partagée en ${o.p.length}</h4></div>${o.p.map(q => `<div class="ln"><span class="n">${esc(q.c)}</span><b class="num">${eur(Math.abs(q.m), 2)}</b></div>`).join("")}<div style="height:12px"></div>` : '<div id="grl"></div>'}
+    <button class="btn primary full" data-a="opOk">Enregistrer</button>${o ? `<div class="row2"><button class="btn full" data-a="partager">${o.p ? "Changer le partage" : "Partager"}</button><button class="btn danger full" data-a="opDel">Supprimer</button></div>` : ""}<button class="btn ghost full" data-a="fermer">Annuler</button>`);
+  if ($("grl")) $("grl").innerHTML = choix();
   if (!o && !MOB()) setTimeout(() => $("fM") && $("fM").focus(), 80);
-  if (!o) $("fL").onblur = () => { if (F.main) return; const c = existe(M.categorie({ m: F.s, l: $("fL").value, brut: "", ty: "carte", so: "" }, ctx())); if (c !== CL && $("fL").value.trim()) { F.c = c; $("grl").innerHTML = grille(F.s, F.c); } };
+  if (!o) $("fL").onblur = () => { if (F.main) return; const c = existe(M.categorie({ m: F.s, l: $("fL").value, brut: "", ty: "carte", so: "" }, ctx())); if (c !== CL && $("fL").value.trim()) { F.c = c; $("grl").innerHTML = choix(); } };
 }
-function regle(s, g, c) { E.regles = E.regles.filter(r => !(r.s === s && r.g === g)); E.regles.push({ s, g, c }); let n = 0; E.ops.forEach(o => { if (!o.v && !o.man && (o.m < 0 ? -1 : 1) === g && M.signature(o.l) === s) { o.c = c; n++; } }); return n; }
+function regle(s, g, c) { E.regles = E.regles.filter(r => !(r.s === s && r.g === g)); E.regles.push({ s, g, c }); let n = 0; E.ops.forEach(o => { if (!o.v && !o.man && !o.p && (o.m < 0 ? -1 : 1) === g && M.signature(o.l) === s) { o.c = c; n++; } }); return n; }
 
-let CQ = [], CN = 0, CFIN = null;
-function classer(max, fin, seul) { CQ = aClasser().filter(x => !seul || x.ops.some(o => seul.has(o.i))).slice(0, max || 999); CN = 0; CFIN = fin || null; if (!CQ.length) { toast("Tout est classé"); if (fin) fin(); return; } carteClasser(); }
+let CQ = [], CN = 0, CFIN = null, CAV = null;
+function classer(max, fin, seul) { CQ = aClasser().filter(x => !seul || x.ops.some(o => seul.has(o.i))).slice(0, max || 999); CN = 0; CFIN = fin || null; CAV = CAV || COURS; if (!CQ.length) { toast("Tout est classé"); if (fin) fin(); return; } carteClasser(); }
 function carteClasser() {
-  const x = CQ[CN]; if (!x) { if (!CFIN) toast("✓ Terminé"); fermer(); return; }
+  const x = CQ[CN]; if (!x) { fermer(); return; }
   const o = x.ops[0];
-  feuille(`<p class="sub" style="margin:0 0 10px">${CN + 1} sur ${CQ.length}</p><h3>${esc(o.l)}</h3><p class="sub"><b class="num" style="color:var(--txt);font-size:16px">${sg(x.tot, 2)}</b> · ${x.ops.length > 1 ? x.ops.length + " opérations" : jma(o.d)} · ${esc(o.a)}${o.brut && M.plat(o.brut) !== M.plat(o.l) ? "<br>" + esc(o.brut.slice(0, 90)) : ""}</p>${grille(x.g, "", "clOk", o.ty === "vir")}<button class="btn ghost full" data-a="clNext">Passer</button><button class="btn ghost full" data-a="clFin">Terminer plus tard</button>`, () => { garder(); const f = CFIN; CFIN = null; if (E.pret) rendre(); if (f) f(); });
+  feuille(`<p class="sub" style="margin:0 0 10px">${CN + 1} sur ${CQ.length}</p><h3>${esc(o.l)}</h3><p class="sub"><b class="num" style="color:var(--txt);font-size:16px">${sg(x.tot, 2)}</b> · ${x.ops.length > 1 ? x.ops.length + " opérations" : jma(o.d)} · ${esc(o.a)}${o.brut && M.plat(o.brut) !== M.plat(o.l) ? "<br>" + esc(o.brut.slice(0, 90)) : ""}</p><div class="cg"><h4>Suggestions</h4><div>${puces(suggerer(o, 4), "", "clOk")}</div></div>${grille(x.g, "", "clOk", o.ty === "vir")}<button class="btn ghost full" data-a="clNext">Passer</button><button class="btn ghost full" data-a="clFin">Terminer plus tard</button>`, () => { garder(); const f = CFIN, p = CAV; CFIN = CAV = null; if (E.pret) rendre(); if (f) f(); else if (p && p !== COURS) toast(aClasser().length ? "✓ Enregistré" : "✓ Tout est classé", p); });
 }
 
 /* ---------- import ---------- */
@@ -1070,8 +1123,8 @@ function vueCols(i) {
 const mn = (i, t, s, a) => `<button class="mn" data-a="${a}"><i>${svg(i)}</i><span>${t}<small>${s}</small></span></button>`;
 function reglages() {
   feuille(`<h3>Réglages</h3><p class="sub" style="margin-bottom:6px">${E.demo ? "Exemple avec des chiffres inventés" : pl(E.ops.length, "opération") + " sur cet appareil"}</p>`
-    + mn("imp", "Importer un fichier", "CSV ou OFX de ta banque", "importer") + mn("sav", "Sauvegarder", E.sauv ? "dernière le " + jma(E.sauv) : "jamais fait", "sauver") + mn("res", "Restaurer une sauvegarde", "nouveau téléphone ou retour en arrière", "restaurer")
-    + mn("bud", "Budgets", "le montant prévu par catégorie", "budgets") + mn("cat", "Groupes et catégories", "ajouter, déplacer, supprimer", "gerer") + mn("moi", "Mon profil", "prénom, début du mois, rappel, couleur", "profil") + mn("del", "Tout effacer", "repartir de zéro", "effacer") + `<button class="btn ghost full" data-a="fermer">Fermer</button>`);
+    + mn("imp", "Importer un fichier", "CSV ou OFX de ta banque", "importer") + mn("sav", "Sauvegarde", E.sauv ? "dernière le " + jma(E.sauv) : "jamais faite", "sauver") + mn("xls", "Exporter vers Excel", "toutes les opérations dans un tableau", "excel")
+    + mn("bud", "Budgets", "le montant prévu par catégorie", "budgets") + mn("cat", "Groupes et catégories", "ajouter, renommer, supprimer", "gerer") + mn("moi", "Mon profil", "prénom, début du mois, rappel", "profil") + mn("aff", "Affichage", "mode sombre, taille du texte, couleur", "affichage") + mn("del", "Tout effacer", "repartir de zéro", "effacer") + `<button class="btn ghost full" data-a="fermer">Fermer</button>`);
 }
 const champsProfil = () => `<div class="row2"><div class="f"><label for="pP">Prénom</label><input id="pP" value="${esc(E.prof.prenom)}" autocomplete="given-name"></div><div class="f"><label for="pN">Nom (facultatif)</label><input id="pN" value="${esc(E.prof.nom)}" autocomplete="family-name"></div></div><p class="sub">Le nom sert à reconnaître les virements entre tes propres comptes. Il reste sur cet appareil.</p>`;
 const champCoul = () => `<div class="f" style="margin-bottom:6px"><label>Couleur</label></div><div class="cols">${COUL.map((c, i) => `<button class="${i === E.prof.coul ? "on" : ""}" style="background:${c}" data-a="coul" data-x="${i}" aria-label="Couleur ${i + 1}"></button>`).join("")}</div>`;
@@ -1086,26 +1139,32 @@ const USU = [["Loyer ou crédit immobilier", "Loyer / crédit immobilier"], ["É
 const lignesUsu = () => USU.map(([n], i) => `<div class="ln"><span class="n"><b>${n}</b></span><input type="text" inputmode="decimal" data-um="${i}" placeholder="0 €" aria-label="Montant ${n}"><input type="text" inputmode="numeric" data-uj="${i}" value="5" style="width:52px;text-align:center;padding:0" aria-label="Jour ${n}"></div>`).join("");
 const prendreUsu = () => document.querySelectorAll("[data-um]").forEach(e => { const i = +e.dataset.um, m = M.montant(e.value), j = document.querySelector(`[data-uj="${i}"]`); if (m > 0) E.fixes.push({ s: "=" + USU[i][1], nom: USU[i][0], montant: m, jour: Math.min(31, Math.max(1, parseInt(j.value) || 5)), c: USU[i][1] }); });
 let PF = []; const prendreFixes = () => document.querySelectorAll("[data-f]").forEach(i => { if (i.checked) E.fixes.push(PF[+i.dataset.f]); });
-const nouvFixes = () => PF = M.recurrentes(E.ops).filter(f => !E.fixes.some(x => x.s === f.s || x.s === "=" + f.c));
+const nouvFixes = () => PF = M.recurrentes(E.ops.map(o => Object.assign({}, o, { c: orig(o.c) }))).map(f => Object.assign(f, { c: existe(f.c), s: f.s[0] === "=" ? "=" + existe(f.s.slice(1)) : f.s })).filter(f => !E.fixes.some(x => x.s === f.s || x.s === "=" + f.c));
 
 /* ---------- groupes et catégories ---------- */
 const optG = (sel, L = GROUPES) => L.map(g => `<option value="${esc(g)}" ${g === sel ? "selected" : ""}>${esc(g)}</option>`).join("");
 const memeNom = (a, b) => M.plat(a) === M.plat(b);
 function gerer() {
-  feuille(`<h3>Groupes et catégories</h3><p class="sub">Touche une catégorie pour la changer de groupe ou la supprimer.</p><div class="row2" style="margin-bottom:20px"><button class="btn primary" data-a="newGrp">＋ Groupe</button><button class="btn" data-a="newCat">＋ Catégorie</button></div>`
-    + [...GROUPES, "Revenus"].map(g => `<div class="cg"><h4 class="gh"><span><i style="background:${GC[g]}"></i>${esc(g)}</span>${g !== "Revenus" ? `<button class="lnk" data-a="grpDel" data-x="${esc(g)}" aria-label="Supprimer le groupe ${esc(g)}">Supprimer</button>` : ""}</h4><div>${E.cats.filter(c => c.g === g).map(c => `<button class="cc" data-a="cat" data-x="${esc(c.n)}">${esc(c.n)}</button>`).join("")}</div></div>`).join("") + `<button class="btn ghost full" data-a="fermer">Fermer</button>`);
+  feuille(`<h3>Groupes et catégories</h3><p class="sub">Touche une catégorie pour la renommer, la déplacer ou la supprimer.</p><div class="row2" style="margin-bottom:20px"><button class="btn primary" data-a="newGrp">＋ Groupe</button><button class="btn" data-a="newCat">＋ Catégorie</button></div>`
+    + [...GROUPES, "Revenus"].map(g => `<div class="cg"><h4 class="gh"><span><i style="background:${GC[g]}"></i>${esc(g)}</span>${g !== "Revenus" ? `<button class="lnk" data-a="grpMod" data-x="${esc(g)}" aria-label="Modifier le groupe ${esc(g)}">Modifier</button>` : ""}</h4><div>${E.cats.filter(c => c.g === g).map(c => `<button class="cc" data-a="cat" data-x="${esc(c.n)}">${esc(c.n)}</button>`).join("")}</div></div>`).join("") + `<button class="btn ghost full" data-a="fermer">Fermer</button>`);
 }
 // retire la catégorie ; ses opérations vont dans « vers », ou dans « À classer » si vers est vide
 function retirerCat(n, vers) {
-  const c = CATI[n], L = E.ops.filter(o => o.c === n).sort((a, b) => a.d < b.d ? 1 : -1), deja = vers && E.ops.some(o => o.c === vers);
+  const c = CATI[n], L = OPS.filter(o => o.c === n).sort((a, b) => a.d < b.d ? 1 : -1), deja = vers && OPS.some(o => o.c === vers); E.env.forEach(e => { if (e.c === n) e.c = vers || ""; });
   E.fixes.forEach(f => { if (f.s === "=" + n) { if (vers && !deja) f.s = "=" + vers; else if (L.length) f.s = M.signature(L[0].l); else { f.s = M.signature(f.nom); f.man = 1; } } if (f.c === n) f.c = vers || ""; });
-  L.forEach(o => { o.c = vers || CL; if (!vers) delete o.v; });
+  L.forEach(o => { poser(o, vers || CL); if (!vers) delete o.v; });
   E.regles = vers ? E.regles.map(r => r.c === n ? Object.assign({}, r, { c: vers }) : r) : E.regles.filter(r => r.c !== n);
   E.alias = E.alias.filter(a => a[0] !== n && (vers || a[1] !== n)).map(a => a[1] === n ? [a[0], vers] : a); if (vers) { E.alias.push([n, vers]); if (CATI[vers].t === "D") CATI[vers].b = M.r2((+CATI[vers].b || 0) + (+c.b || 0)); }
   E.cats = E.cats.filter(x => x !== c); return new Set(L.map(o => o.i));
 }
 const ajoutCat = (n, g) => { E.alias = E.alias.filter(a => a[0] !== n); E.cats.push({ n, g, t: g === "Revenus" ? "E" : "D", b: 0, p: 1 }); };
 const prise = n => memeNom(n, CL) || E.cats.some(c => memeNom(c.n, n));
+const pastilles = () => `<div class="cols wrapc">${GP.map((c, i) => `<button class="${i === F.k ? "on" : ""}" style="background:${c}" data-a="grpCoul" data-x="${i}" aria-label="Couleur ${i + 1}"></button>`).join("")}</div>`;
+function renommer(c, n) { // l'ancien nom reste connu : les prochaines opérations suivent
+  const v = c.n; c.o = c.o || v; OPS.forEach(o => { if (o.c === v) poser(o, n); }); E.ops.forEach(o => { if (o.c === v) o.c = n; }); c.n = n;
+  E.regles.forEach(r => { if (r.c === v) r.c = n; }); E.env.forEach(e => { if (e.c === v) e.c = n; }); E.fixes.forEach(f => { if (f.c === v) f.c = n; if (f.s === "=" + v) f.s = "=" + n; });
+  E.alias = E.alias.filter(a => a[0] !== n).map(a => a[1] === v ? [a[0], n] : a); E.alias.push([v, n]);
+}
 const champNG = () => `<input class="ngc" autocomplete="off" maxlength="30" aria-label="Nom de la catégorie" placeholder="Nom de la catégorie">`;
 
 /* ---------- sauvegarde ---------- */
@@ -1113,9 +1172,9 @@ const nomSauv = () => "mes-comptes" + (E.prof.prenom ? "-" + M.plat(E.prof.preno
 const contenu = () => JSON.stringify({ app: "mes-comptes", date: auj(), etat: E });
 function sauver() {
   const f = new File([contenu()], nomSauv(), { type: "text/plain" }), p = !!(navigator.canShare && navigator.canShare({ files: [f] }));
-  feuille(`<h3>Sauvegarder</h3><p class="sub">Un fichier avec toutes tes opérations et tes réglages. Garde-le ailleurs que sur ce téléphone : dans ton Drive, iCloud ou envoyé à toi-même par mail. Il n'est pas protégé par un mot de passe, alors ne le partage avec personne.</p>${p ? `<button class="btn primary full" data-a="sauvP">Envoyer vers Drive, mail…</button>` : ""}<button class="btn ${p ? "" : "primary"} full" data-a="sauvT">Télécharger le fichier</button><button class="btn ghost full" data-a="fermer">Annuler</button>`);
+  feuille(`<h3>Sauvegarde</h3><p class="sub">Un fichier avec toutes tes opérations et tes réglages. Garde-le ailleurs que sur ce téléphone : dans ton Drive, iCloud ou envoyé à toi-même par mail. Il n'est pas protégé par un mot de passe, alors ne le partage avec personne.</p>${p ? `<button class="btn primary full" data-a="sauvP">Envoyer vers Drive, mail…</button>` : ""}<button class="btn ${p ? "" : "primary"} full" data-a="sauvT">Télécharger le fichier</button><button class="btn ghost full" data-a="restaurer">Restaurer une sauvegarde</button><button class="btn ghost full" data-a="fermer">Annuler</button>`);
 }
-const sauvOk = () => { E.sauv = auj(); ok("✓ Sauvegarde faite"); };
+const sauvOk = () => { E.sauv = auj(); ok("✓ Sauvegarde faite", 1); };
 function restaurer() {
   feuille(`<h3>Restaurer</h3><p class="sub">Choisis un fichier de sauvegarde « mes-comptes ». ${E.ops.length && !E.demo ? "<b>Il remplacera tout ce qui est actuellement dans l'appli.</b>" : ""}</p><label class="drop">Choisir la sauvegarde<input type="file" id="fr"></label><button class="btn ghost full" data-a="fermer">Annuler</button>`);
   $("fr").onchange = async () => { try { const j = JSON.parse(await $("fr").files[0].text()); if (j.app !== "mes-comptes") throw 0; const n = assainir(j.etat); feuille(`<h3>Restaurer cette sauvegarde ?</h3><p class="sub">Sauvegarde du ${esc(jma(String(j.date || auj()).slice(0, 10)))} : ${pl(n.ops.length, "opération")}${n.prof.prenom ? ", " + esc(n.prof.prenom) : ""}.</p><button class="btn primary full" data-a="resOk">Restaurer</button><button class="btn ghost full" data-a="fermer">Annuler</button>`); F = { n }; } catch (e) { toast("Ce fichier n'est pas une sauvegarde de l'appli"); } };
@@ -1124,12 +1183,16 @@ function assainir(x) { // ne garde que des valeurs attendues
   const n = neuf(), s = (v, l = 160) => String(v == null ? "" : v).slice(0, l), nb = v => isFinite(+v) ? +v : 0, dt = v => /^\d{4}-\d\d-\d\d$/.test(v) ? v : "";
   if (!x || !Array.isArray(x.ops)) throw 0; const p = x.prof || {};
   n.pret = true; n.prof = { prenom: s(p.prenom, 30), nom: s(p.nom, 40), debut: Math.min(28, Math.max(1, nb(p.debut) | 0)), coul: Math.min(4, Math.max(0, nb(p.coul) | 0)), cpt: s(p.cpt, 40) };
-  n.groupes = (Array.isArray(x.groupes) ? x.groupes : []).filter(g => g && g.n && !GBASE.includes(g.n)).map(g => ({ n: s(g.n, 40), k: Math.min(GP.length - 1, Math.max(0, nb(g.k) | 0)) }));
+  const gr = (Array.isArray(x.groupes) ? x.groupes : []).filter(g => g && g.n && !GBASE.includes(g.n)).map(g => ({ n: s(g.n, 40), k: Math.min(GP.length - 1, Math.max(0, nb(g.k) | 0)) }));
+  n.groupes = x.gv === 2 ? gr : GDEF.map((g, i) => ({ n: g, k: 8 + i })).concat(gr.filter(g => !GDEF.includes(g.n)));
+  const mois = v => /^\d{4}-\d\d$/.test(v) ? v : "", L = v => Array.isArray(v) ? v.filter(Boolean) : [];
+  n.soldes = L(x.soldes).filter(z => dt(z.d) && isFinite(+z.m)).map(z => ({ a: s(z.a, 40), d: z.d, m: M.r2(+z.m), x: z.x ? 1 : 0 })); n.vus = L(x.vus).map(v => s(v, 80)).slice(-200);
+  n.env = L(x.env).map(e => ({ i: s(e.i, 30) || M.uid(), n: s(e.n, 40), cible: Math.max(0, nb(e.cible)), ech: mois(e.ech), an: e.an ? 1 : 0, c: s(e.c, 40), mis: Math.max(0, nb(e.mis)), fait: mois(e.fait), cre: mois(e.cre) })); if (p.ns) n.prof.ns = 1; n.prof.th = [0, 1, 2].includes(p.th) ? p.th : 0; n.prof.gr = p.gr ? 1 : 0;
   n.alias = (Array.isArray(x.alias) ? x.alias : []).filter(a => Array.isArray(a) && a.length === 2).map(a => [s(a[0], 40), s(a[1], 40)]);
-  if (Array.isArray(x.cats) && x.cats.length) n.cats = x.cats.filter(c => c && ["D", "E", "H"].includes(c.t) && (GBASE.includes(c.g) || n.groupes.some(g => g.n === c.g))).map(c => ({ n: s(c.n, 40), g: c.g, t: c.t, b: Math.max(0, nb(c.b)), p: c.p ? 1 : 0 }));
+  if (Array.isArray(x.cats) && x.cats.length) n.cats = x.cats.filter(c => c && ["D", "E", "H"].includes(c.t) && (GBASE.includes(c.g) || n.groupes.some(g => g.n === c.g))).map(c => ({ n: s(c.n, 40), g: c.g, t: c.t, b: Math.max(0, nb(c.b)), p: c.p ? 1 : 0, o: s(c.o, 40) }));
   n.fixes = (x.fixes || []).map(f => ({ s: s(f.s, 60), nom: s(f.nom, 60), montant: nb(f.montant), jour: Math.min(31, Math.max(1, nb(f.jour) | 0)), c: s(f.c, 40), man: f.man ? 1 : 0 }));
   n.regles = (x.regles || []).map(r => ({ s: s(r.s, 40), g: r.g > 0 ? 1 : -1, c: s(r.c, 40) }));
-  n.ops = x.ops.filter(o => o && dt(o.d) && isFinite(+o.m)).map(o => { const z = { i: s(o.i, 30) || M.uid(), d: o.d, m: M.r2(+o.m), l: s(o.l, 60), c: s(o.c, 40), a: s(o.a, 40), ty: s(o.ty, 12) }; if (o.brut) z.brut = s(o.brut); if (o.so) z.so = s(o.so, 60); if (o.id) z.id = s(o.id, 80); if (o.tr) z.tr = s(o.tr, 40); if (o.mcc) z.mcc = s(o.mcc, 6); ["man", "v", "cd"].forEach(k => { if (o[k]) z[k] = 1; }); return z; });
+  n.ops = x.ops.filter(o => o && dt(o.d) && isFinite(+o.m)).map(o => { const z = { i: s(o.i, 30) || M.uid(), d: o.d, m: M.r2(+o.m), l: s(o.l, 60), c: s(o.c, 40), a: s(o.a, 40), ty: s(o.ty, 12) }; if (o.brut) z.brut = s(o.brut); if (o.so) z.so = s(o.so, 60); if (o.id) z.id = s(o.id, 80); if (o.tr) z.tr = s(o.tr, 40); if (o.mcc) z.mcc = s(o.mcc, 6); if (dt(o.dv)) z.dv = o.dv; if (Array.isArray(o.p) && o.p.length > 1) z.p = o.p.slice(0, 12).map(q => ({ c: s(q.c, 40), m: M.r2(nb(q.m)) })); ["man", "v", "cd", "ap"].forEach(k => { if (o[k]) z[k] = 1; }); return z; });
   n.formats = (Array.isArray(x.formats) ? x.formats : []).map(f => { const z = { h: s(f.h, 600), a: s(f.a, 40) }; if (f.cols) { z.cols = {}; for (const k of ["date", "lib", "mon", "deb", "cre", "det", "typ", "sous", "frais", "etat"]) z.cols[k] = f.cols[k] == null ? -1 : nb(f.cols[k]) | 0; z.inv = f.inv ? 1 : 0; } return z; });
   n.prof.ryt = [0, 15, 30].includes(p.ryt) ? p.ryt : 15; n.imp = dt(x.imp); n.sauv = dt(x.sauv); return n;
 }
@@ -1163,7 +1226,7 @@ function demo() {
   const F0 = [["Loyer", 620, 5, "Loyer / crédit immobilier"], ["Électricité", 74, 8, "Électricité / gaz"], ["Forfait mobile", 19.99, 12, "Internet / téléphone"], ["Assurance auto", 46.5, 10, "Assurance auto"], ["Mutuelle", 31.2, 6, "Mutuelle / prévoyance"], ["Abonnement vidéo", 8.99, 18, "Abonnements"]];
   const V = [["Supermarché", 25, 70, "Courses", 6], ["Boulangerie", 3, 9, "Courses", 5], ["Restaurant", 14, 38, "Restaurants", 2], ["Station-service", 35, 58, "Carburant", 2], ["Pharmacie", 6, 22, "Médecin / pharmacie", 1], ["Boutique", 20, 60, "Vêtements", 1], ["Cinéma", 9, 22, "Sorties & loisirs", 1], ["Animalerie", 18, 40, "Animaux", 1]];
   for (let k = 7; k >= 0; k--) { const m = M.addM(t.slice(0, 7), -k), dj = j => m + "-" + String(j).padStart(2, "0"), add = (l, v, j, c, ty) => { const d = dj(j); if (d <= t) L.push({ i: M.uid(), d, m: M.r2(v), l, c, a: "Compte courant", ty, man: 0 }); }; add("Salaire", 1780 + Math.round(r() * 60), 1, "Salaire", "vir"); if (r() > .5) add("Vente en ligne", 15 + r() * 40, 14, "Remboursements & ventes", "vir"); F0.forEach(f => add(f[0], -f[1], f[2], f[3], "prlv")); V.forEach(v => { for (let i = 0; i < v[4]; i++) add(v[0], -(v[1] + r() * (v[2] - v[1])), 1 + Math.floor(r() * 27), v[3], "carte"); }); }
-  E.ops = L; E.fixes = F0.map(f => ({ s: M.cleFixe({ l: f[0], c: f[3] }), nom: f[0], montant: f[1], jour: f[2], c: f[3] })); deriver(); const b = { "Courses": 320, "Restaurants": 50, "Carburant": 95, "Médecin / pharmacie": 20, "Vêtements": 40, "Sorties & loisirs": 25, "Animaux": 30 }; E.fixes.forEach(f => b[f.c] = Math.ceil(f.montant / 5) * 5); for (const c in b) CATI[c].b = b[c];
+  E.ops = L; E.fixes = F0.map(f => ({ s: M.cleFixe({ l: f[0], c: f[3] }), nom: f[0], montant: f[1], jour: f[2], c: f[3] })); deriver(); const b = { "Courses": 320, "Restaurants": 50, "Carburant": 95, "Médecin / pharmacie": 20, "Vêtements": 40, "Sorties & loisirs": 25, "Animaux": 30 }; E.fixes.forEach(f => b[f.c] = Math.ceil(f.montant / 5) * 5); for (const c in b) CATI[c].b = b[c]; const mc = t.slice(0, 7); E.soldes = [{ a: "Compte courant", d: t, m: 1184.6, x: 0 }]; E.env = [{ i: "d1", n: "Taxe foncière", cible: 780, ech: M.addM(mc, 10), an: 1, c: "Impôts", mis: 130, fait: "", cre: mc }, { i: "d2", n: "Vacances", cible: 900, ech: M.addM(mc, 7), an: 0, c: "", mis: 340, fait: "", cre: mc }];
   $("ob").classList.remove("on"); SEL = null; TAB = "accueil"; rendre(); scrollTo(0, 0);
 }
 
@@ -1177,58 +1240,206 @@ const A = {
   preset: k => { MODE = "periode"; RB = MLIST.length - 1; RA = k === "tout" ? 0 : k === "annee" ? MLIST.findIndex(m => m.startsWith(MLIST[RB].slice(0, 4))) : Math.max(0, RB - k + 1); SEL = MLIST[RB]; rendre(); },
   per: () => { const p = $("per"); p.classList.toggle("open"); $("perBtn").classList.toggle("on", p.classList.contains("open")); },
   filtre: g => { FILT.g = FILT.g === g ? "Tout" : g; if (TAB !== "ops" && MOB()) { FILT.g = g; A.onglet("ops"); } else { const e = document.querySelector(".gchips"), s = e ? e.scrollLeft : 0; rendre(); const f = document.querySelector(".gchips"); if (f) f.scrollLeft = s; if (!MOB()) $("opsCard").scrollIntoView({ block: "start" }); } },
-  op: i => { const o = E.ops.find(x => x.i === i); if (o) formOp(o); }, sens: x => { F.s = +x; F.c = F.s > 0 ? parDefaut("Salaire", "E") : parDefaut("Courses", "D"); $("sD").classList.toggle("on", F.s < 0); $("sE").classList.toggle("on", F.s > 0); $("grl").innerHTML = grille(F.s, F.c); },
-  gc: c => { F.c = c; F.main = 1; $("grl").innerHTML = grille(F.s, c); },
+  op: i => { const o = E.ops.find(x => x.i === i); if (o) formOp(o); }, sens: x => { F.s = +x; F.c = F.s > 0 ? parDefaut("Salaire", "E") : parDefaut("Courses", "D"); $("sD").classList.toggle("on", F.s < 0); $("sE").classList.toggle("on", F.s > 0); $("grl").innerHTML = choix(); },
+  gc: c => { F.c = c; F.main = 1; $("grl").innerHTML = choix(); },
   opOk: () => {
-    const o = F.o; if (!o || o.man) { const m = num("fM"), l = $("fL").value.trim(), d = M.date($("fD").value); if (!(m > 0)) return toast("Indique un montant"); if (!d) return toast("Indique une date"); const n = { d, m: M.r2(m) * F.s, l: (l || F.c).slice(0, 60), c: F.c, a: $("fA").value }; E.prof.cpt = n.a; if (o) Object.assign(o, n); else { E.ops.push(Object.assign({ i: M.uid(), ty: "autre", man: 1 }, n)); if (MODE === "mois") SEL = M.moisDe(d, E.prof.debut); } return ok("✓ Enregistré"); }
+    const o = F.o; if (!o || o.man) { const m = num("fM"), l = $("fL").value.trim(), d = M.date($("fD").value); if (!(m > 0)) return toast("Indique un montant"); if (!d) return toast("Indique une date"); const n = { d, m: M.r2(m) * F.s, l: (l || F.c).slice(0, 60), c: F.c, a: $("fA").value }; E.prof.cpt = n.a; if (o) { if (o.p && o.m !== n.m) delete o.p; if (o.p) delete n.c; Object.assign(o, n); } else { ajoutMan(Object.assign({ ty: "autre" }, n)); if (MODE === "mois") SEL = M.moisDe(d, E.prof.debut); } return ok("✓ Enregistré"); }
+    if (o.p) return fermer();
     if ($("fT").checked) { delete o.v; const n = regle(M.signature(o.l), o.m < 0 ? -1 : 1, F.c); o.c = F.c; ok("✓ " + pl(n, "opération classée", "opérations classées")); } else { o.c = F.c; o.v = 1; ok("✓ Enregistré"); }
   },
   opDel: () => { const o = F.o; feuille(`<h3>Supprimer ?</h3><p class="sub">${esc(o.l)}, ${sg(o.m, 2)} le ${jma(o.d)}.${o.man ? "" : " Elle reviendra si tu réimportes le même fichier. Pour l'écarter durablement, classe-la dans « À ignorer »."}</p><button class="btn primary full" data-a="opDel2">Supprimer</button><button class="btn ghost full" data-a="fermer">Annuler</button>`); }, opDel2: () => { E.ops = E.ops.filter(x => x !== F.o); ok("Opération supprimée"); },
-  classer: () => classer(), clOk: c => { const x = CQ[CN]; regle(x.s, x.g, c); x.ops.forEach(o => o.c = c); garder(); CN++; carteClasser(); }, clNext: () => { CN++; carteClasser(); }, clFin: fermer,
+  classer: () => classer(), clOk: c => { const x = CQ[CN]; if (!x.ops[0].src) regle(x.s, x.g, c); x.ops.forEach(o => poser(o, c)); garder(); CN++; carteClasser(); }, clNext: () => { CN++; carteClasser(); }, clFin: fermer,
   impVue: vueImport, cols: i => vueCols(+i),
   colsOk: () => { const c = { det: -1, typ: -1, sous: -1, frais: -1, etat: -1 };["date", "lib", "mon", "deb", "cre"].forEach(k => c[k] = +$("co_" + k).value); if (c.mon >= 0) c.deb = c.cre = -1; if (!M.complet(c)) return toast("Il manque le montant"); const x = IMP[F.i], r = M.lire(x.txt, x.nom, { cols: c, hi: F.hi, inv: $("co_inv").checked }); if (r.err) return toast("Aucune opération lisible avec ces colonnes"); Object.assign(x, r, { err: null, map: 1, inv: $("co_inv").checked, compte: x.compte || r.banque }); vueImport(); },
   impOk: () => {
-    if (E.demo) E = Object.assign(neuf(), { pret: true }); AVANT = E.pret ? JSON.stringify(E) : null; const R = { ajout: 0, doublon: 0, retrouve: 0 }; IMP.filter(x => !x.err).forEach(x => { const z = M.fusion(etatFusion(), x.ops, (x.compte || "").trim() || x.banque); for (const k in R) R[k] += z[k]; const h = entete(x), a = (x.compte || "").trim() || x.banque; E.formats = E.formats.filter(f => !(f.h === h && f.a === a)); E.formats.push(Object.assign({ h, a }, x.map ? { cols: x.cols, inv: x.inv ? 1 : 0 } : {})); }); E.imp = auj(); delete E.prenom; delete E.nom; deriver(); garder(); const f = IFIN; IFIN = null;
+    if (E.demo) E = Object.assign(neuf(), { pret: true }); AVANT = E.pret ? JSON.stringify(E) : null; const R = { ajout: 0, doublon: 0, retrouve: 0 }; IMP.filter(x => !x.err).forEach(x => { const z = M.fusion(etatFusion(), x.ops, (x.compte || "").trim() || x.banque); for (const k in R) R[k] += z[k]; const h = entete(x), a = (x.compte || "").trim() || x.banque; E.formats = E.formats.filter(f => !(f.h === h && f.a === a)); E.formats.push(Object.assign({ h, a }, x.map ? { cols: x.cols, inv: x.inv ? 1 : 0 } : {})); }); IMP.filter(x => !x.err && x.solde && !x.carte).forEach(x => soldeLu((x.compte || "").trim() || x.banque, x.solde)); E.imp = auj(); delete E.prenom; delete E.nom; deriver(); garder(); const f = IFIN; IFIN = null;
     if (ET === 3) { const n = aClasser().length; if (n) return feuille(`<h3>${pl(R.ajout, "opération ajoutée", "opérations ajoutées")}</h3><p class="sub">${Math.round(100 - 100 * E.ops.filter(o => o.c === CL).length / E.ops.length)} % ont été classées automatiquement. Classe les plus importantes maintenant pour avoir un budget juste : ${pl(Math.min(8, n), "question")}, pas plus.</p><button class="btn primary full" data-a="obCl">D'accord</button><button class="btn ghost full" data-a="fermer">Plus tard</button>`, suite); fermer(); return suite(); }
     SEL = null; rendre(); const n = aClasser().length; feuille(`<h3>${R.ajout + R.retrouve ? "C'est ajouté" : "Déjà à jour"}</h3><div class="ln"><span class="n">Nouvelles opérations</span><b class="num">${R.ajout}</b></div>${R.doublon ? `<div class="ln"><span class="n">Déjà présentes, ignorées</span><b class="num">${R.doublon}</b></div>` : ""}${R.retrouve ? `<div class="ln"><span class="n">Notées à la main et retrouvées</span><b class="num">${R.retrouve}</b></div>` : ""}${n ? `<button class="btn primary full" data-a="classer">Classer ce qui reste (${n})</button>` : ""}<button class="btn ${n ? "ghost" : "primary"} full" data-a="fermer">Terminé</button>${R.ajout + R.retrouve ? `<button class="btn ghost danger full" data-a="annulImp">Annuler cet ajout</button>` : ""}`); if (f) f();
   },
-  annulImp: () => { if (AVANT) { E = JSON.parse(AVANT); AVANT = null; SEL = null; } ok("Ajout annulé"); },
+  annulImp: () => { if (AVANT) { E = JSON.parse(AVANT); AVANT = null; SEL = null; } ok("Ajout annulé", 1); },
   obCl: () => classer(8, () => suite()), 
-  fixe: x => { const f = E.fixes[+x]; F = { f, c: f ? f.c : parDefaut("Loyer / crédit immobilier", "D"), s: -1 }; const e = f && MODE === "mois" && etatFixes([SEL]).find(z => z.ix === +x); F.e = e; feuille(`<h3>${f ? esc(f.nom) : "Nouvelle charge fixe"}</h3><p class="sub">${f ? "Ce qui revient tous les mois." : "Écris le nom comme il apparaît sur ton relevé, pour que l'appli le reconnaisse."}</p>${e && (e.e === "miss" || e.e === "wait") ? `<button class="btn full" style="margin:0 0 16px" data-a="fxPaye">Noter comme payée ce mois-ci</button>` : ""}<div class="f"><label for="xN">Nom</label><input id="xN" value="${f ? esc(f.nom) : ""}" placeholder="Loyer, assurance…" autocomplete="off"></div><div class="row2"><div class="f"><label for="xM">Montant</label><input id="xM" inputmode="decimal" value="${f ? String(f.montant).replace(".", ",") : ""}" placeholder="0,00"></div><div class="f"><label for="xJ">Jour du mois</label><input id="xJ" inputmode="numeric" value="${f ? f.jour : 5}"></div></div><div id="grl">${grille(-1, F.c)}</div><button class="btn primary full" data-a="fxOk">Enregistrer</button>${f ? `<button class="btn ghost danger full" data-a="fxDel">Retirer des charges fixes</button>` : ""}<button class="btn ghost full" data-a="fermer">Annuler</button>`); },
-  fxOk: () => { const n = $("xN").value.trim(), m = num("xM"), j = Math.min(31, Math.max(1, parseInt($("xJ").value) || 1)); if (n.length < 2) return toast("Indique un nom"); if (!(m > 0)) return toast("Indique un montant"); if (F.f) Object.assign(F.f, { nom: n, montant: m, jour: j, c: F.c }); else E.fixes.push({ s: F.c === "Loyer / crédit immobilier" ? "=" + F.c : M.signature(n), nom: n, montant: m, jour: j, c: F.c, man: 1 }); ok("✓ Enregistré"); }, fxDel: () => { E.fixes = E.fixes.filter(f => f !== F.f); ok("Retirée des charges fixes"); },
-  fxPaye: () => { const f = F.f, d = F.e.d > auj() ? auj() : F.e.d; E.ops.push({ i: M.uid(), ty: "prlv", man: 1, d, m: -f.montant, l: f.nom, c: f.c, a: E.prof.cpt || (E.ops.find(o => !o.man) || {}).a || "Compte courant" }); ok("✓ Notée comme payée"); },
+  fixe: x => { const f = E.fixes[+x]; F = { f: f || null, c: f ? f.c : parDefaut("Loyer / crédit immobilier", "D"), s: -1 }; const e = f && MODE === "mois" && etatFixes([SEL]).find(z => z.ix === +x); F.e = e; feuille(`<h3>${f ? esc(f.nom) : "Nouvelle charge fixe"}</h3><p class="sub">${f ? "Ce qui revient tous les mois." : "Écris le nom comme il apparaît sur ton relevé, pour que l'appli le reconnaisse."}</p>${e && (e.e === "miss" || e.e === "wait") ? `<button class="btn full" style="margin:0 0 16px" data-a="fxPaye">Noter comme payée ce mois-ci</button>` : ""}<div class="f"><label for="xN">Nom</label><input id="xN" value="${f ? esc(f.nom) : ""}" placeholder="Loyer, assurance…" autocomplete="off"></div><div class="row2"><div class="f"><label for="xM">Montant</label><input id="xM" inputmode="decimal" value="${f ? String(f.montant).replace(".", ",") : ""}" placeholder="0,00"></div><div class="f"><label for="xJ">Jour du mois</label><input id="xJ" inputmode="numeric" value="${f ? f.jour : 5}"></div></div><div id="grl"></div><button class="btn primary full" data-a="fxOk">Enregistrer</button>${f ? `<button class="btn ghost danger full" data-a="fxDel">Retirer des charges fixes</button>` : ""}<button class="btn ghost full" data-a="fermer">Annuler</button>`); $("grl").innerHTML = choix(); },
+  fxOk: () => { const n = $("xN").value.trim(), m = num("xM"), j = Math.min(31, Math.max(1, parseInt($("xJ").value) || 1)); if (n.length < 2) return toast("Indique un nom"); if (!(m > 0)) return toast("Indique un montant"); if (F.f) Object.assign(F.f, { nom: n, montant: m, jour: j, c: F.c }); else E.fixes.push({ s: F.c === existe("Loyer / crédit immobilier") ? "=" + F.c : M.signature(n), nom: n, montant: m, jour: j, c: F.c, man: 1 }); ok("✓ Enregistré"); }, fxDel: () => { E.fixes = E.fixes.filter(f => f !== F.f); ok("Retirée des charges fixes"); },
+  fxPaye: () => { const f = F.f, d = F.e.d > auj() ? auj() : F.e.d; ajoutMan({ ty: "prlv", d, m: -f.montant, l: f.nom, c: f.c, a: E.prof.cpt || (E.ops.find(o => !o.man) || {}).a || "Compte courant" }); ok("✓ Notée comme payée"); },
   chercherFixes: () => { nouvFixes(); if (!PF.length) return toast("Rien de nouveau à ajouter"); feuille(`<h3>Charges repérées</h3><p class="sub">Décoche ce qui n'en est pas.</p>${lignesFixes(PF)}<button class="btn primary full" data-a="fxPrendre">Ajouter</button><button class="btn ghost full" data-a="fermer">Annuler</button>`); }, fxPrendre: () => { prendreFixes(); ok("✓ Charges fixes ajoutées"); },
-  gerer, cat: n => { const c = CATI[n]; if (!c) return; F = { c }; const a = moyennes()[n], D = c.t === "D"; feuille(`<h3>${esc(n)}</h3><p class="sub">${!D ? "Catégorie d'entrées d'argent." : a > .5 ? "En moyenne " + eur(a) + " par mois ces derniers temps." : "Pas encore de moyenne."}</p>${D ? `<div class="f"><label for="cB">Budget par mois</label><input id="cB" class="amt num" inputmode="decimal" value="${c.b ? String(c.b).replace(".", ",") : ""}" placeholder="0 €"></div><div class="f"><label for="cG">Groupe</label><select id="cG">${optG(c.g)}</select></div><button class="btn primary full" data-a="catOk">Enregistrer</button>` : ""}<button class="btn full" data-a="voirCat">Voir ses opérations</button><button class="btn ghost danger full" data-a="catDel">Supprimer la catégorie</button><button class="btn ghost full" data-a="fermer">Annuler</button>`); },
-  catOk: () => { F.c.b = Math.max(0, num("cB") || 0); F.c.g = $("cG").value; ok("✓ Enregistré"); }, voirCat: () => { const n = F.c.n, L = E.ops.filter(o => o.c === n && moisSel().includes(o.mo)).sort((a, b) => b.d.localeCompare(a.d)); feuille(`<h3>${esc(n)}</h3><p class="sub">${pl(L.length, "opération")} · ${eur(-L.reduce((a, o) => a + o.m, 0), 2)}</p>${L.map(o => ligneOp(o)).join("") || '<div class="empty">Aucune opération</div>'}<button class="btn ghost full" data-a="fermer">Fermer</button>`); }, 
+  gerer, cat: n => { const c = CATI[n]; if (!c) return; F = { c }; const a = moyennes()[n], D = c.t === "D"; feuille(`<h3>${esc(n)}</h3><p class="sub">${!D ? "Catégorie d'entrées d'argent." : a > .5 ? "En moyenne " + eur(a) + " par mois ces derniers temps." : "Pas encore de moyenne."}</p><div class="f"><label for="cN">Nom</label><input id="cN" value="${esc(n)}" maxlength="30" autocomplete="off"></div>${D ? `<div class="f"><label for="cB">Budget par mois</label><input id="cB" class="amt num" inputmode="decimal" value="${c.b ? String(c.b).replace(".", ",") : ""}" placeholder="0 €"></div><div class="f"><label for="cG">Groupe</label><select id="cG">${optG(c.g)}</select></div>` : ""}<button class="btn primary full" data-a="catOk">Enregistrer</button><div class="row2"><button class="btn full" data-a="voirCat">Ses opérations</button><button class="btn danger full" data-a="catDel">Supprimer</button></div><button class="btn ghost full" data-a="fermer">Annuler</button>`); },
+  catOk: () => { const c = F.c, n = $("cN").value.trim(); if (!n) return toast("Indique un nom"); if (n !== c.n && (memeNom(n, CL) || E.cats.some(x => x !== c && memeNom(x.n, n)))) return toast("Ce nom est déjà pris"); if (c.t === "D") { c.b = Math.max(0, num("cB") || 0); c.g = $("cG").value; } if (n !== c.n) renommer(c, n); ok("✓ Enregistré"); }, voirCat: () => { const n = F.c.n, L = OPS.filter(o => o.c === n && moisSel().includes(o.mo)).sort((a, b) => b.d.localeCompare(a.d)); feuille(`<h3>${esc(n)}</h3><p class="sub">${pl(L.length, "opération")} · ${eur(-L.reduce((a, o) => a + o.m, 0), 2)}</p>${L.map(o => ligneOp(o)).join("") || '<div class="empty">Aucune opération</div>'}<button class="btn ghost full" data-a="fermer">Fermer</button>`); }, 
   catDel: () => {
-    const c = F.c, n = c.n, k = E.ops.filter(o => o.c === n).length, seul = c.t === "D" && E.cats.filter(x => x.g === c.g).length === 1, fin = seul ? ` C'est la dernière du groupe « ${esc(c.g)} », qui disparaîtra aussi.` : "", bud = c.b > 0 ? eur(c.b) : "";
+    const c = F.c, n = c.n, k = OPS.filter(o => o.c === n).length, seul = c.t === "D" && E.cats.filter(x => x.g === c.g).length === 1, fin = seul ? ` C'est la dernière du groupe « ${esc(c.g)} », qui disparaîtra aussi.` : "", bud = c.b > 0 ? eur(c.b) : "";
     if (!k) return feuille(`<h3>Supprimer « ${esc(n)} » ?</h3><p class="sub">Aucune opération n'est classée dedans.${bud ? ` Son budget de ${bud} sera supprimé.` : ""}${fin}</p><button class="btn primary full" data-a="catDel0">Supprimer</button><button class="btn ghost full" data-a="fermer">Annuler</button>`);
     feuille(`<h3>Supprimer « ${esc(n)} »</h3><p class="sub"><b style="color:var(--txt)">${pl(k, "opération est classée", "opérations sont classées")} dedans.</b> Choisis où ${k > 1 ? "les" : "la"} mettre, ou reclasse-${k > 1 ? "les marchand par marchand" : "la à part"}.${fin}</p><button class="btn full" style="margin:0 0 20px" data-a="catUn">${k > 1 ? "Les reclasser marchand par marchand" : "La reclasser à part"}</button><div class="cg" style="margin:0"><h4 style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--txt)">${k > 1 ? "Ou tout déplacer dans" : "Ou la déplacer dans"}</h4></div>${grille(c.t === "E" ? 1 : -1, "", "catVers", false, n)}<button class="btn ghost full" data-a="fermer">Annuler</button>`);
   },
   catDel0: () => { retirerCat(F.c.n, ""); ok("Catégorie supprimée"); },
-  catVers: v => { F.v = v; const c = F.c, k = E.ops.filter(o => o.c === c.n).length; feuille(`<h3>C'est bien ça ?</h3><p class="sub">« ${esc(c.n)} » sera supprimée et ${pl(k, "opération ira", "opérations iront")} dans <b style="color:var(--txt)">${esc(v)}</b>. Les prochaines iront aussi dedans.${c.b > 0 && CATI[v].t === "D" ? ` Son budget de ${eur(c.b)} s'ajoutera à celui de cette catégorie.` : ""}</p><button class="btn primary full" data-a="catVersOk">Supprimer et déplacer</button><button class="btn ghost full" data-a="catDel">Retour</button>`); },
+  catVers: v => { F.v = v; const c = F.c, k = OPS.filter(o => o.c === c.n).length; feuille(`<h3>C'est bien ça ?</h3><p class="sub">« ${esc(c.n)} » sera supprimée et ${pl(k, "opération ira", "opérations iront")} dans <b style="color:var(--txt)">${esc(v)}</b>. Les prochaines iront aussi dedans.${c.b > 0 && CATI[v].t === "D" ? ` Son budget de ${eur(c.b)} s'ajoutera à celui de cette catégorie.` : ""}</p><button class="btn primary full" data-a="catVersOk">Supprimer et déplacer</button><button class="btn ghost full" data-a="catDel">Retour</button>`); },
   catVersOk: () => { const k = retirerCat(F.c.n, F.v).size; ok("✓ " + pl(k, "opération déplacée", "opérations déplacées")); },
-  catUn: () => { const ids = retirerCat(F.c.n, ""); deriver(); garder(); rendre(); classer(0, null, ids); },
-  newGrp: () => { const pris = E.groupes.map(g => g.k); F = { k: Math.max(0, GP.findIndex((_, i) => !pris.includes(i))), dep: new Set() }; feuille(`<h3>Nouveau groupe</h3><p class="sub">Un groupe rassemble plusieurs catégories, comme « Logement » ou « Transport ».</p><div class="f"><label for="gN">Nom du groupe</label><input id="gN" autocomplete="off" maxlength="24" placeholder="Études, Bébé, Travaux…"></div><div class="f" style="margin-bottom:6px"><label>Couleur</label></div><div class="cols wrapc">${GP.map((c, i) => `<button class="${i === F.k ? "on" : ""}" style="background:${c}" data-a="grpCoul" data-x="${i}" aria-label="Couleur ${i + 1}"></button>`).join("")}</div><div class="f" style="margin-bottom:0"><label>Ses nouvelles catégories</label><div id="ngl">${champNG() + champNG() + champNG()}</div></div><button class="lnk" data-a="grpPlus" style="margin-bottom:12px">＋ Une ligne de plus</button><details class="h"><summary>Y déplacer des catégories existantes</summary><div style="height:10px"></div>${GROUPES.map(g => `<div class="cg"><h4>${esc(g)}</h4><div>${E.cats.filter(c => c.g === g).map(c => `<button class="cc" data-a="grpDep" data-x="${esc(c.n)}" aria-pressed="false">${esc(c.n)}</button>`).join("")}</div></div>`).join("")}</details><button class="btn primary full" data-a="grpOk">Créer le groupe</button><button class="btn ghost full" data-a="gerer">Retour</button>`); },
+  catUn: () => { CAV = COURS; const ids = retirerCat(F.c.n, ""); deriver(); garder(); rendre(); classer(0, null, ids); },
+  newGrp: () => { const pris = E.groupes.map(g => g.k); F = { k: Math.max(0, GP.findIndex((_, i) => !pris.includes(i))), dep: new Set() }; feuille(`<h3>Nouveau groupe</h3><p class="sub">Un groupe rassemble plusieurs catégories, comme « Logement » ou « Transport ».</p><div class="f"><label for="gN">Nom du groupe</label><input id="gN" autocomplete="off" maxlength="24" placeholder="Études, Bébé, Travaux…"></div><div class="f" style="margin-bottom:6px"><label>Couleur</label></div>${pastilles()}<div class="f" style="margin-bottom:0"><label>Ses nouvelles catégories</label><div id="ngl">${champNG() + champNG() + champNG()}</div></div><button class="lnk" data-a="grpPlus" style="margin-bottom:12px">＋ Une ligne de plus</button><details class="h"><summary>Y déplacer des catégories existantes</summary><div style="height:10px"></div>${GROUPES.map(g => `<div class="cg"><h4>${esc(g)}</h4><div>${E.cats.filter(c => c.g === g).map(c => `<button class="cc" data-a="grpDep" data-x="${esc(c.n)}" aria-pressed="false">${esc(c.n)}</button>`).join("")}</div></div>`).join("")}</details><button class="btn primary full" data-a="grpOk">Créer le groupe</button><button class="btn ghost full" data-a="gerer">Retour</button>`); },
   grpCoul: i => { F.k = +i; document.querySelectorAll(".wrapc button").forEach((b, j) => b.classList.toggle("on", j === +i)); }, grpPlus: () => { $("ngl").insertAdjacentHTML("beforeend", champNG()); $("ngl").lastElementChild.focus(); },
   grpDep: n => { const on = !F.dep.has(n); F.dep[on ? "add" : "delete"](n); document.querySelectorAll('#mod [data-a="grpDep"]').forEach(b => { if (b.dataset.x === n) { b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); } }); },
   grpOk: () => {
     const n = $("gN").value.trim(), L = [...document.querySelectorAll(".ngc")].map(i => i.value.trim()).filter(Boolean); if (!n) return toast("Donne un nom au groupe");
     if ([...GROUPES, "Revenus", "Hors budget", CL, "Tout"].some(g => memeNom(g, n))) return toast("Ce groupe existe déjà"); if (!L.length && !F.dep.size) return toast("Ajoute au moins une catégorie");
     const d = L.find((x, i) => prise(x) || L.findIndex(y => memeNom(x, y)) !== i); if (d) return toast("« " + d + " » existe déjà");
-    const base = GDEF.find(g => memeNom(g, n)), g = base || n; if (!base) E.groupes.push({ n, k: F.k }); L.forEach(x => ajoutCat(x, g)); E.cats.forEach(c => { if (F.dep.has(c.n)) c.g = g; }); ok("✓ Groupe « " + g + " » créé");
+    const g = n; E.groupes.push({ n, k: F.k }); L.forEach(x => ajoutCat(x, g)); E.cats.forEach(c => { if (F.dep.has(c.n)) c.g = g; }); ok("✓ Groupe « " + g + " » créé");
   },
   grpDel: g => { const L = E.cats.filter(c => c.g === g), A2 = GROUPES.filter(x => x !== g); if (!A2.length) return toast("C'est ton seul groupe"); F = { g }; feuille(`<h3>Supprimer le groupe « ${esc(g)} » ?</h3><p class="sub">${L.length > 1 ? `Ses ${L.length} catégories sont gardées` : "Sa catégorie est gardée"}, avec ${L.length > 1 ? "leurs" : "ses"} opérations et ${L.length > 1 ? "leurs budgets" : "son budget"}. Choisis le groupe qui ${L.length > 1 ? "les" : "la"} reprend.</p><div class="f"><label for="gV">Déplacer dans</label><select id="gV">${optG("", A2)}</select></div><button class="btn primary full" data-a="grpDelOk">Supprimer le groupe</button><button class="btn ghost full" data-a="gerer">Retour</button>`); },
   grpDelOk: () => { const v = $("gV").value; E.cats.forEach(c => { if (c.g === F.g) c.g = v; }); ok("Groupe supprimé"); },
   budgets: () => { feuille(`<h3>Budgets par mois</h3><p class="sub">Laisse vide ce que tu ne veux pas suivre.</p><button class="btn full" data-a="budAuto" style="margin:0">Proposer d'après mes dépenses</button>${listeBud(budCour())}<button class="btn primary full" data-a="budOk">Enregistrer</button><button class="btn ghost full" data-a="fermer">Annuler</button>`); }, budAuto: () => { const b = proposer(); document.querySelectorAll("[data-b]").forEach(i => i.value = b[i.dataset.b] || ""); toast("Proposé. Ajuste, puis enregistre."); }, budOk: () => { lireBud(); ok("✓ Budgets enregistrés"); },
   newCat: () => feuille(`<h3>Nouvelle catégorie</h3><p class="sub">Elle apparaîtra dans le groupe choisi.</p><div class="f"><label for="nC">Nom</label><input id="nC" autocomplete="off" maxlength="30"></div><div class="f"><label for="nG">Groupe</label><select id="nG">${optG("", [...GROUPES, "Revenus"])}</select></div><button class="btn primary full" data-a="catNew">Ajouter</button><button class="btn ghost full" data-a="gerer">Retour</button>`), catNew: () => { const n = $("nC").value.trim(); if (!n) return toast("Indique un nom"); if (prise(n)) return toast("Elle existe déjà"); ajoutCat(n, $("nG").value); ok("✓ Catégorie ajoutée"); },
-  profil: () => feuille(`<h3>Mon profil</h3><div style="height:12px"></div>${champsProfil()}${champDebut()}${champRyt()}${champCoul()}<button class="btn primary full" data-a="profOk">Enregistrer</button><button class="btn ghost full" data-a="fermer">Annuler</button>`), profOk: () => { lireProfil(); SEL = null; ok("✓ Profil enregistré"); }, coul: x => { E.prof.coul = +x; document.documentElement.style.setProperty("--ink", COUL[+x]); document.querySelectorAll(".cols button").forEach((b, i) => b.classList.toggle("on", i === +x)); garder(); },
+  profil: () => feuille(`<h3>Mon profil</h3><div style="height:12px"></div>${champsProfil()}${champDebut()}${champRyt()}<button class="btn primary full" data-a="profOk">Enregistrer</button><button class="btn ghost full" data-a="fermer">Annuler</button>`), profOk: () => { lireProfil(); SEL = null; ok("✓ Profil enregistré", 1); }, coul: x => { E.prof.coul = +x; habiller(); document.querySelectorAll(".cols button").forEach((b, i) => b.classList.toggle("on", i === +x)); garder(); },
   sauvP: async () => { try { await navigator.share({ files: [new File([contenu()], nomSauv(), { type: "text/plain" })] }); sauvOk(); } catch (e) { if (e.name !== "AbortError") toast("Le partage a échoué : utilise « Télécharger »"); } }, sauvT: () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([contenu()], { type: "text/plain" })); a.download = nomSauv(); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); sauvOk(); },
   resOk: () => { E = F.n; SEL = null; MODE = "mois"; $("ob").classList.remove("on"); ET = 9; ok("✓ Sauvegarde restaurée"); },
-  effacer: () => feuille(`<h3>Tout effacer ?</h3><p class="sub">Toutes tes opérations, tes budgets et tes réglages seront supprimés de cet appareil. C'est définitif, sauf si tu as une sauvegarde.</p><button class="btn full" data-a="sauver">Sauvegarder d'abord</button><button class="btn ghost danger full" data-a="effacer2">Tout effacer</button><button class="btn ghost full" data-a="fermer">Annuler</button>`), effacer2: () => { E = neuf(); garder(); fermer(); ET = 0; MODE = "mois"; SEL = null; accueil(); }, finDemo: () => { E = neuf(); ET = 1; MODE = "mois"; FILT = { q: "", g: "Tout" }; $("per").classList.remove("open"); $("perBtn").classList.remove("on"); deriver(); ob[1](); },
+  effacer: () => feuille(`<h3>Tout effacer ?</h3><p class="sub">Toutes tes opérations, tes budgets et tes réglages seront supprimés de cet appareil. C'est définitif, sauf si tu as une sauvegarde.</p><button class="btn full" data-a="sauver">Sauvegarder d'abord</button><button class="btn ghost danger full" data-a="effacer2">Tout effacer</button><button class="btn ghost full" data-a="fermer">Annuler</button>`), effacer2: () => { E = neuf(); garder(); const p = PREC; setTimeout(() => toast("Tout est effacé", p), 50); fermer(); ET = 0; MODE = "mois"; SEL = null; accueil(); }, finDemo: () => { E = neuf(); ET = 1; MODE = "mois"; FILT = { q: "", g: "Tout" }; $("per").classList.remove("open"); $("perBtn").classList.remove("on"); deriver(); ob[1](); },
   installer: async () => { if (!PROMPT) return; PROMPT.prompt(); const r = await PROMPT.userChoice; PROMPT = null; if (r.outcome === "accepted") etape(0, "C'est installé", "Ferme cette page et ouvre <b>Mes comptes</b> depuis ton écran d'accueil.", "", bt("Continuer ici", "ob1", "ghost")); },
   ob1: () => { ET = .5; accueil(); }, ob2: () => { ET = 1; ob[1](); }, obn: suite, ob4x: suite
 };
+/* ---------- affichage : thème, taille, couleur ---------- */
+const SOMBRE = matchMedia("(prefers-color-scheme: dark)"); SOMBRE.addEventListener("change", () => habiller());
+function habiller() {
+  const n = E.prof.th === 1 || (E.prof.th === 2 && SOMBRE.matches), h = document.documentElement; h.dataset.th = n ? "n" : "c"; h.classList.toggle("gr", !!E.prof.gr);
+  h.style.setProperty("--ink", (n ? COUL_N : COUL)[E.prof.coul] || COUL[0]); document.querySelector('meta[name="theme-color"]').content = n ? "#111318" : "#F3F0E8";
+}
+function affichage() {
+  const seg = (a, v, L) => `<div class="seg">${L.map(([x, l]) => `<button class="${x === v ? "on" : ""}" data-a="${a}" data-x="${x}">${l}</button>`).join("")}</div>`;
+  feuille(`<h3>Affichage</h3><div style="height:10px"></div><div class="f" style="margin-bottom:6px"><label>Thème</label></div>${seg("theme", E.prof.th, [[0, "Clair"], [1, "Sombre"], [2, "Automatique"]])}<div class="f" style="margin-bottom:6px"><label>Taille du texte</label></div>${seg("taille", E.prof.gr, [[0, "Normale"], [1, "Grande"]])}${champCoul()}<button class="btn primary full" data-a="fermer">Terminé</button>`, () => rendre());
+}
+
+/* ---------- catégories probables ---------- */
+function suggerer(o, n) {
+  const vir = o.ty === "vir", s = o.m < 0 ? -1 : 1, sig = M.signature(o.l || ""), mots = new Set(M.plat(o.l || "").split(/[^A-Z0-9]+/).filter(w => w.length > 3)), P = {}, plus = (c, v) => { c = existe(c); if (c !== CL && c !== "Carte à débit différé") P[c] = (P[c] || 0) + v; };
+  OPS.forEach(x => { if (x.c === CL || x.i === o.i || (x.m < 0 ? -1 : 1) !== s || (x.t === "H" && o.ty !== "vir")) return; let v = vir ? 0 : x.n ? .05 : o.ty && x.ty === o.ty ? .3 : .1; if (sig && M.signature(x.l) === sig) v += 50; else if (mots.size && M.plat(x.l).split(/[^A-Z0-9]+/).some(w => mots.has(w))) v += 4; if (v) plus(x.c, Math.min(v, 60)); });
+  if (o.l) plus(M.categorie({ m: o.m, l: o.l, brut: o.brut || "", ty: o.ty === "vir" ? "vir" : "carte", so: o.so || "", mcc: o.mcc }, ctx()), 20);
+  (vir ? (s > 0 ? ["Remboursements & ventes", "Virement entre mes comptes", "Autres revenus", "Salaire"] : ["Virement entre mes comptes", "Cadeaux & dons", "Loyer / crédit immobilier", "À ignorer"]) : s > 0 ? ["Remboursements & ventes", "Salaire", "Autres revenus", "Allocations & indemnités"] : ["Courses", "Restaurants", "Shopping & équipement", "Achats en ligne"]).forEach((c, i) => plus(c, .04 - i * .01));
+  return Object.keys(P).sort((a, b) => P[b] - P[a]).slice(0, n);
+}
+
+/* ---------- partager une opération ---------- */
+function vuePartage() {
+  const o = F.o, T = Math.abs(o.m), opt = sel => ordreG(F.s).map(g => { const L = E.cats.filter(c => c.g === g && c.n !== "Carte à débit différé"); return L.length ? `<optgroup label="${esc(g)}">${L.map(c => `<option value="${esc(c.n)}" ${c.n === sel ? "selected" : ""}>${esc(c.n)}</option>`).join("")}</optgroup>` : ""; }).join("");
+  feuille(`<h3>Partager ${eur(T, 2)}</h3><p class="sub">${esc(o.l)}. Indique le montant des autres parts : la première prend le reste.</p>${F.p.map((q, i) => `<div class="ln pt"><select data-pc="${i}" aria-label="Catégorie de la part ${i + 1}">${opt(q.c)}</select>${i ? `<input type="text" inputmode="decimal" data-pm="${i}" aria-label="Montant de la part ${i + 1}" placeholder="0 €" value="${q.m ? String(q.m).replace(".", ",") : ""}">` : `<b class="num" id="ptR"></b>`}</div>`).join("")}<button class="lnk" data-a="ptPlus">＋ Une part de plus</button><button class="btn primary full" data-a="ptOk">Enregistrer</button>${o.p ? `<button class="btn ghost danger full" data-a="ptNon">Ne plus partager</button>` : ""}<button class="btn ghost full" data-a="fermer">Annuler</button>`);
+  const maj = () => { const r = M.r2(T - F.p.slice(1).reduce((a, q) => a + (q.m || 0), 0)); F.p[0].m = r; $("ptR").textContent = eur(r, 2); $("ptR").className = "num" + (r <= 0 ? " ko" : ""); };
+  document.querySelectorAll("[data-pm]").forEach(e => e.oninput = () => { F.p[+e.dataset.pm].m = Math.max(0, M.montant(e.value) || 0); maj(); }); document.querySelectorAll("[data-pc]").forEach(e => e.onchange = () => F.p[+e.dataset.pc].c = e.value); maj();
+}
+
+/* ---------- solde des comptes ---------- */
+const comptes = () => { const L = [...new Set(E.ops.map(o => o.a).concat(E.soldes.map(s => s.a)))]; return L.filter(a => a !== "Espèces").concat(L.includes("Espèces") ? ["Espèces"] : []); };
+// solde connu + tout ce qui est passé depuis. « ap » : notée à la main après le relevé du solde, pas encore vue par la banque
+function soldeCpt(a) { const s = E.soldes.find(z => z.a === a), t = auj(); return s ? M.r2(s.m + E.ops.reduce((x, o) => o.a === a && !o.cd && o.d <= t && (o.d > s.d || (o.ap && (!o.man || M.jours(o.d, t) <= 10))) ? x + o.m : x, 0)) : null; }
+function poserSolde(a, d, m, main) { const z = E.soldes.find(s => s.a === a); if (z) { if (!main && d < z.d) return; Object.assign(z, { d, m: M.r2(m) }); } else E.soldes.push({ a, d, m: M.r2(m), x: 0 }); E.ops.forEach(o => { if (o.a === a && o.ap && (main || !o.man)) delete o.ap; }); }
+const soldeLu = (a, s) => { if (s.d <= auj()) poserSolde(a, s.d, s.m, false); };
+function ajoutMan(o) { const s = E.soldes.find(z => z.a === o.a), n = Object.assign({ i: M.uid(), man: 1 }, o); if (s && n.d >= s.d) n.ap = 1; E.ops.push(n); return n; }
+function encoursCarte(t) { const der = E.ops.reduce((a, o) => o.ty === "differe" && o.d > a ? o.d : a, ""); return -E.ops.filter(o => o.cd && o.d <= t && (o.dv ? o.dv > t : o.d > der)).reduce((a, o) => a + o.m, 0); }
+function carteSolde(fx, FIN, t) {
+  const L = E.soldes.filter(s => !s.x); if (!L.length) return "";
+  const tot = L.reduce((a, s) => a + soldeCpt(s.a), 0), av = fx.filter(f => f.e === "wait"), pre = av.reduce((a, f) => a + f.montant, 0), ca = encoursCarte(t), cote = aFaireEnv(M.moisDe(t, E.prof.debut)), dis = tot - pre - ca - cote, j = M.jours(t, FIN); moyennes();
+  const est = moyennes.ok ? dis - Math.max(0, moyennes.vari) / 30.4 * j : null, d = L.reduce((a, s) => s.d < a ? s.d : a, "9"), li = (n, v) => v > .5 ? `<div class="sl"><span>${n}</span><b class="num">−${eur(v)}</b></div>` : "";
+  return `<div class="card s12 tg-accueil soldec" data-a="soldes" role="button" tabindex="0"><div class="ct"><h2>Sur ${L.length > 1 ? "tes comptes" : "ton compte"}</h2><span class="sv num">${eur(tot, 2)}</span></div>${li(pl(av.length, "prélèvement") + " à venir", pre)}${li("Carte, débit à venir", ca)}${li("À mettre de côté", cote)}<div class="sl tt"><span>Disponible jusqu'au ${jm(FIN)}</span><b class="num ${dis < 0 ? "ko" : "ok"}">${eur(dis)}</b></div>${est != null && j > 1 ? `<p class="sn">À ton rythme habituel, il te restera environ <b>${eur(Math.round(est / 10) * 10)}</b>, sans compter l'argent qui doit rentrer.</p>` : ""}${M.jours(d, t) > 20 ? `<p class="sn">Solde relevé le ${jma(d)} : pense à le vérifier.</p>` : ""}</div>`;
+}
+function vueSoldes() {
+  const C = comptes().length ? comptes() : ["Compte courant"]; F = { C, v: C.map(a => { const x = soldeCpt(a); return x == null ? "" : String(x).replace(".", ","); }) };
+  feuille(`<h3>Solde de tes comptes</h3><p class="sub">Recopie le montant affiché aujourd'hui par ta banque. L'appli le fait ensuite évoluer avec tes opérations.</p>${C.map((a, i) => { const z = E.soldes.find(s => s.a === a); return `<div class="ln"><span class="n"><b>${esc(a)}</b><label class="mc"><input type="checkbox" data-sx="${i}" ${z && z.x ? "" : "checked"}>compter dans le total</label></span><input type="text" inputmode="text" data-sv="${i}" aria-label="Solde ${esc(a)}" placeholder="0 €" value="${F.v[i]}" style="width:120px"></div>`; }).join("")}<button class="btn primary full" data-a="soldesOk">Enregistrer</button><button class="btn ghost full" data-a="fermer">Annuler</button>`);
+}
+
+/* ---------- mettre de côté : dépenses annuelles et projets ---------- */
+const ecart = (a, b) => (+b.slice(0, 4) - +a.slice(0, 4)) * 12 + (+b.slice(5) - +a.slice(5));
+const parMois = (e, cur) => { const r = Math.max(0, e.cible - e.mis); return !e.ech || r < .005 ? 0 : r / Math.max(1, ecart(cur, e.ech) - (e.fait === cur ? 1 : 0)); };
+const aFaireEnv = cur => E.env.reduce((a, e) => a + (e.fait === cur ? 0 : parMois(e, cur)), 0);
+const tournerEnv = cur => E.env.forEach(e => { while (e.an && e.ech && e.ech < cur) { e.ech = M.addM(e.ech, 12); e.mis = Math.max(0, M.r2(e.mis - e.cible)); } });
+const memeMois = (m, e) => e.an && e.ech && m.slice(5) === e.ech.slice(5) && m >= (e.cre || "");
+const annuelsDe = (c, MS) => E.env.reduce((a, e) => a + (e.c === c ? MS.filter(m => memeMois(m, e)).length * e.cible : 0), 0); // le mois où elle tombe, le budget s'agrandit d'autant
+const estAnnuel = o => E.env.some(e => e.an && e.c === o.c && e.ech && o.mo.slice(5) === e.ech.slice(5) && -o.m >= e.cible * .6);
+function carteEnv(cur) {
+  const L = E.env.slice().sort((a, b) => (a.ech || "9") < (b.ech || "9") ? -1 : 1), af = aFaireEnv(cur);
+  return `<div class="card s12 tg-evol"><div class="ct"><h2>Mettre de côté</h2>${af > .5 ? `<span class="pill num">${eur(af)} ce mois-ci</span>` : L.some(e => e.fait === cur) ? `<span class="pill">fait ce mois-ci</span>` : ""}</div>${L.map(e => { const p = e.cible ? e.mis / e.cible : 0, m = parMois(e, cur); return `<div class="cat" data-a="env" data-x="${esc(e.i)}" role="button" tabindex="0"><div class="top"><span class="nm">${esc(e.n)}</span><span class="am num">${eur(e.mis)} <small>/ ${eur(e.cible)}</small></span></div><div class="bar"><i data-w="${Math.min(100, p * 100)}" style="background:${p >= 1 ? "var(--green)" : "var(--blue)"}"></i></div><small class="es">${p >= 1 ? "c'est prêt" : m ? eur(m) + " par mois" : ""}${e.ech ? (p >= 1 || m ? " · " : "") + "pour " + moLab(e.ech) : ""}</small></div>`; }).join("") || '<div class="empty">Taxe foncière, assurance, Noël, vacances… L\'appli calcule combien garder chaque mois pour ne pas être pris de court.</div>'}<div class="row2">${L.length ? `<button class="more" data-a="envMis">J'ai mis de côté</button>` : ""}<button class="more" ${L.length ? "" : 'style="grid-column:span 2"'} data-a="env" data-x="">＋ Ajouter</button></div></div>`;
+}
+function vueEnv() {
+  const e = F.e, cur = M.moisDe(auj(), E.prof.debut), an = F.an, y = +cur.slice(0, 4);
+  feuille(`<h3>${e ? esc(e.n) : "Mettre de côté"}</h3>${e ? '<div style="height:10px"></div>' : `<div class="seg" style="margin-top:12px"><button class="${an ? "on" : ""}" data-a="envT" data-x="1">Dépense annuelle</button><button class="${an ? "" : "on"}" data-a="envT" data-x="">Projet</button></div>`}<div class="f"><label for="eN">Nom</label><input id="eN" maxlength="40" autocomplete="off" placeholder="${an ? "Taxe foncière, Noël…" : "Vacances, voiture…"}" value="${esc(F.n)}"></div><div class="row2"><div class="f"><label for="eC">Montant total</label><input id="eC" inputmode="decimal" autocomplete="off" placeholder="0 €" value="${F.cible ? String(F.cible).replace(".", ",") : ""}"></div><div class="f"><label for="eS">Déjà de côté</label><input id="eS" inputmode="decimal" autocomplete="off" placeholder="0 €" value="${F.mis ? String(F.mis).replace(".", ",") : ""}"></div></div>
+    <div class="${an ? "f" : "row2"}">${an ? "" : '<div class="f">'}<label for="eM">${an ? "Elle tombe en" : "Pour"}</label><select id="eM">${an ? "" : '<option value="">pas de date</option>'}${MOIS.map((m, i) => `<option value="${i + 1}" ${F.m === i + 1 ? "selected" : ""}>${m}</option>`).join("")}</select>${an ? "" : `</div><div class="f"><label for="eY">Année</label><select id="eY">${[0, 1, 2, 3, 4, 5].map(k => `<option ${F.y === y + k ? "selected" : ""}>${y + k}</option>`).join("")}</select></div>`}</div>
+    ${an ? `<div class="f"><label for="eK">Catégorie</label><select id="eK"><option value="">Aucune</option>${GROUPES.map(g => `<optgroup label="${esc(g)}">${E.cats.filter(c => c.g === g).map(c => `<option value="${esc(c.n)}" ${c.n === F.c ? "selected" : ""}>${esc(c.n)}</option>`).join("")}</optgroup>`).join("")}</select></div>` : ""}
+    <button class="btn primary full" data-a="envOk">Enregistrer</button>${e ? `<div class="row2"><button class="btn full" data-a="envPaye">${e.an ? "C'est payé" : "Projet terminé"}</button><button class="btn danger full" data-a="envDel">Supprimer</button></div>` : ""}<button class="btn ghost full" data-a="fermer">Annuler</button>`);
+}
+const lireEnv = () => { F.n = $("eN").value.trim(); F.cible = num("eC") || 0; F.mis = Math.max(0, num("eS") || 0); F.m = +$("eM").value; if ($("eY")) F.y = +$("eY").value; if ($("eK")) F.c = $("eK").value; };
+
+/* ---------- à savoir : une seule carte pour tout ce qui mérite un regard ---------- */
+function alertes(cur) {
+  const L = [], vu = k => E.vus.includes(k), t = auj(), B = E.ops.filter(o => !o.man && o.m < 0);
+  E.fixes.forEach((f, ix) => { const H = B.filter(o => estFixe(o, f)), par = {}; H.forEach(o => (par[o.mo] = par[o.mo] || []).push(o)); const K = Object.keys(par).sort(), a = par[cur], b = par[K[K.indexOf(cur) - 1]]; if (!a || !b || a.length > 1 || b.length > 1) return; const v = -a[0].m, w = -b[0].m, k = "h" + f.s + cur + v; if (v - w > Math.max(.5, w * .02) && !vu(k)) L.push({ k, i: "up", t: f.nom + " a augmenté de " + eur(v - w, 2), s: eur(v, 2) + " au lieu de " + eur(w, 2), a: "alF", ix, v }); });
+  const deb = {}, pre = {}; B.slice().sort((a, b) => a.d < b.d ? -1 : 1).forEach(o => { if (!deb[o.a]) deb[o.a] = o.d; const s = M.signature(o.l); if (!pre[s]) pre[s] = o; });
+  Object.keys(pre).forEach(s => { const o = pre[s], k = "n" + s; if (o.ty === "prlv" && o.mo === cur && o.t === "D" && !o.n && M.jours(deb[o.a], o.d) >= 60 && !vu(k)) L.push({ k, i: "neu", t: "Nouveau prélèvement : " + o.l, s: eur(-o.m, 2) + " le " + jm(o.d), a: "alN", o }); });
+  E.env.forEach(e => { const k = "e" + e.i + e.ech; if (e.an && e.ech && e.mis < e.cible && ecart(cur, e.ech) >= 0 && ecart(cur, e.ech) <= 1 && !vu(k)) L.push({ k, i: "ann", t: e.n + (e.ech === cur ? " tombe ce mois-ci" : " tombe le mois prochain"), s: eur(e.cible) + " prévus, " + eur(e.mis) + " de côté", a: "alE", e }); });
+  return L;
+}
+let AL = [];
+function aSavoir(ici, cur) {
+  const AC = aClasser(), pv = M.addM(cur, -1), li = (ic, t, s, a, x = "") => `<div class="sa" data-a="${a}" data-x="${x}" role="button" tabindex="0"><i>${svg(ic, 19)}</i><span><b>${esc(t)}</b><small>${esc(s)}</small></span><em>›</em></div>`; let h = "";
+  if (AC.length) { const n = AC.reduce((a, x) => a + x.ops.length, 0); h += li("cat", pl(n, "opération") + " à classer", AC.length < n ? pl(AC.length, "question suffit", "questions suffisent") : "l'appli retient tes choix", "classer"); }
+  AL = ici ? alertes(cur) : []; AL.slice(0, 3).forEach((a, i) => h += li(a.i, a.t, a.s, "alerte", i));
+  if (ici && !E.vus.includes("b" + pv) && M.jours(M.bornes(cur, E.prof.debut)[0], auj()) < 10 && OPS.filter(o => o.mo === pv).length >= 5) h += li("bil", "Ton bilan de " + MOIS[+pv.slice(5) - 1] + " est prêt", "ce qui a monté, ce qui a baissé", "bilan", pv);
+  if (ici && !E.soldes.length && !E.prof.ns && E.ops.length) h += li("sol", "Combien te restera-t-il à la fin du mois ?", "indique le solde de ton compte", "soldeInv");
+  return h ? `<div class="card s12 tg-accueil savc"><div class="ct" style="margin-bottom:6px"><h2>À savoir</h2></div>${h}</div>` : "";
+}
+
+/* ---------- bilan du mois ---------- */
+const moisBilan = () => { const c = M.moisDe(auj(), E.prof.debut), p = M.addM(c, -1); return SEL === c && MLIST.includes(p) ? p : SEL; };
+function bilan(m) {
+  const S = stats(m), cur = M.moisDe(auj(), E.prof.debut), P = [1, 2, 3].map(k => M.addM(m, -k)).filter(x => MLIST.includes(x) && OPS.some(o => o.mo === x)), nom = MOIS[+m.slice(5) - 1], cat = (ms, d = 1) => { const r = {}; ms.forEach(x => stats(x).ops.forEach(o => { if (o.t === "D" && o.c !== CL) r[o.c] = (r[o.c] || 0) - o.m / d; })); return r; };
+  const a = cat([m]), b = P.length ? cat(P, P.length) : {}, D = P.length ? [...new Set([...Object.keys(a), ...Object.keys(b)])].map(c => [c, (a[c] || 0) - (b[c] || 0), a[c] || 0]).filter(x => Math.abs(x[1]) >= 10) : [], up = D.filter(x => x[1] > 0).sort((x, y) => y[1] - x[1]).slice(0, 3), dn = D.filter(x => x[1] < 0).sort((x, y) => x[1] - y[1]).slice(0, 3);
+  const bt = E.cats.reduce((s, c) => s + (c.t === "D" ? +c.b || 0 : 0), 0), bu = bt ? bt + E.cats.reduce((s, c) => s + (c.t === "D" ? annuelsDe(c.n, [m]) : 0), 0) : 0, md = P.length ? P.reduce((s, x) => s + stats(x).dep, 0) / P.length : 0, gr = S.ops.filter(o => o.t === "D" && !o.n).sort((x, y) => x.m - y.m)[0], i = MLIST.indexOf(m);
+  const l = (n, v, s = "", k = "") => `<div class="ln"><span class="n"><b>${n}</b>${s ? `<small>${s}</small>` : ""}</span><b class="num ${k}">${v}</b></div>`, bl = (t, L, k) => L.length ? `<div class="cg" style="margin:20px 0 0"><h4>${t}</h4></div>${L.map(x => l(esc(x[0]), sg(x[1]), eur(x[2]) + " ce mois-là", k)).join("")}` : "";
+  feuille(`<div class="bh"><button class="btn icon" data-a="bilan" data-x="${i > 0 ? MLIST[i - 1] : ""}" ${i > 0 ? "" : "disabled"} aria-label="Mois précédent">‹</button><h3>${cap(moLab(m))}</h3><button class="btn icon" data-a="bilan" data-x="${m < cur && i < MLIST.length - 1 ? MLIST[i + 1] : ""}" ${m < cur && i < MLIST.length - 1 ? "" : "disabled"} aria-label="Mois suivant">›</button></div>${S.ops.length ? `<p class="bg ${S.sol >= 0 ? "ok" : "ko"} num">${sg(S.sol)}</p><p class="sub" style="text-align:center">${m === cur ? "pour l'instant, le mois n'est pas fini" : S.ent <= 0 ? "aucune entrée d'argent notée ce mois-là" : S.sol >= 0 ? "tu as dépensé moins que tes entrées" : "tu as dépensé plus que tes entrées"}</p>${l("Entrées", eur(S.ent))}${l("Dépenses", eur(S.dep), md ? "d'habitude " + eur(md) : "")}${l("dont charges fixes", eur(S.fix))}${bu ? l("Budget", S.dep <= bu ? "tenu" : "dépassé de " + eur(S.dep - bu), eur(bu) + " prévus", S.dep <= bu ? "ok" : "ko") : ""}${gr ? l("Plus grosse dépense", eur(-gr.m), esc(gr.l) + ", le " + jm(gr.d)) : ""}${bl("Ce qui a augmenté", up, "ko")}${bl("Ce qui a baissé", dn, "ok")}${P.length ? `<p class="sub" style="margin:16px 0 0">Comparé à la moyenne ${P.length > 1 ? "des " + P.length + " mois" : "du mois"} d'avant.</p>` : ""}` : `<div class="empty">Aucune opération en ${nom}</div>`}<button class="btn primary full" data-a="fermer">Fermer</button>`);
+  if (!E.vus.includes("b" + m) && m < cur) { E.vus.push("b" + m); garder(); FERM = () => rendre(); } else if (m < cur) FERM = () => rendre();
+}
+
+/* ---------- export Excel (fichier .xlsx fabriqué ici, sans service extérieur) ---------- */
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c; } return b => { let c = ~0; for (const x of b) c = t[(c ^ x) & 255] ^ (c >>> 8); return ~c >>> 0; }; })();
+function zip(fs) {
+  const te = new TextEncoder(), P = [], C = []; let off = 0; const v = (L) => { const b = new Uint8Array(L.reduce((a, x) => a + x[1], 0)), d = new DataView(b.buffer); let p = 0; L.forEach(([x, n]) => { n === 4 ? d.setUint32(p, x, true) : d.setUint16(p, x, true); p += n; }); return b; };
+  for (const [nom, txt] of fs) { const n = te.encode(nom), b = te.encode(txt), c = CRC(b), h = [[20, 2], [0x800, 2], [0, 2], [0, 2], [0x21, 2], [c, 4], [b.length, 4], [b.length, 4], [n.length, 2], [0, 2]]; P.push(v([[0x04034b50, 4], ...h]), n, b); C.push(v([[0x02014b50, 4], [20, 2], ...h, [0, 2], [0, 2], [0, 2], [0, 4], [off, 4]]), n); off += 30 + n.length + b.length; }
+  const cd = C.reduce((a, x) => a + x.length, 0); return new Blob([...P, ...C, v([[0x06054b50, 4], [0, 2], [0, 2], [fs.length, 2], [fs.length, 2], [cd, 4], [off, 4], [0, 2]])], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+}
+const colX = n => { let s = ""; for (n++; n; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + (n - 1) % 26) + s; return s; };
+function classeur() {
+  const x = s => esc(String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "")), jr = d => Math.round(Date.parse(d + "T00:00:00Z") / 864e5) + 25569;
+  const cel = (v, s, r, c, f) => v === "" || v == null ? `<c r="${colX(c)}${r}" s="${s}"/>` : typeof v === "number" ? `<c r="${colX(c)}${r}" s="${s}">${f ? `<f>${f}</f>` : ""}<v>${v}</v></c>` : `<c r="${colX(c)}${r}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${x(v)}</t></is></c>`;
+  const rg = (L, r) => `<row r="${r}">${L.map(([v, s, f], c) => cel(v, s || 0, r, c, f)).join("")}</row>`;
+  const fe = (rows, larg, fig, filtre) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView showGridLines="0" workbookViewId="0"><pane ${fig} activePane="${/xSplit/.test(fig) ? "bottomRight" : "bottomLeft"}" state="frozen"/></sheetView></sheetViews><cols>${larg.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${rows.map((L, i) => rg(L, i + 1)).join("")}</sheetData>${filtre ? `<autoFilter ref="${filtre}"/>` : ""}</worksheet>`;
+  const T = { D: "Dépense", E: "Entrée", H: "Hors budget" }, O = OPS.slice().sort((a, b) => b.d < a.d ? -1 : b.d > a.d ? 1 : a.m - b.m), A1 = [["Date", "Libellé", "Montant", "Catégorie", "Groupe", "Type", "Compte", "Mois du budget"].map(v => [v, 1])].concat(O.map(o => [[jr(o.d), 2], [o.l], [o.m, 3], [o.c], [o.g], [T[o.t]], [o.a], [cap(moLab(o.mo))]]));
+  const ms = MLIST.filter(m => OPS.some(o => o.mo === m)).slice(-24), nc = ms.length, V = {}; OPS.forEach(o => { if (o.t !== "H") { const k = o.t + o.c; (V[k] = V[k] || {})[o.mo] = M.r2((V[k][o.mo] || 0) + (o.t === "D" ? -o.m : o.m)); } });
+  const B1 = [[["Catégorie", 1], ...ms.map(m => [cap(moShort(m)), 4]), ["Total", 4], ["Moyenne", 4]]], bloc = (t, ttl, L) => { const de = B1.length + 1; L.forEach(c => { const v = V[t + c] || {}, r = B1.length + 1, som = M.r2(ms.reduce((a, m) => a + (v[m] || 0), 0)); B1.push([[c], ...ms.map(m => [v[m] || 0, 3]), [som, 3, `SUM(B${r}:${colX(nc)}${r})`], [M.r2(som / nc), 3, `AVERAGE(B${r}:${colX(nc)}${r})`]]); }); const a = B1.length, tt = c => L.length ? M.r2(B1.slice(de - 1, a).reduce((s, r) => s + r[c][0], 0)) : 0; B1.push([[ttl, 5], ...Array.from({ length: nc + 2 }, (_, i) => [tt(i + 1), 6, L.length ? `SUM(${colX(i + 1)}${de}:${colX(i + 1)}${a})` : "0"])]); return B1.length; };
+  const cs = t => E.cats.map(c => c.n).concat(CL).filter(c => V[t + c]), re = bloc("E", "Total des entrées", cs("E")), rd = bloc("D", "Total des dépenses", cs("D")); B1.push([["Solde", 5], ...Array.from({ length: nc + 2 }, (_, i) => [M.r2(B1[re - 1][i + 1][0] - B1[rd - 1][i + 1][0]), 6, `${colX(i + 1)}${re}-${colX(i + 1)}${rd}`])]);
+  const X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships", PK = "http://schemas.openxmlformats.org/package/2006/", SM = "http://schemas.openxmlformats.org/spreadsheetml/2006/main", ct = "application/vnd.openxmlformats-officedocument.spreadsheetml.";
+  const xf = (n, f, b, al = "") => `<xf numFmtId="${n}" fontId="${f}" fillId="${b}" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1"${al ? ` applyAlignment="1"><alignment horizontal="${al}"/></xf>` : "/>"}`;
+  return zip([["[Content_Types].xml", `${X}<Types xmlns="${PK}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${ct}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${ct}worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="${ct}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${ct}styles+xml"/></Types>`],
+    ["_rels/.rels", `${X}<Relationships xmlns="${PK}relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ["xl/workbook.xml", `${X}<workbook xmlns="${SM}" xmlns:r="${R}"><sheets><sheet name="Opérations" sheetId="1" r:id="rId1"/><sheet name="Par mois" sheetId="2" r:id="rId2"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">'Opérations'!$A$1:$H$${A1.length}</definedName></definedNames></workbook>`],
+    ["xl/_rels/workbook.xml.rels", `${X}<Relationships xmlns="${PK}relationships"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${R}/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+    ["xl/styles.xml", `${X}<styleSheet xmlns="${SM}"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0.00\\ &quot;€&quot;"/><numFmt numFmtId="165" formatCode="dd/mm/yyyy"/></numFmts><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF15171C"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFECE8DE"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="7">${xf(0, 0, 0)}${xf(0, 1, 2)}${xf(165, 0, 0, "left")}${xf(164, 0, 0)}${xf(0, 1, 2, "right")}${xf(0, 2, 3)}${xf(164, 2, 3)}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+    ["xl/worksheets/sheet1.xml", fe(A1, [12, 38, 14, 28, 20, 13, 22, 18], 'ySplit="1" topLeftCell="A2"', "A1:H" + A1.length)], ["xl/worksheets/sheet2.xml", fe(B1, [30, ...ms.map(() => 13), 14, 14], 'xSplit="1" ySplit="1" topLeftCell="B2"')]]);
+}
+
+Object.assign(A, {
+  annuler: () => { if (!ANNUL) return; E = JSON.parse(ANNUL); if (E.pret) { $("ob").classList.remove("on"); ET = 9; } habiller(); rendre(); garder(); toast("✓ Annulé"); },
+  gtout: () => { F.tout = 1; $("grl").innerHTML = choix(); },
+  affichage, theme: x => { E.prof.th = +x; garder(); habiller(); affichage(); }, taille: x => { E.prof.gr = +x; garder(); habiller(); affichage(); },
+  soldes: vueSoldes, soldeInv: () => { E.prof.ns = 1; garder(); vueSoldes(); FERM = () => rendre(); },
+  soldesOk: () => { let bad = 0; const L = F.C.map((a, i) => { const t = document.querySelector(`[data-sv="${i}"]`).value.trim(), m = M.montant(t); if (t && m == null) bad = 1; return { a, t, m, ch: t !== F.v[i], x: document.querySelector(`[data-sx="${i}"]`).checked ? 0 : 1 }; }); if (bad) return toast("Ce montant n'est pas lisible"); L.forEach(z => { if (z.ch) { if (!z.t) E.soldes = E.soldes.filter(s => s.a !== z.a); else poserSolde(z.a, auj(), z.m, true); } const s = E.soldes.find(s => s.a === z.a); if (s) s.x = z.x; }); ok("✓ Soldes enregistrés"); },
+  partager: () => { const o = F.o; if (o.man && num("fM") > 0 && M.r2(num("fM")) !== Math.abs(o.m)) return toast("Enregistre d'abord le nouveau montant"); F.p = o.p ? o.p.map(q => ({ c: q.c, m: Math.abs(q.m) })) : [{ c: CATI[F.c] ? F.c : parDefaut("Courses", "D"), m: 0 }, { c: suggerer({ m: F.s, l: "", i: o.i }, 4).find(c => c !== F.c) || F.c, m: 0 }]; vuePartage(); },
+  ptPlus: () => { if (F.p.length < 8) { F.p.push({ c: F.p[0].c, m: 0 }); vuePartage(); } }, ptNon: () => { delete F.o.p; ok("✓ Partage retiré"); },
+  ptOk: () => { const P = F.p.filter((q, i) => !i || q.m > 0); if (P.length < 2) return toast("Indique au moins un montant"); if (P[0].m <= 0) return toast("Le total des parts dépasse le montant"); F.o.p = P.map(q => ({ c: q.c, m: M.r2(q.m * F.s) })); ok("✓ Opération partagée en " + P.length); },
+  env: i => { const e = E.env.find(x => x.i === i), c = M.moisDe(auj(), E.prof.debut), n = M.addM(c, 6); F = e ? { e, an: e.an, n: e.n, cible: e.cible, mis: e.mis, m: e.ech ? +e.ech.slice(5) : 0, y: e.ech ? +e.ech.slice(0, 4) : +c.slice(0, 4), c: e.c } : { e: null, an: 1, n: "", cible: 0, mis: 0, m: +n.slice(5), y: +n.slice(0, 4), c: "" }; vueEnv(); }, envT: x => { lireEnv(); F.an = x ? 1 : 0; vueEnv(); },
+  envOk: () => { lireEnv(); const c = M.moisDe(auj(), E.prof.debut); if (!F.n) return toast("Donne un nom"); if (!(F.cible > 0)) return toast("Indique le montant"); let ech = F.m ? (F.an ? c.slice(0, 4) : F.y) + "-" + String(F.m).padStart(2, "0") : ""; if (F.an && ech < c) ech = M.addM(ech, 12); if (!F.an && ech && ech <= c) return toast("Choisis un mois à venir"); const z = { n: F.n, cible: M.r2(F.cible), mis: M.r2(F.mis), ech, an: F.an ? 1 : 0, c: F.an ? F.c : "" }; if (F.e) Object.assign(F.e, z); else E.env.push(Object.assign({ i: M.uid(), fait: "", cre: c }, z)); ok("✓ Enregistré"); },
+  envDel: () => { E.env = E.env.filter(e => e !== F.e); ok("Supprimé"); }, envPaye: () => { const e = F.e; if (!e.an) { E.env = E.env.filter(x => x !== e); return ok("✓ Projet terminé"); } e.mis = Math.max(0, M.r2(e.mis - e.cible)); e.ech = M.addM(e.ech, 12); ok("✓ Payé, rendez-vous en " + moLab(e.ech)); },
+  envMis: () => { const c = M.moisDe(auj(), E.prof.debut); feuille(`<h3>Mettre de côté</h3><p class="sub">L'appli note ces montants mais ne déplace pas l'argent : pense à faire le virement vers ton épargne.</p>${E.env.map((e, i) => `<div class="ln"><span class="n"><b>${esc(e.n)}</b><small>${eur(e.mis)} sur ${eur(e.cible)}</small></span><input type="text" inputmode="decimal" data-em="${i}" aria-label="Montant pour ${esc(e.n)}" placeholder="0 €" value="${e.fait === c || !parMois(e, c) ? "" : Math.ceil(parMois(e, c))}"></div>`).join("")}<button class="btn primary full" data-a="envMisOk">C'est fait</button><button class="btn ghost full" data-a="fermer">Annuler</button>`); },
+  envMisOk: () => { const c = M.moisDe(auj(), E.prof.debut); let t = 0; document.querySelectorAll("[data-em]").forEach(i => { const m = Math.max(0, M.montant(i.value) || 0), e = E.env[+i.dataset.em]; if (m) { e.mis = M.r2(e.mis + m); e.fait = c; t += m; } }); if (!t) return toast("Indique un montant"); ok("✓ " + eur(t) + " de côté"); },
+  alerte: i => { const a = AL[+i]; F = { a }; if (a.a === "alE") { E.vus.push(a.k); garder(); A.env(a.e.i); FERM = () => rendre(); return; } feuille(`<h3>${esc(a.t)}</h3><p class="sub">${esc(a.s)}${a.o ? " · " + esc(a.o.a) : ""}.<br>${a.a === "alF" ? "Le montant prévu de cette charge peut être mis à jour." : "S'il revient tous les mois, ajoute-le à tes charges fixes. Si tu ne le reconnais pas, vérifie auprès de ta banque."}</p><button class="btn primary full" data-a="alOk">${a.a === "alF" ? "Mettre à jour" : "Ajouter aux charges fixes"}</button><button class="btn ghost full" data-a="alVu">J'ai vu</button>`); },
+  alOk: () => { const a = F.a; E.vus.push(a.k); if (a.a === "alF") E.fixes[a.ix].montant = a.v; else E.fixes.push({ s: M.signature(a.o.l), nom: a.o.l, montant: -a.o.m, jour: +a.o.d.slice(8), c: a.o.c }); ok("✓ Enregistré"); }, alVu: () => { E.vus.push(F.a.k); ok(""); },
+  bilan: m => bilan(m || moisBilan()),
+  excel: () => { if (!OPS.length) return toast("Aucune opération à exporter"); const a = document.createElement("a"); a.href = URL.createObjectURL(classeur()); a.download = nomSauv().replace(".txt", ".xlsx"); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); fermer(); toast("✓ Fichier Excel dans tes téléchargements"); },
+  grpMod: g => { const z = E.groupes.find(x => x.n === g); F = { g, z, k: z.k }; feuille(`<h3>Modifier le groupe</h3><div style="height:10px"></div><div class="f"><label for="gN">Nom</label><input id="gN" maxlength="24" autocomplete="off" value="${esc(g)}"></div><div class="f" style="margin-bottom:6px"><label>Couleur</label></div>${pastilles()}<button class="btn primary full" data-a="grpModOk">Enregistrer</button><button class="btn ghost danger full" data-a="grpDel" data-x="${esc(g)}">Supprimer le groupe</button><button class="btn ghost full" data-a="gerer">Retour</button>`); },
+  grpModOk: () => { const n = $("gN").value.trim(), z = F.z; if (!n) return toast("Donne un nom au groupe"); if (n !== z.n && ([...GBASE, "Tout"].some(g => memeNom(g, n)) || E.groupes.some(g => g !== z && memeNom(g.n, n)))) return toast("Ce groupe existe déjà"); E.cats.forEach(c => { if (c.g === z.n) c.g = n; }); if (FILT.g === z.n) FILT.g = "Tout"; z.n = n; z.k = F.k; ok("✓ Enregistré"); }
+});
+
 document.addEventListener("click", e => { if (e.target === $("ov")) return fermer(); const b = e.target.closest("[data-a]"); if (b && A[b.dataset.a]) { A[b.dataset.a](b.dataset.x); } });
 document.addEventListener("keydown", e => { if (e.key === "Escape") return fermer(); if ((e.key === "Enter" || e.key === " ") && e.target.matches("[role=button][data-a]")) { e.preventDefault(); e.target.click(); } });
 let GT; const glisse = w => { let a = +$("rA").value, b = +$("rB").value; if (a > b) { if (w) a = b; else b = a; } RA = a; RB = b; SEL = MLIST[RB]; majRange(); clearTimeout(GT); GT = setTimeout(rendre, 120); };
@@ -1239,8 +1450,8 @@ document.querySelectorAll(".lgo").forEach(x => x.innerHTML = LOGO);
 // zone de dépôt du premier lancement : le champ fichier est branché à chaque étape
 new MutationObserver(() => { if (ET === 3 && !OUV) brancher(); }).observe($("obi"), { childList: true });
 (async () => {
-  try { DB = await ouvrirDB(); const s = await dbGet("etat"); if (s) { const x = JSON.parse(s), p = x.pret; E = assainir(x); E.pret = p; } } catch (e) { if (!DB) setTimeout(() => toast("⚠️ Navigation privée : rien ne sera gardé"), 600); }
-  $("load").classList.add("off"); document.documentElement.style.setProperty("--ink", COUL[E.prof.coul]);
+  try { DB = await ouvrirDB(); const s = await dbGet("etat"); if (s) { const x = JSON.parse(s), p = x.pret; E = assainir(x); E.pret = p; COURS = JSON.stringify(E); } } catch (e) { if (!DB) setTimeout(() => toast("⚠️ Navigation privée : rien ne sera gardé"), 600); }
+  $("load").classList.add("off"); habiller();
   if (E.pret) rendre(); else { E = neuf(); accueil(); }
 })();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => { });

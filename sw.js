@@ -1,6 +1,6 @@
 // Garde l'appli sur l'appareil pour qu'elle s'ouvre sans internet. Aucune donnée personnelle ne passe ici.
-const V = "mes-comptes-v1",
-  SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "fraunces.woff2", "inter.woff2"];
+const V = "mes-comptes-v2",
+  SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "figtree.woff2"];
 self.addEventListener("install", (e) =>
   e.waitUntil(
     caches

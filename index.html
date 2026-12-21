@@ -788,7 +788,6 @@ html[data-th="n"] .tu.x:not(.pl) b {
   display: inline-block;
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.04em;
   padding: 2px 7px;
   margin-left: 6px;
   border-radius: 7px;
@@ -3612,7 +3611,7 @@ if (typeof module !== "undefined") module.exports = Regles;
 })(typeof self !== "undefined" ? self : globalThis);
 </script>
 <script>"use strict";
-const VERSION = "8",
+const VERSION = "9",
   DATE_VERSION = "21/12/2026";
 const M = Moteur,
   CL = M.CLASSER;
@@ -4063,7 +4062,7 @@ const icCat = (n) => {
 const pastille = (c, g) => (c === CL ? `<span class="r q">${svg("q")}</span>` : `<span class="r" style="--c:${GC[g] || GC[CL]}">${icCat(c)}</span>`);
 const ligneOp = (o, act = true) => {
   const hb = o.t === "H";
-  return `<div class="op ${hb ? "hb" : ""}" ${act ? `data-a="op" data-x="${esc(o.i)}" role="button" tabindex="0"` : ""}>${pastille(o.c, o.g)}<span class="n"><b>${esc(o.l)}</b><small>${act === 2 ? "" : jm(o.d) + " · "}${esc(o.c)}${act === 2 ? " · " + esc(o.a) : ""}${o.n ? '<span class="tag">FIXE</span>' : ""}${hb ? '<span class="tag">HORS BUDGET</span>' : ""}</small></span><span class="a num ${o.m > 0 ? "ok" : ""}">${sg(o.m, 2)}</span></div>`;
+  return `<div class="op ${hb ? "hb" : ""}" ${act ? `data-a="op" data-x="${esc(o.i)}" role="button" tabindex="0"` : ""}>${pastille(o.c, o.g)}<span class="n"><b>${esc(o.l)}</b><small>${act === 2 ? "" : jm(o.d) + " · "}${esc(o.c)}${act === 2 ? " · " + esc(o.a) : ""}${o.n ? '<span class="tag">Fixe</span>' : ""}${hb ? '<span class="tag">Hors budget</span>' : ""}</small></span><span class="a num ${o.m > 0 ? "ok" : ""}">${sg(o.m, 2)}</span></div>`;
 };
 const chev = () => `<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I.chev}</svg>`;
 
@@ -4428,7 +4427,7 @@ function vueEvol() {
       .join("")}</div>
     <p class="hint">${PER ? "Touche un mois : la période se termine sur ce mois." : "Touche un mois pour le voir."}</p></section>`;
   h += `<div class="trio"><div><span>Entrées</span><b class="num ok" data-p>${eur(S.ent)}</b><small data-p>dont ${eur(S.sal)} régulières</small></div><div><span>Dépenses</span><b class="num" data-p>${eur(S.dep)}</b><small data-p>dont ${eur(S.fix)} de charges fixes</small></div><div><span>${S.sol >= 0 ? "Gardé" : "Dépensé en plus des entrées"}</span><b class="num ${S.sol >= 0 ? "ok" : "ko"}" data-p>${eur(Math.abs(S.sol))}</b><small>${S.ent > 0 ? (S.sol >= 0 ? Math.round((S.sol / S.ent) * 100) + " % des entrées" : "les dépenses dépassent les entrées") : "aucune entrée notée"}</small></div></div>`;
-  h += bref(S, D.cats, D.dpas, etatFixes(MS), PER, NM, D.FIRST, D.CUR, S.ent > 0 ? S.sol / S.ent : 0, D.FIN, D.t);
+  h += bref(S, D.cats, D.dpas, etatFixes(MS), PER, NM, D.FIRST, D.CUR, D.FIN, D.t);
   h += `<div class="tt"><h2>Entrées et dépenses</h2></div><div class="clg"><span><i style="background:var(--green)"></i>Entrées</span><span><i style="background:var(--red)"></i>Dépenses</span><span><i style="background:var(--txt);border-radius:50%"></i>Solde</span></div><div class="ch" id="ch"></div><button class="more" data-a="bilan">${svg("bil", 18)}Bilan de ${MOIS[+moisBilan().slice(5) - 1]}</button>`;
   const cps = comptes().map((a) => [a, E.ops.filter((o) => o.a === a && o.d <= D.t).reduce((x, o) => (o.d > x ? o.d : x), ""), soldeCpt(a)]);
   h += `<div class="tt"><h2>Tes comptes</h2><button data-a="soldes">Soldes</button></div><div class="bloc">${cps.map(([n, d, v], i) => `<button class="acc" data-a="soldes"><span class="r" style="--c:${["#95c2ff", "#86d9a9", "#ffcb4d", "#f9a6cf", "#baa5ff"][i % 5]}">${n === "Espèces" ? svg("cash") : svg("bank")}</span><span class="n"><b>${esc(n)}</b><small>${d ? "dernière opération le " + jma(d) : "aucune opération"}</small></span><strong class="num" data-p>${v == null ? "solde ?" : eur(v, 2)}</strong></button>`).join("") || '<div class="empty">Aucun compte</div>'}</div>`;
@@ -4436,7 +4435,7 @@ function vueEvol() {
   return h;
 }
 // « En bref »
-function bref(S, cats, dpas, fx, PER, NM, FIRST, CUR, ep, FIN, t) {
+function bref(S, cats, dpas, fx, PER, NM, FIRST, CUR, FIN, t) {
   if (!S.ops.length) return "";
   const prev = [];
   for (let k = NM; k >= 1; k--) prev.push(M.addM(FIRST, -k));
@@ -4469,7 +4468,7 @@ function bref(S, cats, dpas, fx, PER, NM, FIRST, CUR, ep, FIN, t) {
     c(
       "Par jour",
       eur(S.dep / Math.max(1, cours ? J + 1 : M.jours(cd, FIN) + 1)),
-      S.ent > 0 ? (ep >= 0 ? Math.round(ep * 100) + " % non dépensé" : "dépenses supérieures aux entrées") : "aucune entrée notée",
+      "en moyenne",
     ) +
     "</div>"
   );

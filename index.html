@@ -266,6 +266,10 @@ button.chip {
   margin: 22px -24px 0;
   height: 170px;
   overflow: visible;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: ew-resize;
 }
 .crb .ar {
   fill: var(--area);
@@ -296,6 +300,23 @@ button.chip {
   fill: #fff;
   stroke: var(--hb);
   stroke-width: 3;
+}
+.crb:focus {
+  outline: 0;
+}
+.crb:focus-visible .pt,
+.hero.lit .pt {
+  r: 10px;
+}
+.crb .gu {
+  stroke: rgba(255, 255, 255, 0.45);
+  stroke-width: 1.5;
+}
+.hero .say {
+  transition: opacity 0.15s;
+}
+.hero.lit .say {
+  opacity: 0.35;
 }
 .crb .tr {
   stroke-dasharray: 2000;
@@ -3611,7 +3632,7 @@ if (typeof module !== "undefined") module.exports = Regles;
 })(typeof self !== "undefined" ? self : globalThis);
 </script>
 <script>"use strict";
-const VERSION = "9",
+const VERSION = "10",
   DATE_VERSION = "21/12/2026";
 const M = Moteur,
   CL = M.CLASSER;
@@ -4142,7 +4163,7 @@ function vueAccueil() {
     moi = E.prof.prenom;
   let h = `<section class="hero" id="hero"><div class="hbar">${pp()}<button class="ib" data-a="importer" aria-label="Importer le fichier de la banque">${svg("imp", 21)}</button><button class="ib" data-a="reglages" aria-label="Réglages">${svg("reg", 21)}</button></div>`;
   const lab = AB ? (reste >= 0 ? (moi ? esc(moi) + ", il te reste" : "Il te reste") : "Budget dépassé de") : PER ? "Solde de la période" : "Solde du mois";
-  h += `<div class="lab"><span>${lab}</span></div><div class="big num ${reste < 0 && AB ? "ko" : ""}" id="resteN" data-p></div>`;
+  h += `<div class="lab"><span id="resteL">${lab}</span></div><div class="big num ${reste < 0 && AB ? "ko" : ""}" id="resteN" data-p></div>`;
   // ce qu'on dit sous le grand montant
   let say = "",
     crb = false;
@@ -4151,6 +4172,7 @@ function vueAccueil() {
   else {
     const C = courbe(D);
     crb = C;
+    CB.lab = (reste >= 0 ? (moi ? moi + ", il te reste" : "Il te reste") : "Budget dépassé de");
     if (ICI && reste > 0 && C.jr > 0) say = `<span class="chip ${C.ec < 0 ? "bad" : ""}">${eur(Math.abs(C.ec))} ${C.ec < 0 ? "de retard" : "d'avance"}</span><span>${eur(reste / C.jr)} par jour</span>`;
     else if (dpas.length) say = `<button class="chip bad" data-a="depassees">${pl(dpas.length, "catégorie dépassée", "catégories dépassées")}</button>`;
     else say = `<span>${eur(S.dep)} dépensés sur ${eur(btot)}</span>`;
@@ -4251,15 +4273,81 @@ function courbe(D) {
   let s = `<path class="ar" d="${ligne}L${xe.toFixed(1)} ${base}L0 ${base}Z"/>`;
   if (ICI && ti < n - 1 && reste > 0) s += `<path class="fu" d="M${xe.toFixed(1)} ${ye.toFixed(1)}L${W} ${Y(0).toFixed(1)}L${W} ${base}L${xe.toFixed(1)} ${base}Z"/>`;
   s += `<path class="id" d="M0 ${Y(btot).toFixed(1)}${Array.from({ length: n }, (_, k) => "L" + X(k + 1).toFixed(1) + " " + Y(Math.max(lo, prevu(k))).toFixed(1)).join("")}"/><path class="li tr" d="${ligne}"/>`;
-  if (ICI) s += `<circle class="pt" cx="${xe.toFixed(1)}" cy="${ye.toFixed(1)}" r="7"/>`;
+  s += `<line class="gu" id="crbG" y1="0" y2="${base}" style="display:none"/><circle class="pt" id="crbP" cx="${xe.toFixed(1)}" cy="${ye.toFixed(1)}" r="7" ${ICI ? "" : 'style="display:none"'}/>`;
   const lab = (x, txt, a) => `<text x="${x}" y="${H - 9}" text-anchor="${a}">${txt}</text>`;
   s += lab(24, +DEB.slice(8), "start") + lab(W - 24, +FIN.slice(8), "end");
   if (ICI && xe > 70 && xe < W - 70) s += lab(xe.toFixed(1), "aujourd'hui", "middle");
+  CB = { vals, P, n, DEB, ICI, reste: D.reste, i: P.length - 1 };
   return {
-    svg: `<svg class="crb" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Ce qui reste du budget, jour après jour">${s}</svg>`,
+    svg: `<svg class="crb" id="crb" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="slider" tabindex="0" aria-label="Ce qui reste du budget, jour après jour" aria-valuemin="1" aria-valuemax="${P.length - 1}" aria-valuenow="${P.length - 1}" aria-valuetext="${eur(reste)}">${s}</svg>`,
     ec: reste - ideal,
     jr: ICI ? n - 1 - ti + 1 : 0,
   };
+}
+
+/* Le curseur de la courbe : on glisse le doigt (ou flèches du clavier) pour lire ce qui restait chaque jour.
+   Le grand montant suit, puis tout revient à aujourd'hui peu après avoir lâché. */
+let CB = null; // points de la courbe affichée
+function curseur(k) {
+  const s = $("crb");
+  if (!s) return;
+  const fin = CB.P.length - 1,
+    libre = k == null,
+    i = libre ? fin : Math.max(1, Math.min(fin, k)),
+    v = libre ? CB.reste : CB.vals[i],
+    [x, y] = CB.P[i],
+    d = new Date(CB.DEB + "T12:00:00"),
+    b = $("resteN"),
+    g = $("crbG"),
+    p = $("crbP");
+  d.setDate(d.getDate() + i - 1);
+  const jour = (d.getDate() === 1 ? "1er" : d.getDate()) + " " + MOIS[d.getMonth()];
+  CB.i = i;
+  p.setAttribute("cx", x);
+  p.setAttribute("cy", y);
+  p.style.display = libre && !CB.ICI ? "none" : "";
+  g.setAttribute("x1", x);
+  g.setAttribute("x2", x);
+  g.style.display = libre ? "none" : "";
+  $("hero").classList.toggle("lit", !libre);
+  $("resteL").textContent = libre ? CB.lab : `Le ${jour}, ${v < 0 ? "dépassé de" : "il te restait"}`;
+  b.textContent = eur(Math.abs(v));
+  b.classList.toggle("ko", v < 0);
+  s.setAttribute("aria-valuenow", i);
+  s.setAttribute("aria-valuetext", `${jour} : ${v < 0 ? "dépassé de " : ""}${eur(Math.abs(v))}`);
+}
+function brancherCourbe() {
+  const s = $("crb");
+  if (!s) return;
+  let doigt = null;
+  const lire = (e) => {
+      const r = s.getBoundingClientRect();
+      curseur(Math.round(((e.clientX - r.left) / r.width) * CB.n));
+    },
+    lacher = (ms) => {
+      doigt = null;
+      clearTimeout(curseur.t);
+      curseur.t = setTimeout(curseur, ms);
+    };
+  s.onpointerdown = (e) => {
+    if (doigt != null || e.button) return;
+    doigt = e.pointerId;
+    clearTimeout(curseur.t);
+    s.setPointerCapture(doigt);
+    lire(e);
+  };
+  s.onpointermove = (e) => e.pointerId === doigt && lire(e);
+  s.onpointerup = (e) => e.pointerId === doigt && lacher(2500);
+  // le téléphone a pris la main pour faire défiler la page
+  s.onpointercancel = (e) => e.pointerId === doigt && lacher(0);
+  s.onkeydown = (e) => {
+    const pas = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key];
+    if (!pas) return;
+    e.preventDefault();
+    clearTimeout(curseur.t);
+    curseur(CB.i + pas);
+  };
+  s.onblur = () => doigt == null && lacher(0);
 }
 
 /* ---------- budget ---------- */
@@ -4530,6 +4618,7 @@ function apres() {
       listeOps();
     };
   listeOps();
+  brancherCourbe();
   if (TAB === "evol") graphe(vueEvol.st, moisSel());
   const D = TAB === "accueil" || TAB === "evol" ? donnees() : null;
   if (TAB === "accueil") anime($("resteN"), D.AB ? Math.abs(D.reste) : D.reste, (v) => (D.AB ? eur(v) : sg(v)));

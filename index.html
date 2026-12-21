@@ -2014,6 +2014,9 @@ details.h summary {
   color: var(--txt);
   cursor: pointer;
 }
+details.h strong {
+  color:var(--txt);
+}
 details.h ol {
   padding-left: 22px;
 }
@@ -2109,6 +2112,7 @@ details.h li {
   box-shadow: 0 0 0 3px var(--txt);
 }
 .note {
+  color:var(--txt);
   border-radius: 20px;
   padding: 12px 16px;
   font-size: 15px;
@@ -2337,6 +2341,67 @@ details.h li {
   display: grid;
   place-items: center;
   font-size: 16px;
+}
+/* guide « Comment ça marche » : petites images faites avec les vrais éléments de l'appli */
+.gd {
+  border-radius: 30px;
+  background: var(--card2);
+  padding: 20px;
+  margin-bottom: 14px;
+}
+.gd.c {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.gd.c b {
+  flex: 1 0 100%;
+  text-align: center;
+}
+.gd.h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--hb);
+  color: #fff;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.gd.h span {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 800;
+}
+.gd .ib {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+.gd .ib.on {
+  background: #fff;
+  color: #17141f;
+}
+.gd.l {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.gd.l strong {
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+.gd .op {
+  padding-top: 0;
+}
+.gdc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gdc .cc:not(.on) {
+  background: var(--sof2);
 }
 .logo {
   display: grid;
@@ -3632,7 +3697,7 @@ if (typeof module !== "undefined") module.exports = Regles;
 })(typeof self !== "undefined" ? self : globalThis);
 </script>
 <script>"use strict";
-const VERSION = "10",
+const VERSION = "11",
   DATE_VERSION = "21/12/2026";
 const M = Moteur,
   CL = M.CLASSER;
@@ -4190,7 +4255,7 @@ function vueAccueil() {
   }
   if (ICI) h += carteSolde();
   if (!E.ops.length)
-    h += `<div class="empty">Rien pour l'instant.<br>Importe le fichier de ta banque ou note une première dépense.</div><div class="row2"><button class="more" data-a="importer">Importer</button><button class="more" data-a="ajouter">Ajouter</button></div>`;
+    h += `<div class="empty">Rien pour l'instant.<br>Importe le fichier de ta banque ou note une première dépense.</div><div class="row2"><button class="more" data-a="importer">Importer</button><button class="more" data-a="ajouter">Ajouter</button></div><button class="more" data-a="guide">Comment ça marche</button>`;
   // ce qui reste, par catégorie
   // les catégories des prélèvements (loyer…) sont vides dès qu'ils passent : on montre les autres
   const fixC = new Set(E.fixes.map((f) => f.c)),
@@ -4910,19 +4975,140 @@ function vuePartage() {
 let IMP = [],
   IFIN = null,
   AVANT = null;
-const AIDE = `<details class="h"><summary>Comment récupérer ce fichier ?</summary><ol><li>Va sur le <b>site</b> de ta banque plutôt que dans son appli : l'export y est plus souvent proposé.</li><li>Ouvre ton compte, puis cherche <b>Télécharger</b> ou <b>Exporter les opérations</b>.</li><li>Choisis le format <b>CSV</b> (ou OFX). La première fois, prends la plus longue période possible. Ensuite, remonte un peu avant ton dernier fichier : ce qui est en double est ignoré.</li><li>Reviens ici et choisis le fichier. Il est en général dans <b>Téléchargements</b>.</li></ol></details>`;
+/* Où trouver le fichier, banque par banque. Chemins cherchés en décembre 2026 :
+   aide officielle pour BNP Paribas, BoursoBank, La Banque Postale, Banque Populaire, Caisse d'Épargne ;
+   guides d'autres sites pour les autres. À corriger ici si une banque change ses menus. */
+const surSite = (s) => `Connecte-toi sur <strong>${s}</strong>, si possible depuis un ordinateur.`,
+  cicCm = [
+    "Ouvre <strong>Situation</strong>, puis <strong>Téléchargement</strong>. Reste sur <strong>Dernières opérations</strong>.",
+    "Choisis le format <strong>CSV</strong> et coche un seul compte à la fois.",
+    "Indique la période, puis touche <strong>Télécharger</strong>.",
+  ],
+  cmNote = "Seuls les deux derniers mois sont gratuits. Évite « Opérations archivées » : ce téléchargement est payant.",
+  bpce = [
+    "À côté de ton compte, touche <strong>Gérer</strong>, puis <strong>Télécharger les opérations</strong>.",
+    "Choisis le format <strong>Excel (.csv)</strong>, la période et le séparateur <strong>;</strong> (point-virgule).",
+  ],
+  bpceNote = "Pas de bouton « Gérer » ? Touche ton nom en haut à droite, puis « Autres réglages » et « Fonctionnalités avancées » pour l'activer.";
+const BQ = {
+  "Banque Populaire": [[surSite("banquepopulaire.fr"), ...bpce], bpceNote],
+  "BNP Paribas": [
+    [
+      surSite("mabanque.bnpparibas"),
+      "Ouvre <strong>Comptes et contrats</strong> et affiche le détail de ton compte avec la flèche.",
+      "Touche <strong>Télécharger mes opérations</strong> et choisis <strong>CSV</strong>.",
+    ],
+  ],
+  BoursoBank: [
+    [
+      surSite("boursobank.com"),
+      "Ouvre ton compte, choisis la période, puis touche <strong>Rechercher</strong>.",
+      "Sous la liste, touche <strong>Exporter en format CSV</strong>.",
+    ],
+  ],
+  "Caisse d'Épargne": [
+    [surSite("caisse-epargne.fr"), ...bpce],
+    bpceNote + " Si ta carte est à débit différé, télécharge aussi le fichier de la carte.",
+  ],
+  CIC: [[surSite("cic.fr"), ...cicCm], cmNote],
+  "Crédit Agricole": [
+    [
+      surSite("credit-agricole.fr"),
+      "Dans le menu du haut, ouvre <strong>Documents</strong>, puis <strong>Télécharger l'historique des opérations</strong>.",
+      "Coche ton compte. Dans <strong>Format</strong>, remplace Excel par <strong>CSV</strong>.",
+      "Indique la période, puis touche <strong>Valider</strong>.",
+    ],
+    "Le menu peut changer d'une région à l'autre.",
+  ],
+  "Crédit Mutuel": [
+    [surSite("creditmutuel.fr"), ...cicCm],
+    cmNote + " En Bretagne et dans le Sud-Ouest, le site est différent : cherche « Télécharger les opérations ».",
+  ],
+  "La Banque Postale": [
+    [
+      surSite("labanquepostale.fr"),
+      "Ouvre <strong>Comptes bancaires</strong>, puis ton compte.",
+      "Touche <strong>Télécharger le détail</strong>, puis <strong>Confirmer</strong>.",
+      "Choisis <strong>CSV</strong>, puis confirme.",
+    ],
+  ],
+  LCL: [
+    [
+      surSite("lcl.fr"),
+      "Ouvre ton compte pour voir la liste des opérations.",
+      "Touche <strong>Exporter les opérations</strong> et choisis <strong>CSV</strong>.",
+    ],
+    "LCL ne donne que les opérations récentes.",
+  ],
+  N26: [
+    [
+      surSite("n26.com"),
+      "Ouvre ton compte principal et touche l'icône de téléchargement.",
+      "Choisis <strong>CSV</strong> et la période.",
+    ],
+  ],
+  Revolut: [
+    [
+      "Dans l'appli Revolut, sur l'accueil, touche <strong>Comptes</strong> et choisis ton compte en euros.",
+      "Touche <strong>Plus (…)</strong>, puis <strong>Relevé</strong>.",
+      "Choisis <strong>Excel</strong> et la période, puis touche <strong>Générer</strong>. Le fichier obtenu est bien un CSV.",
+    ],
+  ],
+  "Société Générale (SG)": [
+    [
+      surSite("particuliers.sg.fr"),
+      "Ouvre ton compte pour voir la liste des opérations.",
+      "Touche le lien de téléchargement près de la liste et choisis <strong>CSV</strong>.",
+    ],
+    "SG ne donne que les six derniers mois.",
+  ],
+  "Trade Republic": [
+    [
+      "Dans l'appli Trade Republic, ouvre ton profil en haut à droite.",
+      "Ouvre les <strong>relevés</strong>, puis l'<strong>export des transactions</strong>.",
+      "Choisis la période, crée le fichier, puis enregistre-le.",
+    ],
+  ],
+  "Une autre banque": [
+    [
+      "Connecte-toi sur le <strong>site</strong> de ta banque, si possible depuis un ordinateur.",
+      "Ouvre ton compte et cherche <strong>Télécharger</strong> ou <strong>Exporter</strong> près de la liste des opérations.",
+      "Choisis le format <strong>CSV</strong> ou <strong>OFX</strong>. Un PDF ne marche pas.",
+    ],
+  ],
+};
+// les étapes de la banque choisie, puis ce qui est vrai pour toutes
+function etapesBq() {
+  const b = BQ[E.prof.bq];
+  if (!b) return "";
+  const L = [...b[0], "Reviens ici et touche <strong>Choisir le fichier</strong>. Il est en général dans <strong>Téléchargements</strong>."];
+  return fine(
+    `<div class="big3">${L.map((t, i) => `<div><b>${i + 1}</b><span>${t}</span></div>`).join("")}</div>${b[1] ? `<p class="note">${b[1]}</p>` : ""}<p class="sub">La première fois, prends la période la plus longue. Ensuite, remonte un peu avant ton dernier fichier : ce qui est en double est ignoré.</p><p class="sub">Tu ne vois pas ces boutons ? Les banques changent parfois leurs menus : cherche « Télécharger » ou « Exporter ». Sur téléphone, dans Chrome, touche ⋮ puis « Version pour ordinateur ». Fichier pris sur un ordinateur ? Envoie-le-toi par mail et ouvre le mail sur ce téléphone.</p>`,
+  );
+}
+const aide = (ouvert) =>
+  `<details class="h" ${ouvert ? "open" : ""}><summary>Où trouver ce fichier ?</summary><div class="f" style="margin-top:6px"><label for="bqS">Ta banque</label><select id="bqS"><option value="">Choisis ta banque</option>${Object.keys(BQ)
+    .map((b) => `<option ${b === E.prof.bq ? "selected" : ""}>${b}</option>`)
+    .join("")}</select></div><div id="bqA">${etapesBq()}</div></details>`;
 const zone = `<label class="drop">Choisir le fichier<small>CSV ou OFX, un ou plusieurs à la fois.<br>Il est lu sur cet appareil et n'est envoyé nulle part.</small><input type="file" id="fi" multiple></label>`;
 function importer(fin) {
   IFIN = typeof fin === "function" ? fin : null;
   IMP = [];
   feuille(
-    `<h3>Importer un fichier</h3><p class="sub">Les opérations déjà présentes ne sont pas ajoutées deux fois.</p>${zone}${AIDE}<button class="btn ghost full" data-a="fermer">Annuler</button>`,
+    `<h3>Importer un fichier</h3><p class="sub">Les opérations déjà présentes ne sont pas ajoutées deux fois.</p>${E.prof.bq ? zone + aide(false) : aide(true) + zone}<button class="btn ghost full" data-a="fermer">Annuler</button>`,
   );
   brancher();
 }
 const brancher = () => {
   const f = $("fi");
   if (f) f.onchange = () => lireFichiers([...f.files]);
+  const s = $("bqS");
+  if (s)
+    s.onchange = () => {
+      E.prof.bq = s.value;
+      garder();
+      $("bqA").innerHTML = etapesBq();
+    };
 };
 async function lireFichiers(fs) {
   IMP = [];
@@ -5022,7 +5208,7 @@ function vueImport() {
                 "",
               )}</table>${x.trou ? `<p class="note">Il manque peut-être des opérations entre le ${jma(x.trou[0])} et le ${jma(x.trou[1])}. Si c'est le cas, télécharge une période plus longue.</p>` : ""}<div class="f"><label for="ic${i}">Nom du compte</label><input id="ic${i}" value="${esc(x.compte)}" autocomplete="off"></div>${x.cols ? `<button class="lnk" data-a="cols" data-x="${i}">Les colonnes ne sont pas bonnes</button>` : ""}</div>`,
       ).join("") +
-      (bons.length ? `<button class="btn primary full" data-a="impOk">Ajouter ${pl(n, "opération")}</button>` : zone + AIDE) +
+      (bons.length ? `<button class="btn primary full" data-a="impOk">Ajouter ${pl(n, "opération")}</button>` : zone + aide(IMP.some((x) => x.err !== "colonnes"))) +
       `<button class="btn ghost full" data-a="fermer">Annuler</button>`,
   );
   brancher();
@@ -5110,6 +5296,7 @@ function reglages() {
   feuille(
     `<h3>Réglages</h3><p class="sub" style="margin-bottom:6px">${E.demo ? "Exemple avec des chiffres inventés" : pl(E.ops.length, "opération") + " sur cet appareil"}</p>` +
       mn("imp", "Importer un fichier", "CSV ou OFX de ta banque", "importer") +
+      mn("q", "Comment ça marche", "le guide en 4 étapes", "guide") +
       mn("sav", "Sauvegarde", E.sauv ? "dernière le " + jma(E.sauv) : "jamais faite", "sauver") +
       mn("xls", "Exporter", "vers Excel ou Google Sheets", "exporter") +
       mn("bud", "Budgets", "le montant prévu par catégorie", "budgets") +
@@ -5423,6 +5610,8 @@ function assainir(x) {
     cre: mois(e.cre),
   }));
   if (p.ns) n.prof.ns = 1;
+  if (Object.hasOwn(BQ, p.bq)) n.prof.bq = p.bq;
+  if ([2, 3, 4, 5].includes(p.et)) n.prof.et = p.et;
   n.prof.th = [0, 1, 2].includes(p.th) ? p.th : 0;
   n.prof.gr = p.gr ? 1 : 0;
   n.alias = (Array.isArray(x.alias) ? x.alias : [])
@@ -5484,12 +5673,12 @@ addEventListener("beforeinstallprompt", (e) => {
   PROMPT = e;
   if (ET === -1) accueil();
 });
-const etape = (n, t, p, c, b) => {
+const etape = (n, t, p, c, b, total = 5) => {
   $("ob").classList.add("on");
   $("ob").scrollTop = 0;
   $("obi").innerHTML = fine(
     (n
-      ? `<div class="pr">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</div>`
+      ? `<div class="pr">${Array.from({ length: total }, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</div>`
       : `<div class="logo" style="width:60px;height:60px;border-radius:20px;margin-top:20px">${LOGO}</div>`) +
       `<h2>${t}</h2><p class="p">${p}</p>${c}<div class="btm">${b}</div>`,
   );
@@ -5530,6 +5719,43 @@ function accueil() {
     bt("Commencer", "ob2") + bt("Voir un exemple", "demo", "") + bt("J'ai une sauvegarde", "restaurer", "ghost"),
   );
 }
+/* ---------- guide « Comment ça marche » : au premier lancement, puis dans les réglages ---------- */
+const GUIDE = [
+  [
+    "Tu récupères le fichier de ta banque",
+    "Une ou deux fois par mois, tu télécharges la liste de tes opérations sur le site de ta banque. L'appli te montre où cliquer, banque par banque.",
+    () =>
+      `<div class="gd c"><span class="r" style="--c:#95c2ff">${svg("bank")}</span>${chev()}<span class="r" style="--c:#86d9a9">${svg("imp")}</span><b>Le fichier arrive dans Téléchargements</b></div>`,
+  ],
+  [
+    "Tu l'ajoutes dans l'appli",
+    "Sur l'accueil, touche ce bouton en haut à droite, puis choisis le fichier. Il reste sur ton téléphone. Une opération déjà présente n'est pas ajoutée deux fois.",
+    () => `<div class="gd h"><span>Décembre</span><i class="ib on">${svg("imp", 21)}</i><i class="ib">${svg("reg", 21)}</i></div>`,
+  ],
+  [
+    "Tu ranges ce qu'elle ne connaît pas",
+    "L'appli range seule les magasins connus. Pour les autres, elle te demande. Tu réponds une fois, elle s'en souvient pour le même magasin.",
+    () =>
+      `<div class="gd"><div class="op">${pastille(CL)}<span class="n"><b>Boutique Lila</b><small>C'est quoi ?</small></span><span class="a num">−24,90 €</span></div><div class="gdc"><span class="cc on">Cadeaux</span><span class="cc">Vêtements</span><span class="cc">Maison</span></div></div>`,
+  ],
+  [
+    "Tu regardes ce qu'il te reste",
+    "Le grand montant de l'accueil, c'est ton budget du mois moins tes dépenses. Ce n'est pas l'argent qu'il y a sur ton compte. Pour noter une dépense à la main, touche le bouton + en bas.",
+    () => `<div class="gd h l"><small>Il te reste</small><strong class="num">412 €</strong><small>1 300 € de budget − 888 € dépensés</small></div>`,
+  ],
+];
+function guide(i) {
+  const [t, p, v] = GUIDE[i],
+    n = GUIDE.length,
+    fin = i === n - 1,
+    ob1 = $("ob").classList.contains("on"),
+    vue = `<div aria-hidden="true">${v()}</div>`,
+    b =
+      bt(fin ? (ob1 ? "À toi de jouer" : "J'ai compris") : "Suivant", fin ? "guideFin" : "guide").replace(">", ` data-x="${i + 1}">`) +
+      (fin ? "" : bt("Passer", "guideFin", "ghost"));
+  if (ob1) etape(i + 1, t, p, vue, b, n);
+  else feuille(`<p class="sub" style="margin:0">Étape ${i + 1} sur ${n}</p><h3>${t}</h3><p class="sub">${p}</p>${vue}${b}`);
+}
 const ob = {
   1: () => etape(1, "On fait connaissance", "", champsProfil() + champCoul(), bt("Continuer", "obn")),
   2: () =>
@@ -5544,9 +5770,9 @@ const ob = {
     etape(
       3,
       "Tes opérations",
-      "Avec le fichier de ta banque, l'appli trouve tes charges fixes et te propose un budget.",
-      zone + AIDE,
-      bt("Je noterai tout à la main", "ob4x", "ghost"),
+      "Avec le fichier de ta banque, l'appli trouve tes charges fixes et te propose un budget. Tu peux quitter l'appli pour aller le chercher : tu reprendras ici.",
+      aide(true) + zone,
+      bt("Plus tard, ou je noterai à la main", "ob4x", "ghost"),
     ),
   4: () => {
     nouvFixes();
@@ -5582,8 +5808,9 @@ function suite() {
   }
   if (ET === 5) lireBud();
   deriver();
-  garder();
   ET++;
+  E.prof.et = ET > 5 ? 0 : ET; // si l'appli est fermée en route, on reprend à cette étape
+  garder();
   if (ET > 5) {
     E.pret = true;
     garder();
@@ -6709,7 +6936,8 @@ const A = {
     FILT = { q: "", g: "Tout" };
     DUR = 1;
     deriver();
-    ob[1]();
+    $("ob").classList.add("on");
+    guide(0);
   },
   installer: async () => {
     if (!PROMPT) return;
@@ -6729,7 +6957,10 @@ const A = {
     ET = 0.5;
     accueil();
   },
-  ob2: () => {
+  ob2: () => guide(0),
+  guide: (x) => guide(+x || 0),
+  guideFin: () => {
+    if (!$("ob").classList.contains("on")) return fermer();
     ET = 1;
     ob[1]();
   },
@@ -7045,7 +7276,11 @@ new MutationObserver(() => {
   $("load").classList.add("off");
   habiller();
   if (E.pret) rendre();
-  else {
+  else if (ob[E.prof.et]) {
+    ET = E.prof.et;
+    deriver();
+    ob[ET]();
+  } else {
     E = neuf();
     accueil();
   }

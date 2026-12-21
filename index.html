@@ -2248,19 +2248,19 @@ details.h li {
 .ob .pr i.on {
   background: var(--h);
 }
-.ob .big3 {
+:is(.ob, .modal) .big3 {
   display: grid;
   gap: 14px;
   margin-bottom: 10px;
 }
-.ob .big3 > div {
+:is(.ob, .modal) .big3 > div {
   display: flex;
   gap: 14px;
   align-items: center;
   font-size: 16.5px;
   line-height: 1.5;
 }
-.ob .big3 b {
+:is(.ob, .modal) .big3 b {
   flex: 0 0 36px;
   height: 36px;
   border-radius: 50%;
@@ -3453,13 +3453,15 @@ if (typeof module !== "undefined") module.exports = Regles;
     }
     return y + "-" + String(x).padStart(2, "0");
   };
-  // mois de budget d'une date, selon le jour où commence le mois
+  // jour où commence le mois de budget dans le mois m : le 31 devient le 30 en avril, le 28 ou le 29 en février
+  const debutDans = (m, deb) => Math.min(deb, new Date(Date.UTC(+m.slice(0, 4), +m.slice(5), 0)).getUTCDate());
+  // mois de budget d'une date, selon le jour où commence le mois (1 à 31)
   function moisDe(d, deb) {
     const m = d.slice(0, 7),
       j = +d.slice(8);
     deb = deb || 1;
     if (deb <= 1) return m;
-    if (deb > 15) return j >= deb ? addM(m, 1) : m;
+    if (deb > 15) return j >= debutDans(m, deb) ? addM(m, 1) : m;
     return j >= deb ? m : addM(m, -1);
   }
   // premier et dernier jour d'un mois de budget
@@ -3467,9 +3469,9 @@ if (typeof module !== "undefined") module.exports = Regles;
     deb = deb || 1;
     const a = deb > 15 ? addM(mo, -1) : mo,
       b = addM(a, 1),
-      j = String(deb).padStart(2, "0"),
-      de = a + "-" + j;
-    const f = new Date(b + "-" + j + "T12:00:00Z");
+      jour = (m) => m + "-" + String(debutDans(m, deb)).padStart(2, "0"),
+      de = jour(a);
+    const f = new Date(jour(b) + "T12:00:00Z");
     f.setUTCDate(f.getUTCDate() - 1);
     return [de, f.toISOString().slice(0, 10)];
   }
@@ -3562,7 +3564,7 @@ if (typeof module !== "undefined") module.exports = Regles;
 })(typeof self !== "undefined" ? self : globalThis);
 </script>
 <script>"use strict";
-const VERSION = "6",
+const VERSION = "7",
   DATE_VERSION = "21/12/2026";
 const M = Moteur,
   CL = M.CLASSER;
@@ -4940,7 +4942,7 @@ function reglages() {
     `<h3>Réglages</h3><p class="sub" style="margin-bottom:6px">${E.demo ? "Exemple avec des chiffres inventés" : pl(E.ops.length, "opération") + " sur cet appareil"}</p>` +
       mn("imp", "Importer un fichier", "CSV ou OFX de ta banque", "importer") +
       mn("sav", "Sauvegarde", E.sauv ? "dernière le " + jma(E.sauv) : "jamais faite", "sauver") +
-      mn("xls", "Exporter vers Excel", "toutes les opérations dans un tableau", "excel") +
+      mn("xls", "Exporter", "vers Excel ou Google Sheets", "exporter") +
       mn("bud", "Budgets", "le montant prévu par catégorie", "budgets") +
       mn("cat", "Groupes et catégories", "ajouter, renommer, supprimer", "gerer") +
       mn("moi", "Mon profil", "prénom, début du mois, rappel", "profil") +
@@ -4961,7 +4963,7 @@ const AMB = [
 const champCoul = () =>
   `<div class="f" style="margin-bottom:6px"><label>Ambiance</label></div><div class="amb">${AMB.map((a, i) => `<button class="${i === E.prof.coul ? "on" : ""}" data-a="coul" data-x="${i}" aria-pressed="${i === E.prof.coul}"><i style="--c:${i ? a[1] : "#0e1a3a"}"></i>${a[0]}</button>`).join("")}</div>`;
 const champDebut = () =>
-  `<div class="f"><label for="pD">Ton mois commence le</label><select id="pD">${Array.from({ length: 28 }, (_, i) => `<option value="${i + 1}" ${E.prof.debut === i + 1 ? "selected" : ""}>${i ? i + 1 : "1er du mois"}</option>`).join("")}</select></div>`;
+  `<div class="f"><label for="pD">Ton mois commence le</label><select id="pD">${Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}" ${E.prof.debut === i + 1 ? "selected" : ""}>${i ? i + 1 : "1er du mois"}</option>`).join("")}</select></div><p class="sub">Si ce jour n'existe pas (le 30 en février, par exemple), ton mois commence le dernier jour du mois.</p>`;
 const champRyt = () =>
   `<div class="f"><label for="pR">Me rappeler d'ajouter le fichier de la banque</label><select id="pR">${[
     [15, "Tous les 15 jours"],
@@ -5224,7 +5226,7 @@ function assainir(x) {
   n.prof = {
     prenom: s(p.prenom, 30),
     nom: s(p.nom, 40),
-    debut: Math.min(28, Math.max(1, nb(p.debut) | 0)),
+    debut: Math.min(31,Math.max(1, nb(p.debut) | 0)),
     coul: Math.min(4, Math.max(0, nb(p.coul) | 0)),
     cpt: s(p.cpt, 40),
   };
@@ -5965,6 +5967,41 @@ function classeur() {
     ["xl/worksheets/sheet1.xml", fe(A1, [12, 38, 14, 28, 20, 13, 22, 18], 'ySplit="1" topLeftCell="A2"', "A1:H" + A1.length)],
     ["xl/worksheets/sheet2.xml", fe(B1, [30, ...ms.map(() => 13), 14, 14], 'xSplit="1" ySplit="1" topLeftCell="B2"')],
   ]);
+}
+
+/* ---------- fenêtres d'export ---------- */
+// Google Sheets ouvre le même fichier : l'appli n'envoie rien elle-même, c'est l'utilisatrice qui le dépose dans son Drive
+const nomExcel = () => nomSauv().replace(".txt", ".xlsx");
+const fichierExcel = () => {
+  const b = classeur();
+  return new File([b], nomExcel(), { type: b.type });
+};
+function telechargerExcel() {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(classeur());
+  a.download = nomExcel();
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function vueExport() {
+  feuille(
+    `<h3>Exporter</h3><p class="sub">Toutes tes opérations, et le total de chaque catégorie par mois. Le fichier n'est pas protégé : ne le partage avec personne.</p><button class="btn primary full" data-a="excel">Fichier Excel</button><button class="btn full" data-a="sheets">Google Sheets</button><button class="btn ghost full" data-a="fermer">Annuler</button>`,
+  );
+}
+function vueSheets() {
+  const f = fichierExcel(),
+    p = !!(navigator.canShare && navigator.canShare({ files: [f] }));
+  feuille(
+    `<h3>Vers Google Sheets</h3><p class="sub">Google Sheets sait ouvrir le fichier Excel. Une fois dans ton Drive, il est aussi chez Google.</p><div class="big3">${[
+      p ? "Touche <strong>Envoyer vers Drive</strong> et choisis Google Drive." : "Télécharge le fichier avec le bouton ci-dessous.",
+      ...(p ? [] : ["Ouvre <strong>Google Drive</strong>, touche <strong>+</strong> ou <strong>Nouveau</strong>, puis importe le fichier."]),
+      "Dans Drive, ouvre le fichier avec <strong>Google Sheets</strong>.",
+    ]
+      .map((t, i) => `<div><b>${i + 1}</b><span>${t}</span></div>`)
+      .join("")}</div>${p ? `<button class="btn primary full" data-a="sheetsP">Envoyer vers Drive</button>` : ""}<button class="btn ${p ? "" : "primary"} full" data-a="sheetsT">Télécharger le fichier</button><button class="btn ghost full" data-a="fermer">Fermer</button>`,
+  );
 }
 
 /* Ce qui se passe quand on touche un bouton. Un bouton data-a="nom" appelle A.nom(). */
@@ -6733,17 +6770,23 @@ Object.assign(A, {
     ok("");
   },
   bilan: (m) => bilan(m || moisBilan()),
+  exporter: () => (OPS.length ? vueExport() : toast("Aucune opération à exporter")),
   excel: () => {
-    if (!OPS.length) return toast("Aucune opération à exporter");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(classeur());
-    a.download = nomSauv().replace(".txt", ".xlsx");
-    document.body.append(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    telechargerExcel();
     fermer();
     toast("✓ Fichier Excel dans tes téléchargements");
+  },
+  sheets: vueSheets,
+  sheetsT: () => {
+    telechargerExcel();
+    toast("✓ Fichier dans tes téléchargements");
+  },
+  sheetsP: async () => {
+    try {
+      await navigator.share({ files: [fichierExcel()] });
+    } catch (e) {
+      if (e.name !== "AbortError") toast("Le partage a échoué : utilise « Télécharger »");
+    }
   },
   grpMod: (g) => {
     const z = E.groupes.find((x) => x.n === g);

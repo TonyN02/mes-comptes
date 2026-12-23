@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Mes comptes</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -84,6 +84,7 @@ body {
 }
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   overflow-x: hidden;
 }
 button,
@@ -101,6 +102,47 @@ button {
 [data-a],
 label {
   cursor: pointer;
+}
+
+/* ---------- comme une vraie appli sur téléphone ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+/* tirer vers le bas ne recharge pas la page pendant une saisie */
+html,
+body,
+.ob {
+  overscroll-behavior: none;
+}
+/* la page ne défile pas derrière une fenêtre ouverte */
+html.feu body {
+  overflow: hidden;
+}
+button,
+label,
+input,
+select,
+summary,
+[role="button"] {
+  touch-action: manipulation;
+}
+input,
+select {
+  scroll-margin-block: 24px;
+}
+/* un appui long ne sélectionne pas le texte des boutons */
+button,
+summary,
+[role="button"],
+.tabbar {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+/* réponse dès que le doigt se pose, pour les lignes et petits boutons sans effet propre */
+:is(.op, .fx, .ca, .acc, .env, .sa, .mn, .cj, .lnk, .ins, .more, .chip, .pl, .pv, .tt button, .seg button, .seg2 button, .tabs button, .durs button, .bps button, .bj button, .banner button, .toast button, .amb button, summary):active:not(:disabled) {
+  opacity: 0.55;
 }
 :focus-visible {
   outline: 2.5px solid var(--h2);
@@ -138,6 +180,7 @@ input[type="number"] {
   margin: 0 auto;
   padding: 0 20px calc(120px + env(safe-area-inset-bottom));
   min-height: 100vh;
+  min-height: 100dvh;
 }
 .app > * {
   animation: arr 0.5s var(--eo) backwards;
@@ -2296,6 +2339,7 @@ html[data-th="n"] .ov {
   width: 100%;
   max-width: 560px;
   max-height: 92vh;
+  max-height: 92dvh;
   overflow: auto;
   overscroll-behavior: contain;
   background: var(--card);
@@ -3183,6 +3227,7 @@ html.gr .op .n small {
   .modal {
     border-radius: 34px;
     max-height: 86vh;
+    max-height: 86dvh;
   }
   .modal:before {
     display: none;
@@ -3192,6 +3237,12 @@ html.gr .op .n small {
   html.gr .seg2 button {
     font-size: 13px;
     letter-spacing: -0.02em;
+  }
+}
+/* clavier ouvert (la page rétrécit) : la barre du bas laisse la place à la saisie */
+@media (pointer: coarse) and (max-height: 480px) and (max-width: 500px) {
+  .tabbar {
+    display: none;
   }
 }
 @media (max-width: 370px) {
@@ -5207,7 +5258,7 @@ function vuePrel(MS, PER, NM) {
 
 /* ---------- opérations ---------- */
 function vueOps() {
-  return `<div class="titre"><h1>Opérations</h1><button class="ib" data-a="importer" aria-label="Importer le fichier de la banque">${svg("imp", 21)}</button></div>${pp()}<input class="search" id="q" type="search" placeholder="Chercher" aria-label="Chercher une opération" value="${esc(FILT.q)}" autocomplete="off"><div class="gchips">${["Tout", "Revenus", ...GROUPES, CL, "Hors budget"].map((g) => `<button class="gchip ${FILT.g === g ? "on" : ""}" data-a="filtre" data-x="${esc(g)}" aria-pressed="${FILT.g === g}">${g !== "Tout" ? `<i style="background:${GC[g]}"></i>` : ""}${esc(g)}</button>`).join("")}</div><div class="opsN" id="opsN"></div><div class="bloc" id="opsL"></div>`;
+  return `<div class="titre"><h1>Opérations</h1><button class="ib" data-a="importer" aria-label="Importer le fichier de la banque">${svg("imp", 21)}</button></div>${pp()}<input class="search" id="q" type="search" enterkeyhint="search" placeholder="Chercher" aria-label="Chercher une opération" value="${esc(FILT.q)}" autocomplete="off"><div class="gchips">${["Tout", "Revenus", ...GROUPES, CL, "Hors budget"].map((g) => `<button class="gchip ${FILT.g === g ? "on" : ""}" data-a="filtre" data-x="${esc(g)}" aria-pressed="${FILT.g === g}">${g !== "Tout" ? `<i style="background:${GC[g]}"></i>` : ""}${esc(g)}</button>`).join("")}</div><div class="opsN" id="opsN"></div><div class="bloc" id="opsL"></div>`;
 }
 // liste des opérations, avec recherche et filtre
 function listeOps() {
@@ -6679,7 +6730,7 @@ const buJours = (j) => {
   return `<div class="bq">Quel jour du mois ?</div><div class="bj" role="group" aria-label="Jour du mois">${Array.from({ length: 31 }, (_, i) => `<button class="${j === i + 1 ? "on" : ""} ${pris.has(i + 1) ? "pris" : ""}" data-a="buJour" data-x="${i + 1}" aria-pressed="${j === i + 1}">${i + 1}</button>`).join("")}</div>`;
 };
 const buTxt = (m) => (m > 0 ? String(m).replace(".", ",") : "");
-const buMont = (m, l) => `<label class="bm"><input id="bM" inputmode="decimal" autocomplete="off" placeholder="0" maxlength="8" value="${buTxt(m)}" aria-label="${esc(l)}"><span>€</span></label>`;
+const buMont = (m, l) => `<label class="bm"><input id="bM" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="0" maxlength="8" value="${buTxt(m)}" aria-label="${esc(l)}"><span>€</span></label>`;
 const semaine = (v) => (v > 0 ? `soit ${eur((v * 12) / 52)} par semaine` : "");
 const marque = (n, c) => {
   const a = marqueDe(n),
@@ -6727,7 +6778,7 @@ function buHtml() {
       hd(past, titre, sous) +
       (L.length === 1
         ? buMont(B.v[L[0]], L[0]) + `<p class="bhi"><span id="bS">${semaine(B.v[L[0]])}</span>${hab(L[0]) ? "<br>" + cap(hab(L[0])) + " par mois ces derniers temps" : ""}</p><div class="brp">${rep(L[0])}</div>`
-        : L.map((n) => `<label class="bl"><span>${esc(n)}<small>${hab(n)}</small></span><span class="bx"><input inputmode="decimal" autocomplete="off" maxlength="8" placeholder="0" data-bv="${esc(n)}" value="${buTxt(B.v[n])}"> €</span></label>`).join("") + `<p class="bhi" id="bS">${semaine(buVal(k))}</p>`);
+        : L.map((n) => `<label class="bl"><span>${esc(n)}<small>${hab(n)}</small></span><span class="bx"><input inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="8" placeholder="0" data-bv="${esc(n)}" value="${buTxt(B.v[n])}"> €</span></label>`).join("") + `<p class="bhi" id="bS">${semaine(buVal(k))}</p>`);
     if (L.length > 1 && L.some((n) => rep(n))) c += `<div class="brp">${L.filter((n) => rep(n)).map((n) => rep(n).replace("Reprendre", esc(n.split(",")[0]) + " :")).join("")}</div>`;
   }
   return `${tete}${buAnneau()}<div style="--c:${coul}"><div class="bk">${c}</div><button class="btn full" id="bB" data-a="buOk"></button>${B.t && B.t.ix >= 0 ? `<button class="btn ghost danger full" data-a="buOter">Retirer</button>` : ""}${!B.t && E.pret && B.i < BE.length - 1 ? `<button class="btn ghost full" data-a="buAller" data-x="${BE.length}">Aller au résumé</button>` : ""}</div>`;
@@ -8475,6 +8526,8 @@ Object.assign(A, {
   },
 });
 
+// sans écouteur de toucher, Safari sur iPhone n'applique pas les effets « :active »
+document.addEventListener("touchstart", () => {}, { passive: true });
 document.addEventListener("click", (e) => {
   if (e.target === $("ov")) return fermer();
   if (e.target === $("voile")) return fermePeriode();
@@ -8499,6 +8552,8 @@ document.addEventListener("keydown", (e) => {
 });
 let LW = innerWidth;
 addEventListener("resize", () => {
+  // le clavier vient de s'ouvrir : le champ en cours reste visible au-dessus
+  if (document.activeElement && document.activeElement.matches("input, select")) document.activeElement.scrollIntoView({ block: "nearest" });
   if (innerWidth !== LW && E.pret && !OUV) {
     LW = innerWidth;
     rendre();

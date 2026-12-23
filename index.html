@@ -1245,6 +1245,576 @@ html[data-th="n"] .tu.x:not(.pl) b {
   padding-top: 5px;
 }
 
+/* ---------- budget pas à pas ---------- */
+.bh1 {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: -8px -10px 0;
+}
+.bh1 .pv {
+  flex: none;
+  width: 44px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  color: var(--mut);
+}
+.bh1 .pv[disabled] {
+  opacity: 0.25;
+}
+.bps {
+  flex: 1;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.bps button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 56px;
+  padding: 4px 0;
+  color: var(--mut);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.bps i {
+  width: min(32px, 88%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--card2);
+  transition: background 0.25s;
+}
+.bps i svg {
+  width: 17px;
+  height: 17px;
+}
+.bps .fait i {
+  background: var(--c);
+  color: #17141f;
+}
+.bps .on i {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--c);
+}
+.bps .on {
+  color: var(--txt);
+}
+.ban {
+  position: relative;
+  width: 148px;
+  aspect-ratio: 1;
+  margin: 14px auto 18px;
+  display: grid;
+  place-items: center;
+}
+.ban.gd2 {
+  width: 200px;
+}
+.ban svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.ban circle {
+  fill: none;
+  stroke-width: 11px;
+  transition:
+    stroke-dasharray 0.45s var(--eo),
+    stroke-dashoffset 0.45s var(--eo);
+}
+.ban div {
+  position: relative;
+  text-align: center;
+  line-height: 1.15;
+}
+.ban b {
+  display: block;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.ban.gd2 b {
+  font-size: 34px;
+}
+.ban small {
+  color: var(--mut);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.bk {
+  border-radius: 30px;
+  background: var(--card2);
+  padding: 18px;
+  animation: ent 0.3s var(--eo);
+}
+.bk .hd {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bk .hd .r {
+  width: 44px;
+  height: 44px;
+}
+.bk .hd h2 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.bk .hd small {
+  display: block;
+  color: var(--mut);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.bk .hd > span:last-child {
+  flex: 1;
+  min-width: 0;
+}
+.bm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 72px;
+  margin-top: 16px;
+  border-radius: 22px;
+  background: var(--card);
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.bm:focus-within,
+.bl:focus-within .bx {
+  box-shadow: 0 0 0 2px var(--c);
+}
+.bm input {
+  width: 4.6ch;
+  height: 72px;
+  border: 0;
+  background: none;
+  outline: 0;
+  text-align: right;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.bm span {
+  padding: 0 0.9em 0 6px;
+}
+.bnm {
+  width: 100%;
+  height: 54px;
+  margin-top: 14px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--card);
+  padding: 0 18px;
+  font-size: 17px;
+  font-weight: 600;
+  outline: 0;
+}
+.bnm:focus {
+  box-shadow: 0 0 0 2px var(--c);
+}
+.bhi {
+  min-height: 20px;
+  margin-top: 10px;
+  text-align: center;
+  color: var(--mut);
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+.bl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.bl > span:first-child {
+  flex: 1;
+}
+.bl small {
+  display: block;
+  color: var(--mut);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.bl .bx {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding-right: 14px;
+  border-radius: 20px;
+  background: var(--card);
+  font-size: 21px;
+  font-weight: 800;
+}
+.bl input {
+  width: 92px;
+  height: 56px;
+  border: 0;
+  background: none;
+  outline: 0;
+  text-align: right;
+  padding-right: 5px;
+  font: inherit;
+}
+.bq {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 16px 0 8px;
+}
+.bj {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+.bj button {
+  position: relative;
+  height: 44px;
+  border-radius: 15px;
+  background: var(--card);
+  font-size: 15px;
+  font-weight: 700;
+}
+.bj button.pris::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 2.5px);
+  bottom: 5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.bj button.on {
+  background: var(--c);
+  color: #17141f;
+}
+.bt3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+.bt3 button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 92px;
+  min-width: 0;
+  padding: 10px 6px;
+  border-radius: 20px;
+  background: var(--card);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  transition: transform 0.15s var(--eo);
+}
+.bt3 button:active {
+  transform: scale(0.97);
+}
+.bt3 span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bt3 small {
+  font-size: 13px;
+  font-weight: 700;
+}
+.bt3 button.on {
+  background: var(--c);
+  color: #17141f;
+}
+.mq {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--m, var(--sof2));
+  color: var(--e, #fff);
+  font-size: 15px;
+  font-weight: 800;
+  font-style: normal;
+}
+.mq svg {
+  width: 19px;
+  height: 19px;
+}
+.mq.v {
+  color: var(--txt);
+}
+.on .mq.v {
+  background: rgba(255, 255, 255, 0.4);
+  color: #17141f;
+}
+.btn.bc {
+  background: var(--c);
+  color: #17141f;
+}
+.brl .ca {
+  animation: none;
+}
+.brl .ca .r {
+  width: 40px;
+  height: 40px;
+}
+
+/* ---------- calendrier des prélèvements ---------- */
+.cal {
+  margin-top: 10px;
+  padding: 14px 10px;
+  border-radius: 28px;
+  background: var(--card2);
+}
+.cal > div {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.cal .js span {
+  text-align: center;
+  color: var(--mut);
+  font-size: 13px;
+  font-weight: 700;
+  padding-bottom: 6px;
+}
+.cal .cj {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  min-height: 46px;
+  padding: 4px 0;
+  border-radius: 14px;
+  color: var(--mut);
+  font-size: 13px;
+  font-weight: 700;
+}
+.cal .cj.auj {
+  box-shadow: inset 0 0 0 2px var(--h2);
+  color: var(--txt);
+}
+.cal .cj.ev {
+  min-height: 68px;
+  color: var(--txt);
+}
+.cal .cj i {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 11px;
+  background: var(--c);
+  color: #17141f;
+}
+.cal .cj i svg {
+  width: 16px;
+  height: 16px;
+}
+.cal .cj i em {
+  position: absolute;
+  right: -7px;
+  top: -6px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 3px;
+  border-radius: 9px;
+  background: var(--txt);
+  color: var(--bg);
+  font-style: normal;
+  font-size: 11px;
+  line-height: 17px;
+  text-align: center;
+}
+.cal .cj.fait i {
+  opacity: 0.5;
+}
+.cal .cj.rate i {
+  box-shadow: 0 0 0 2px var(--card2), 0 0 0 4px var(--warn);
+}
+.cal .cj small {
+  font-size: 11px;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+/* ---------- « Où part ton argent » ---------- */
+.flx {
+  border-radius: 28px;
+  background: var(--card2);
+  padding: 18px 14px;
+}
+.flx svg {
+  display: block;
+  width: 100%;
+}
+.flx text {
+  fill: var(--txt);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.flx .m {
+  fill: var(--mut);
+  font-weight: 600;
+}
+.flx [data-a] {
+  cursor: pointer;
+}
+.flx .rb {
+  opacity: 0.38;
+}
+
+/* ---------- comptes en cartes ---------- */
+.cbs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.cb {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  aspect-ratio: 1.5;
+  padding: 14px 16px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, var(--a), var(--b));
+  color: #fff;
+  text-align: left;
+  transition: transform 0.15s var(--eo);
+}
+.cb:active {
+  transform: scale(0.97);
+}
+.cb::after {
+  content: "";
+  position: absolute;
+  right: -34px;
+  top: -44px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.09);
+}
+.cb b {
+  max-width: 100%;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cb small {
+  font-size: 12.5px;
+  opacity: 0.85;
+}
+.cb strong {
+  margin-top: auto;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+/* ---------- projets ---------- */
+.f[hidden] {
+  display: none;
+}
+.pj {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 18px 20px;
+  border-radius: 28px;
+  background: linear-gradient(150deg, var(--c), color-mix(in srgb, var(--c) 72%, #fff));
+  color: #17141f;
+  text-align: left;
+  transition: transform 0.15s var(--eo);
+}
+.pj:active {
+  transform: scale(0.985);
+}
+.pj .ht {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.pj .ht > span:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.pj .ht b {
+  display: block;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+.pj small {
+  font-size: 14px;
+  font-weight: 600;
+}
+.pj .fin {
+  flex: none;
+  padding: 5px 11px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.55);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.pj p {
+  margin: 16px 0 12px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.pj .bs {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+.pj .bs strong {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+.pj .bs em {
+  margin-left: auto;
+  font-style: normal;
+  font-weight: 800;
+}
+.pj .bar {
+  display: block;
+  margin-top: 8px;
+  background: rgba(23, 20, 31, 0.16);
+}
+.pj .bar i {
+  background: #17141f;
+}
+
 /* ---------- évolution ---------- */
 .evo {
   padding-bottom: 26px;
@@ -3697,8 +4267,8 @@ if (typeof module !== "undefined") module.exports = Regles;
 })(typeof self !== "undefined" ? self : globalThis);
 </script>
 <script>"use strict";
-const VERSION = "11",
-  DATE_VERSION = "21/12/2026";
+const VERSION = "12",
+  DATE_VERSION = "23/12/2026";
 const M = Moteur,
   CL = M.CLASSER;
 const GC = { Revenus: "#7fe0c4", "Hors budget": "#c2c7d0", [CL]: "#c2c7d0" };
@@ -3833,7 +4403,7 @@ const poser = (o, c) => {
   },
   orig = (n) => (CATI[n] && CATI[n].o) || n;
 const estFixe = (o, f) =>
-  f.s[0] === "=" ? o.c === f.s.slice(1) : M.signature(o.l) === f.s || (f.man && M.plat(o.l + " " + (o.brut || "")).includes(M.plat(f.nom)));
+  f.s[0] === "=" ? o.c === f.s.slice(1) : M.signature(o.l) === f.s || (f.man && M.plat(o.l + " " + (o.brut || "")).includes(M.plat(f.nom).replace(/\+$/, "")));
 // une catégorie supprimée renvoie vers celle qui l'a remplacée, sinon vers « À classer »
 function existe(c) {
   for (let k = 0; k < 20 && !CATI[c]; k++) {
@@ -4232,7 +4802,7 @@ function vueAccueil() {
   // ce qu'on dit sous le grand montant
   let say = "",
     crb = false;
-  if (!AB) say = `<button class="chip" data-a="budgets">Fixer un budget</button><span>${eur(S.ent)} d'entrées, ${eur(S.dep)} de dépenses</span>`;
+  if (!AB) say = `<button class="chip" data-a="budgetPas">Fixer un budget</button><span>${eur(S.ent)} d'entrées, ${eur(S.dep)} de dépenses</span>`;
   else if (PER) say = `<span>${eur(S.dep)} dépensés sur ${eur(btot)}, en ${NM} mois</span>`;
   else {
     const C = courbe(D);
@@ -4430,6 +5000,8 @@ function vueBudget() {
     .join("")}<i class="th" style="transform:translateX(${k * 100}%)"></i></div>`;
   if (BSUB === "prel") return h + vuePrel(MS, PER, NM);
   if (BSUB === "cote") return h + carteEnv(D.CUR);
+  if (!AB)
+    h += `<button class="carte" style="margin-top:18px" data-a="budgetPas"><span class="r" style="--c:#7fe0c4">${svg("bud")}</span><div><b>Créer mon budget pas à pas</b><small>8 questions, tu vois tout de suite ce qu'il reste</small></div>${chev()}</button>`;
   h += roue(D);
   h += `<div class="tt" style="padding-top:18px"><div class="tabs"><button class="${CATMODE === "tout" ? "on" : ""}" data-a="catmode" data-x="tout">Toutes</button><button class="${CATMODE === "over" ? "on" : ""}" data-a="catmode" data-x="over">Dépassées${dpas.length ? " (" + dpas.length + ")" : ""}</button></div></div>`;
   const lst = CATMODE === "over" ? dpas : cats;
@@ -4450,7 +5022,7 @@ function vueBudget() {
         sp = L.reduce((a, c) => a + c.sp, 0);
       h += `<div class="gh"><span>${esc(g)}</span><span class="num" data-p>${b > 0 ? (b - sp >= 0 ? eur(b - sp) + " restants" : eur(sp - b) + " de trop") : eur(sp)}</span></div>${lignes(L)}`;
     });
-  h += `<div class="row2" style="margin-top:14px"><button class="more" data-a="budgets">Les budgets</button><button class="more" data-a="gerer">Catégories</button></div>`;
+  h += `<button class="more" style="margin-top:14px" data-a="budgetPas">${svg("bud", 18)}Refaire mon budget pas à pas</button><div class="row2"><button class="more" data-a="budgets">Les budgets</button><button class="more" data-a="gerer">Catégories</button></div>`;
   const gros = S.ops
     .filter((o) => o.t === "D" && !o.n && o.m < 0)
     .sort((a, b) => a.m - b.m)
@@ -4518,6 +5090,7 @@ function vuePrel(MS, PER, NM) {
     pas = fx.reduce((a, f) => a + f.p, 0),
     av = fx.filter((f) => f.e === "wait" || f.e === "miss").reduce((a, f) => a + f.montant, 0);
   let h = `<div class="duo3"><div><span>Passés</span><b class="num" data-p>${eur(pas)}</b></div><div><span>${PER ? "Pas vus" : "À venir"}</span><b class="num" data-p>${eur(av)}</b></div></div>`;
+  if (!PER && fx.length) h += calend(calMois(MS[0]), ...M.bornes(MS[0], E.prof.debut), 1);
   h += fx.length
     ? `<div class="bloc" style="margin-top:10px">${fx
         .map(
@@ -4581,9 +5154,9 @@ function vueEvol() {
     <p class="hint">${PER ? "Touche un mois : la période se termine sur ce mois." : "Touche un mois pour le voir."}</p></section>`;
   h += `<div class="trio"><div><span>Entrées</span><b class="num ok" data-p>${eur(S.ent)}</b><small data-p>dont ${eur(S.sal)} régulières</small></div><div><span>Dépenses</span><b class="num" data-p>${eur(S.dep)}</b><small data-p>dont ${eur(S.fix)} de charges fixes</small></div><div><span>${S.sol >= 0 ? "Gardé" : "Dépensé en plus des entrées"}</span><b class="num ${S.sol >= 0 ? "ok" : "ko"}" data-p>${eur(Math.abs(S.sol))}</b><small>${S.ent > 0 ? (S.sol >= 0 ? Math.round((S.sol / S.ent) * 100) + " % des entrées" : "les dépenses dépassent les entrées") : "aucune entrée notée"}</small></div></div>`;
   h += bref(S, D.cats, D.dpas, etatFixes(MS), PER, NM, D.FIRST, D.CUR, D.FIN, D.t);
+  if (S.dep > 0.5) h += `<div class="tt"><h2>Où part ton argent</h2></div><div class="flx" id="flx"></div>`;
   h += `<div class="tt"><h2>Entrées et dépenses</h2></div><div class="clg"><span><i style="background:var(--green)"></i>Entrées</span><span><i style="background:var(--red)"></i>Dépenses</span><span><i style="background:var(--txt);border-radius:50%"></i>Solde</span></div><div class="ch" id="ch"></div><button class="more" data-a="bilan">${svg("bil", 18)}Bilan de ${MOIS[+moisBilan().slice(5) - 1]}</button>`;
-  const cps = comptes().map((a) => [a, E.ops.filter((o) => o.a === a && o.d <= D.t).reduce((x, o) => (o.d > x ? o.d : x), ""), soldeCpt(a)]);
-  h += `<div class="tt"><h2>Tes comptes</h2><button data-a="soldes">Soldes</button></div><div class="bloc">${cps.map(([n, d, v], i) => `<button class="acc" data-a="soldes"><span class="r" style="--c:${["#95c2ff", "#86d9a9", "#ffcb4d", "#f9a6cf", "#baa5ff"][i % 5]}">${n === "Espèces" ? svg("cash") : svg("bank")}</span><span class="n"><b>${esc(n)}</b><small>${d ? "dernière opération le " + jma(d) : "aucune opération"}</small></span><strong class="num" data-p>${v == null ? "solde ?" : eur(v, 2)}</strong></button>`).join("") || '<div class="empty">Aucun compte</div>'}</div>`;
+  h += cartesComptes(D.t);
   vueEvol.st = st;
   return h;
 }
@@ -4684,7 +5257,10 @@ function apres() {
     };
   listeOps();
   brancherCourbe();
-  if (TAB === "evol") graphe(vueEvol.st, moisSel());
+  if (TAB === "evol") {
+    graphe(vueEvol.st, moisSel());
+    dessinerFlux();
+  }
   const D = TAB === "accueil" || TAB === "evol" ? donnees() : null;
   if (TAB === "accueil") anime($("resteN"), D.AB ? Math.abs(D.reste) : D.reste, (v) => (D.AB ? eur(v) : sg(v)));
   if (TAB === "evol") anime($("depN"), D.S.dep, (v) => eur(v));
@@ -5606,10 +6182,12 @@ function assainir(x) {
     an: e.an ? 1 : 0,
     c: s(e.c, 40),
     mis: Math.max(0, nb(e.mis)),
+    pm: Math.max(0, nb(e.pm)),
     fait: mois(e.fait),
     cre: mois(e.cre),
   }));
   if (p.ns) n.prof.ns = 1;
+  if (nb(p.rev) > 0) n.prof.rev = nb(p.rev);
   if (Object.hasOwn(BQ, p.bq)) n.prof.bq = p.bq;
   if ([2, 3, 4, 5].includes(p.et)) n.prof.et = p.et;
   n.prof.th = [0, 1, 2].includes(p.th) ? p.th : 0;
@@ -5776,6 +6354,7 @@ const ob = {
     ),
   4: () => {
     nouvFixes();
+    if (!E.ops.length) return buOuvrir();
     etape(
       4,
       "Tes charges fixes",
@@ -5821,6 +6400,467 @@ function suite() {
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
     if (aClasser().length) setTimeout(() => toast("Dernière étape : classe ce que l'appli n'a pas reconnu"), 900);
   } else ob[ET]();
+}
+
+/* ---------- budget pas à pas : une question à la fois, l'anneau se remplit au fur et à mesure ---------- */
+// [clé, titre, explication, couleur, icône, catégories]
+const BE = [
+  ["rev", "Ce qui rentre chaque mois", "Salaire, pension, aides : le total", "#7fe0c4", "wal"],
+  ["loy", "Loyer ou crédit immobilier", "Montant par mois", "#95c2ff", "home"],
+  ["fac", "Tes factures", "Touche celles que tu paies", "#c9b8f5", "bolt"],
+  ["abo", "Tes abonnements", "Touche ceux que tu as", "#f2a6d4", "rep"],
+  ["tra", "Transport", "Budget par mois", "#ffcb4d", "car", ["Carburant", "Péages, parking, transports"]],
+  ["cou", "Courses", "Budget par mois", "#86d9a9", "cart", ["Courses"]],
+  ["sor", "Restaurants et sorties", "Budget par mois", "#ff9d7c", "fork", ["Restaurants", "Sorties & loisirs"]],
+  ["ach", "Achats", "Budget par mois", "#7fd6d0", "bag", ["Vêtements", "Shopping & équipement"]],
+];
+const LOY = "Loyer / crédit immobilier";
+// nom, couleur, couleur de la lettre, catégorie (« Abonnements » par défaut)
+const ABOS = [
+  ["Netflix", "#c11119"],
+  ["Spotify", "#1ed760", "#17141f"],
+  ["Disney+", "#12307e"],
+  ["Prime Video", "#1a6fd4"],
+  ["Canal+", "#17141f"],
+  ["YouTube", "#d8201a"],
+  ["Apple Music", "#d92c4f"],
+  ["Deezer", "#8a2be2"],
+  ["iCloud", "#2f7de0"],
+  ["Basic-Fit", "#e35b00", "#fff", "Sport"],
+  ["Fitness Park", "#ffd800", "#17141f", "Sport"],
+];
+let B = null; // réponses en cours ; rien n'est enregistré avant la fin
+const buBase = () => JSON.stringify([E.fixes, E.cats.map((c) => [c.n, c.b]), E.prof.rev || 0]);
+const buCats = (e) => (e[5] || []).map(existe).filter((c, i, L) => c !== CL && L.indexOf(c) === i);
+const buVars = () => BE.flatMap(buCats);
+const facCats = () => USU.map((u) => existe(u[1])).filter((c) => c !== CL && c !== existe(LOY) && c !== existe("Abonnements"));
+// à quelle question appartient une charge fixe
+const buDe = (f) => (f.c === existe(LOY) ? "loy" : buVars().includes(f.c) ? "" : facCats().includes(f.c) ? "fac" : "abo");
+const somme = (L) => L.reduce((a, v) => a + v, 0);
+const buFx = (k) => B.fx.filter((f) => buDe(f) === k);
+// budget de chaque catégorie si on enregistre maintenant
+function buFutur() {
+  const par = (L, c) => somme(L.filter((f) => f.c === c).map((f) => f.montant)),
+    r = {};
+  E.cats.forEach((c) => {
+    if (c.t !== "D") return;
+    if (c.n in B.v) return (r[c.n] = B.v[c.n]);
+    const o = par(E.fixes, c.n),
+      n = par(B.fx, c.n);
+    r[c.n] = Math.abs(o - n) < 0.005 && (c.b > 0 || !n) ? c.b : Math.ceil(n + Math.max(0, c.b - Math.ceil(o)) - 0.001);
+  });
+  return r;
+}
+const buVal = (k) => (k === "rev" ? B.rev : BE.find((e) => e[0] === k)[5] ? somme(buCats(BE.find((e) => e[0] === k)).map((c) => B.v[c] || 0)) : somme(buFx(k).map((f) => f.montant)));
+function buTot() {
+  const tot = somme(Object.values(buFutur())),
+    P = BE.slice(1).map((e) => ({ k: e[0], c: e[3], v: buVal(e[0]) }));
+  P.push({ k: "", c: "var(--mut)", v: tot - somme(P.map((p) => p.v)) });
+  const der = P[P.length - 1];
+  if (der.v <= B.fx.length) der.v = 0; // simple arrondi des charges fixes à l'euro
+  return { tot, P, reste: B.rev - tot };
+}
+function buOuvrir() {
+  const rev = () => {
+    const c = M.moisDe(auj(), E.prof.debut),
+      L = MLIST.filter((m) => m < c).slice(-3).map((m) => stats(m).sal).filter((v) => v > 0);
+    return L.length ? Math.round(somme(L) / L.length) : 0;
+  };
+  if (!B || B.base !== buBase()) {
+    B = { i: 0, base: buBase(), rev: E.prof.rev || rev(), fx: E.fixes.map((f) => Object.assign({}, f)), v: {}, t: null };
+    buVars().forEach((c) => (B.v[c] = CATI[c].b || 0));
+  }
+  B.t = null;
+  $("ob").classList.add("on");
+  if (E.pret && !OUV) {
+    // plein écran, mais le bouton retour du téléphone le ferme comme une fenêtre
+    OUV = true;
+    document.documentElement.classList.add("feu");
+    FERM = () => $("ob").classList.remove("on");
+    try {
+      history.pushState({ f: 1 }, "");
+    } catch (e) {}
+  }
+  buVoir();
+}
+const buAnneau = (g) => {
+  const T = buTot();
+  return `<div class="ban ${g ? "gd2" : ""}" id="ban"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="53" style="stroke:var(--card2)"/>${T.P.map((p) => `<circle class="s" cx="60" cy="60" r="53" style="stroke:${p.c}" stroke-dasharray="0 400"/>`).join("")}</svg><div><b class="num" data-p></b><small></small></div></div>`;
+};
+// met à jour l'anneau et le montant du milieu sans redessiner l'écran
+function buMaj() {
+  const T = buTot(),
+    C = 2 * Math.PI * 53,
+    base = Math.max(B.rev, T.tot, 1),
+    el = $("ban");
+  if (!el) return;
+  let a = 0;
+  el.querySelectorAll(".s").forEach((s, i) => {
+    const l = (T.P[i].v / base) * C;
+    s.setAttribute("stroke-dasharray", `${l < 0.2 ? 0 : Math.max(0.8, l - 1.2).toFixed(1)} ${C.toFixed(1)}`);
+    s.setAttribute("stroke-dashoffset", (-a).toFixed(1));
+    s.style.opacity = l < 0.2 ? 0 : 1;
+    a += l;
+  });
+  const b = el.querySelector("b");
+  b.textContent = eur(B.rev ? Math.abs(T.reste) : T.tot);
+  b.className = "num " + (B.rev && T.reste < -0.5 ? "ko" : "");
+  el.querySelector("small").textContent = B.rev ? (T.reste < -0.5 ? "de trop" : "restants") : "prévus";
+  document.querySelectorAll(".bps button").forEach((x, i) => {
+    const v = buVal(BE[i][0]);
+    x.classList.toggle("fait", v > 0);
+    x.querySelector("span").textContent = v > 0 ? Math.round(v).toLocaleString("fr-FR") : "";
+  });
+}
+const buJours = (j) => {
+  const pris = new Set(B.fx.map((f) => f.jour));
+  return `<div class="bq">Quel jour du mois ?</div><div class="bj" role="group" aria-label="Jour du mois">${Array.from({ length: 31 }, (_, i) => `<button class="${j === i + 1 ? "on" : ""} ${pris.has(i + 1) ? "pris" : ""}" data-a="buJour" data-x="${i + 1}" aria-pressed="${j === i + 1}">${i + 1}</button>`).join("")}</div>`;
+};
+const buTxt = (m) => (m > 0 ? String(m).replace(".", ",") : "");
+const buMont = (m, l) => `<label class="bm"><input id="bM" inputmode="decimal" autocomplete="off" placeholder="0" maxlength="8" value="${buTxt(m)}" aria-label="${esc(l)}"><span>€</span></label>`;
+const semaine = (v) => (v > 0 ? `soit ${eur((v * 12) / 52)} par semaine` : "");
+const marque = (n, c) => {
+  const a = ABOS.find((x) => memeNom(x[0], n));
+  return a ? `<i class="mq" style="--m:${a[1]};--e:${a[2] || "#fff"}">${n[0].toUpperCase()}</i>` : `<i class="mq v">${n ? icCat(c && c !== existe("Abonnements") ? c : n) : svg("plus")}</i>`;
+};
+function buVoir() {
+  $("obi").innerHTML = fine(buHtml());
+  $("ob").scrollTop = 0;
+  buMaj();
+  buBouton();
+}
+function buHtml() {
+  const e = BE[B.i];
+  const tete = `<div class="bh1"><button class="pv" data-a="buPas" data-x="-1" aria-label="${B.i || B.t ? "Question d'avant" : "Fermer"}">${svg("left", 22)}</button><div class="bps">${BE.map((x, i) => `<button class="${i === B.i ? "on" : ""}" style="--c:${x[3]}" data-a="buAller" data-x="${i}" aria-label="${x[1]}" ${i === B.i ? 'aria-current="step"' : ""}><i>${svg(x[4])}</i><span class="num" data-p></span></button>`).join("")}</div></div>`;
+  if (!e) return tete + buRecap();
+  const [k, titre, sous, coul, ic] = e,
+    hd = (i, t, s) => `<div class="hd">${i}<span><h2>${t}</h2><small>${s}</small></span></div>`,
+    past = `<span class="r">${svg(ic)}</span>`;
+  let c = "";
+  if (B.t) {
+    const t = B.t;
+    c =
+      hd(marque(t.nom, t.c), t.nom && !t.libre ? esc(t.nom) : "Autre abonnement", "Montant par mois") +
+      (t.libre ? `<input class="bnm" id="bN" maxlength="40" autocomplete="off" placeholder="Nom, comme sur ton relevé" aria-label="Nom" value="${esc(t.nom)}">` : "") +
+      buMont(t.m, "Montant par mois") +
+      buJours(t.j);
+  } else if (k === "rev") c = hd(past, titre, sous) + buMont(B.rev, titre) + `<p class="bhi">Sans ce montant, l'anneau montre seulement tes dépenses prévues.</p>`;
+  else if (k === "loy") {
+    const f = buFx("loy")[0];
+    c = hd(past, titre, sous) + buMont(f && f.montant, titre) + buJours(B.jl || (f && f.jour));
+  } else if (k === "fac" || k === "abo") {
+    const L = buFx(k),
+      P = k === "fac" ? USU.filter((u) => facCats().includes(existe(u[1])) && !L.some((f) => f.c === existe(u[1]))).map((u) => [u[0], existe(u[1])]) : ABOS.filter((a) => !L.some((f) => memeNom(f.nom, a[0]))).map((a) => [a[0], a[3] || "Abonnements"]);
+    c =
+      hd(past, titre, sous) +
+      `<div class="bt3">${L.map((f) => `<button class="on" data-a="buFixe" data-x="${B.fx.indexOf(f)}" aria-label="${esc(f.nom)}, ${eur(f.montant, 2)}, modifier">${marque(f.nom, f.c)}<span>${esc(f.nom)}</span><small class="num" data-p>${eur(f.montant, f.montant % 1 ? 2 : 0)}</small></button>`).join("")}${P.map((p) => `<button data-a="buNeuf" data-x="${esc(p[0])}">${marque(p[0], p[1])}<span>${esc(p[0])}</span></button>`).join("")}${k === "abo" ? `<button data-a="buNeuf" data-x="">${marque("")}<span>Un autre</span></button>` : ""}</div>`;
+  } else {
+    const L = buCats(e),
+      m = B.moy || (B.moy = moyennes()),
+      hab = (n) => (m[n] > 0.5 ? "en moyenne " + eur(m[n]) : "");
+    c =
+      hd(past, titre, sous) +
+      (L.length === 1
+        ? buMont(B.v[L[0]], L[0]) + `<p class="bhi"><span id="bS">${semaine(B.v[L[0]])}</span>${hab(L[0]) ? "<br>" + cap(hab(L[0])) + " par mois ces derniers temps" : ""}</p>`
+        : L.map((n) => `<label class="bl"><span>${esc(n)}<small>${hab(n)}</small></span><span class="bx"><input inputmode="decimal" autocomplete="off" maxlength="8" placeholder="0" data-bv="${esc(n)}" value="${buTxt(B.v[n])}"> €</span></label>`).join("") + `<p class="bhi" id="bS">${semaine(buVal(k))}</p>`);
+  }
+  return `${tete}${buAnneau()}<div style="--c:${coul}"><div class="bk">${c}</div><button class="btn full" id="bB" data-a="buOk"></button>${B.t && B.t.ix >= 0 ? `<button class="btn ghost danger full" data-a="buOter">Retirer</button>` : ""}${!B.t && E.pret && B.i < BE.length - 1 ? `<button class="btn ghost full" data-a="buAller" data-x="${BE.length}">Aller au résumé</button>` : ""}</div>`;
+}
+// le texte du bouton dit ce qui manque encore
+function buBouton() {
+  const b = $("bB"),
+    e = BE[B.i];
+  if (!b || !e) return;
+  const f = B.t || (e[0] === "loy" ? { m: buVal("loy"), j: B.jl || (buFx("loy")[0] || {}).jour } : null);
+  let t = buVal(e[0]) > 0 ? "Continuer" : "Plus tard",
+    non = false;
+  if (B.t || (f && f.m > 0)) {
+    t = !(f.m > 0) ? "Indique le montant" : !f.j ? "Choisis un jour" : f.libre && f.nom.trim().length < 2 ? "Indique son nom" : `Le ${f.j === 1 ? "1er" : f.j} de chaque mois`;
+    non = !/^Le /.test(t);
+  }
+  b.textContent = t;
+  b.disabled = non;
+  b.classList.toggle("bc", !non && t !== "Plus tard");
+}
+// calendrier du mois : P = [{ d, nom, m, c, e }]
+function calend(P, de, fin, touche) {
+  const t = auj(),
+    pj = {};
+  P.forEach((p) => (pj[p.d] = pj[p.d] || []).push(p));
+  let h = "";
+  const d = new Date(de + "T12:00:00");
+  for (let k = (d.getDay() + 6) % 7; k > 0; k--) h += "<span></span>";
+  for (; iso(d) <= fin; d.setDate(d.getDate() + 1)) {
+    const x = iso(d),
+      L = pj[x],
+      cl = x === t ? " auj" : "";
+    if (!L) {
+      h += `<span class="cj${cl}">${d.getDate()}</span>`;
+      continue;
+    }
+    const p = L.slice().sort((a, b) => Math.abs(b.m) - Math.abs(a.m))[0],
+      m = somme(L.map((q) => q.m)),
+      ca = CATI[p.c],
+      et = E.ops.length && L.some((q) => q.e === "miss") ? " rate" : L.every((q) => q.e === "ok") ? " fait" : "",
+      dit = `${d.getDate()} ${MOIS[d.getMonth()]} : ${L.map((q) => q.nom + " " + eur(Math.abs(q.m), 2)).join(", ")}`,
+      tag = touche ? "button" : "span";
+    h += `<${tag} class="cj ev${cl}${et}" ${touche ? `data-a="calJour" data-x="${x}" aria-label="${esc(dit)}"` : ""}>${d.getDate()}<i style="--c:${ca ? GC[ca.g] : "#c2c7d0"}">${icCat(p.c || p.nom)}${L.length > 1 ? `<em>${L.length}</em>` : ""}</i><small class="num ${m > 0 ? "ok" : ""}" data-p>${(m > 0 ? "+" : "") + Math.round(Math.abs(m)).toLocaleString("fr-FR")} €</small></${tag}>`;
+  }
+  return `<div class="cal"><div class="js" aria-hidden="true">${["L", "M", "M", "J", "V", "S", "D"].map((j) => `<span>${j}</span>`).join("")}</div><div>${h}</div></div>`;
+}
+// ce qui passe dans le mois : charges fixes au jour réel si elles sont passées, et les rentrées régulières
+function calMois(m) {
+  const S = stats(m);
+  return etatFixes([m])
+    .map((f) => {
+      const o = f.e === "ok" && S.ops.find((o) => o.t === "D" && estFixe(o, f));
+      return { d: o ? o.d : f.d, nom: f.nom, m: -(f.e === "ok" ? f.p : f.montant), c: f.c, e: f.e, ix: f.ix };
+    })
+    .concat(S.ops.filter((o) => o.t === "E" && /^(Salaire|Retraite|Allocations)/.test(orig(o.c))).map((o) => ({ d: o.d, nom: o.l, m: o.m, c: o.c, e: "ok", op: o.i })));
+}
+function buRecap() {
+  const T = buTot(),
+    [de, fin] = M.bornes(M.moisDe(auj(), E.prof.debut), E.prof.debut),
+    P = B.fx.map((f) => {
+      let d = jourDu(de.slice(0, 7), f.jour);
+      if (d < de) d = jourDu(M.addM(de.slice(0, 7), 1), f.jour);
+      return { d: d > fin ? fin : d, nom: f.nom, m: -f.montant, c: f.c };
+    }),
+    L = T.P.filter((p) => p.v > 0.5).map((p) => Object.assign(p, { e: BE.find((e) => e[0] === p.k) })).sort((a, b) => b.v - a.v),
+    base = Math.max(B.rev, T.tot, 1);
+  return `${buAnneau(1)}<h2 style="margin:0 0 6px;text-align:center;font-size:27px">${!T.tot ? "Rien de prévu pour l'instant" : !B.rev ? "Ton budget est prêt" : T.reste < -0.5 ? "Tu prévois plus que ce qui rentre" : "Il te reste " + eur(T.reste) + " à épargner"}</h2><p class="p" style="text-align:center">${!T.tot ? "Reviens en arrière pour remplir au moins un montant." : `${eur(T.tot)} de dépenses prévues${B.rev ? " sur " + eur(B.rev) : " par mois"}.${B.rev && T.reste < -0.5 ? " Baisse un montant en touchant son icône, en haut." : ""}`}</p>${P.length ? calend(P, de, fin) : ""}<div class="brl">${L.map((p) => `<button class="ca" style="--c:${p.k ? p.c : "#c2c7d0"}" ${p.k ? `data-a="buAller" data-x="${BE.indexOf(p.e)}"` : "disabled"}><span class="r">${svg(p.k ? p.e[4] : "cat")}</span><b>${p.k ? p.e[1].replace("Tes f", "F").replace("Tes a", "A") : "Autres budgets déjà fixés"}</b><strong class="num" data-p>${eur(p.v)}</strong><span class="bar"><i style="width:${((p.v / base) * 100).toFixed(1)}%"></i></span></button>`).join("")}</div><div class="btm"><button class="btn primary full" data-a="buFin" ${T.tot ? "" : "disabled"}>Enregistrer mon budget</button>${E.pret ? "" : bt("Passer", "buPasser", "ghost")}</div>`;
+}
+// lit ce qui est écrit à l'écran, à chaque frappe
+function buLire(x) {
+  const m = Math.min(999999, Math.max(0, M.montant(x.value) || 0)),
+    k = BE[B.i] && BE[B.i][0];
+  if (x.id === "bN") B.t.nom = x.value;
+  else if (x.dataset.bv) B.v[x.dataset.bv] = m;
+  else if (x.id === "bM") {
+    if (B.t) B.t.m = m;
+    else if (k === "rev") B.rev = m;
+    else if (k === "loy") {
+      const f = buFx("loy")[0];
+      if (f && m) f.montant = m;
+      else if (f) B.fx.splice(B.fx.indexOf(f), 1);
+      else if (m) B.fx.push({ s: "=" + existe(LOY), nom: "Loyer ou crédit immobilier", montant: m, jour: B.jl || 0, c: existe(LOY) });
+    } else B.v[buCats(BE[B.i])[0]] = m;
+  }
+  if ($("bS")) $("bS").textContent = semaine(buVal(k));
+  buMaj();
+  buBouton();
+}
+// un loyer sans jour choisi ne doit jamais être gardé tel quel
+const buJourLoyer = () => buFx("loy").forEach((f) => (f.jour = f.jour || B.jl || 5));
+const actionsBu = {
+  budgetPas: buOuvrir,
+  buAller: (i) => {
+    buJourLoyer();
+    B.t = null;
+    B.i = +i;
+    buVoir();
+  },
+  buPas: () => {
+    if (B.t) {
+      B.t = null;
+      return buVoir();
+    }
+    if (B.i) return A.buAller(B.i - 1);
+    if (E.pret) return fermer();
+    ET = 3;
+    ob[3]();
+  },
+  buNeuf: (n) => {
+    const u = BE[B.i][0] === "fac" && USU.find((x) => x[0] === n),
+      a = ABOS.find((x) => x[0] === n),
+      v = a && a[3] ? existe(a[3]) : CL;
+    B.t = { ix: -1, nom: n, libre: !n, c: u ? existe(u[1]) : v !== CL ? v : parDefaut("Abonnements", "D"), s: u ? "=" + existe(u[1]) : "", m: 0, j: 0 };
+    buVoir();
+    $(n ? "bM" : "bN").focus({ preventScroll: true });
+  },
+  buFixe: (i) => {
+    const f = B.fx[+i];
+    B.t = { ix: +i, nom: f.nom, c: f.c, m: f.montant, j: f.jour };
+    buVoir();
+  },
+  buJour: (j) => {
+    if (B.t) B.t.j = +j;
+    else {
+      B.jl = +j;
+      buFx("loy").slice(0, 1).forEach((f) => (f.jour = +j));
+    }
+    document.querySelectorAll(".bj button").forEach((b) => {
+      b.classList.toggle("on", b.dataset.x === j);
+      b.setAttribute("aria-pressed", b.dataset.x === j);
+    });
+    buBouton();
+  },
+  buOter: () => {
+    B.fx.splice(B.t.ix, 1);
+    B.t = null;
+    buVoir();
+  },
+  buOk: () => {
+    const t = B.t;
+    if (!t) return A.buAller(B.i + 1);
+    const nom = t.nom.trim();
+    if (t.ix >= 0) Object.assign(B.fx[t.ix], { montant: t.m, jour: t.j });
+    else B.fx.push(Object.assign({ s: t.s || M.signature(nom), nom, montant: t.m, jour: t.j, c: t.c }, t.s ? {} : { man: 1 }));
+    B.t = null;
+    buVoir();
+  },
+  buFin: () => {
+    const b = buFutur();
+    buJourLoyer();
+    E.cats.forEach((c) => {
+      if (c.n in b) c.b = b[c.n];
+    });
+    E.fixes = B.fx;
+    E.prof.rev = B.rev;
+    B = null;
+    if (!E.pret) return A.buPasser();
+    CATMODE = "tout";
+    BSUB = "cat";
+    ok("✓ Budget enregistré");
+  },
+  buPasser: () => {
+    B = null;
+    ET = 5;
+    suite();
+  },
+  calJour: (d) => {
+    const L = calMois(SEL).filter((p) => p.d === d),
+      aller = (p) => (p.op ? A.op(p.op) : A.fixe(p.ix));
+    if (L.length === 1) return aller(L[0]);
+    feuille(
+      `<h3>Le ${+d.slice(8)} ${MOIS[+d.slice(5, 7) - 1]}</h3><p class="sub">${pl(L.length, "mouvement")}</p>${L.map((p) => `<button class="fx" data-a="${p.op ? "op" : "fixe"}" data-x="${p.op ? esc(p.op) : p.ix}">${pastille(p.c, (CATI[p.c] || {}).g)}<span class="n"><b>${esc(p.nom)}</b><small>${p.e === "ok" ? (p.m > 0 ? "reçu" : "payé") : p.e === "wait" ? "à venir" : "pas vu ce mois-ci"}</small></span><span class="a num ${p.m > 0 ? "ok" : ""}" data-p>${sg(p.m, 2)}</span></button>`).join("")}<button class="btn ghost full" data-a="fermer">Fermer</button>`,
+    );
+  },
+  flux: (n) => {
+    if (n === CL) return A.classer();
+    F = { c: CATI[n] };
+    if (F.c) A.voirCat();
+  },
+};
+$("obi").addEventListener("input", (e) => {
+  if (B && (e.target.id === "bM" || e.target.id === "bN" || e.target.dataset.bv)) buLire(e.target);
+});
+$("obi").addEventListener("keydown", (e) => {
+  if (B && e.key === "Enter" && e.target.matches("input")) {
+    e.preventDefault();
+    e.target.blur();
+    if ($("bB") && !$("bB").disabled) $("bB").click();
+  }
+});
+
+/* ---------- « Où part ton argent » : des entrées vers les groupes, puis les catégories ---------- */
+function flux(S, W) {
+  const par = {};
+  S.ops.forEach((o) => {
+    if (o.t === "D") (par[o.g] = par[o.g] || {})[o.c] = (par[o.g][o.c] || 0) - o.m;
+  });
+  const tous = Object.values(par).flatMap((x) => Object.values(x)).filter((v) => v > 0.5).sort((a, b) => b - a),
+    seuil = tous[7] || 0; // les 8 plus grosses ont leur ligne, le reste est réuni par groupe
+  const G = GROUPES.concat(CL)
+    .map((g) => {
+      const L = Object.entries(par[g] || {}).filter((x) => x[1] > 0.5).sort((a, b) => b[1] - a[1]),
+        gd = L.filter((x) => x[1] >= seuil),
+        pt = L.filter((x) => x[1] < seuil),
+        k = pt.length === 1 ? pt : pt.length ? [[gd.length ? "Autres" : g, somme(pt.map((x) => x[1])), 1]] : [];
+      return { g, c: GC[g], v: somme(L.map((x) => x[1])), L: gd.concat(k) };
+    })
+    .filter((x) => x.v > 0)
+    .sort((a, b) => b.v - a.v);
+  const dep = somme(G.map((x) => x.v));
+  if (!dep) return "";
+  const garde = S.ent - dep;
+  if (garde > 0.5) G.push({ g: "Gardé", c: "var(--green)", v: garde, L: [["Gardé", garde, 1]], fin: 1 });
+  const tot = Math.max(S.ent, dep),
+    k = 230 / tot,
+    x1 = 10,
+    x2 = Math.round(W * 0.27),
+    x3 = Math.round(W * 0.47),
+    X = 9;
+  let y = 24,
+    s = "",
+    t = "";
+  G.forEach((g) => {
+    const h0 = y;
+    g.L = g.L.map(([n, v, a]) => {
+      const h = Math.max(2, v * k),
+        z = Math.max(h, 33),
+        p = { n, v, a, h, y: y + (z - h) / 2, m: y + z / 2 };
+      y += z + 4;
+      return p;
+    });
+    g.h = Math.max(2, g.v * k);
+    g.y = h0 + (y - 4 - h0 - g.h) / 2;
+    y += 8;
+  });
+  const H = y - 8,
+    hs = tot * k;
+  let ys = 24 + Math.max(0, (H - 24 - hs) / 2);
+  const y0 = ys,
+    rub = (xa, ya, xb, yb, h, c) => {
+      const m = (xa + xb) / 2;
+      return `<path class="rb" fill="${c}" d="M${xa} ${ya.toFixed(1)}C${m} ${ya.toFixed(1)} ${m} ${yb.toFixed(1)} ${xb} ${yb.toFixed(1)}V${(yb + h).toFixed(1)}C${m} ${(yb + h).toFixed(1)} ${m} ${(ya + h).toFixed(1)} ${xa} ${(ya + h).toFixed(1)}Z"/>`;
+    },
+    // un nom trop long est coupé : la largeur dépend du téléphone
+    coupe = (n, w) => (n.length * 6.4 > w ? n.slice(0, Math.max(4, Math.floor(w / 6.4) - 1)).trim() + "…" : n);
+  G.forEach((g) => {
+    s += rub(x1, ys, x2, g.y, g.h, g.c);
+    ys += g.h;
+    s += `<rect x="${x2}" y="${g.y.toFixed(1)}" width="${X}" height="${g.h.toFixed(1)}" rx="${Math.min(3, g.h / 2)}" fill="${g.c}"/>`;
+    let yg = g.y;
+    g.L.forEach((c) => {
+      s += rub(x2 + X, yg, x3, c.y, c.h, g.c);
+      yg += c.h;
+      s += `<rect x="${x3}" y="${c.y.toFixed(1)}" width="${X}" height="${c.h.toFixed(1)}" rx="${Math.min(3, c.h / 2)}" fill="${g.c}"/>`;
+      const nom = c.a && c.n === "Autres" ? "Autres, " + g.g.toLowerCase() : c.n,
+        pc = Math.round((c.v / tot) * 100);
+      t += `<g ${c.a ? "" : `data-a="flux" data-x="${esc(c.n)}" role="button" tabindex="0" aria-label="${esc(c.n)}, ${eur(c.v)}"`}><rect x="${x3}" y="${c.m - 18}" width="${W - x3}" height="36" fill="transparent"/><text x="${x3 + X + 9}" y="${c.m - 2}">${esc(coupe(nom, W - x3 - X - 9))}</text><text class="m num" data-p x="${x3 + X + 9}" y="${c.m + 13}">${eur(c.v)}, ${pc < 1 ? "moins de 1" : pc} %</text></g>`;
+    });
+  });
+  const he = Math.min(hs, S.ent * k),
+    ent = `<rect x="0" y="${y0.toFixed(1)}" width="${x1}" height="${he.toFixed(1)}" rx="3" fill="#7fe0c4"/>${hs - he > 1 ? `<rect x="0" y="${(y0 + he + 1).toFixed(1)}" width="${x1}" height="${(hs - he - 1).toFixed(1)}" rx="3" fill="var(--red)"/>` : ""}`;
+  return `<svg viewBox="0 0 ${W} ${H.toFixed(0)}" height="${H.toFixed(0)}" role="group" aria-label="Où part ton argent">${s}${ent}<text x="0" y="13" data-p>${S.ent > 0 ? "Entrées " + eur(S.ent) : "Aucune entrée notée"}</text>${t}</svg>`;
+}
+function dessinerFlux() {
+  const el = $("flx");
+  if (el) el.innerHTML = flux(stats(moisSel()), Math.max(260, el.clientWidth - 28));
+}
+
+/* ---------- comptes en cartes ---------- */
+const CBC = [
+  ["#1b2a6b", "#3f63e0"],
+  ["#0b4f3f", "#17906c"],
+  ["#6a1238", "#c2356e"],
+  ["#4a2a8c", "#8257d8"],
+  ["#7a3410", "#bd5a22"],
+  ["#22262f", "#59616f"],
+];
+function cartesComptes(t) {
+  const L = comptes().map((a) => [a, E.ops.filter((o) => o.a === a && o.d <= t).reduce((x, o) => (o.d > x ? o.d : x), ""), soldeCpt(a)]),
+    su = L.filter((x) => x[2] != null),
+    nc = L.length - su.length;
+  return `<div class="tt"><h2>Tes comptes</h2><button data-a="soldes">Soldes</button></div>${
+    su.length ? `<div class="tot" style="padding:0 4px 14px"><strong class="num" style="font-size:42px" data-p>${eur(somme(su.map((x) => x[2])), 2)}</strong><span>${nc ? `au total, sans ${pl(nc, "compte")} au solde inconnu` : L.length > 1 ? "au total" : "sur ton compte"}</span></div>` : ""
+  }${L.length ? `<div class="cbs">${L.map(([n, d, v], i) => `<button class="cb" data-a="soldes" style="--a:${CBC[i % 6][0]};--b:${CBC[i % 6][1]}"><b>${esc(n)}</b><small>${d ? "au " + jm(d) : "aucune opération"}</small><strong class="num" data-p>${v == null ? "Solde ?" : eur(v, 2)}</strong></button>`).join("")}</div>` : '<div class="empty">Aucun compte</div>'}`;
+}
+
+/* ---------- projets : une carte, avec la date où ce sera prêt ---------- */
+// mois où le projet sera financé, au rythme choisi
+const finProjet = (e, cur) => {
+  const r = e.cible - e.mis,
+    m = parMois(e, cur);
+  return r < 0.005 || !m ? "" : e.ech || M.addM(cur, Math.ceil(r / m - 0.001) - (e.fait === cur ? 0 : 1));
+};
+function carteProjet(e, cur, coul) {
+  const p = e.cible ? Math.min(1, e.mis / e.cible) : 0,
+    m = parMois(e, cur),
+    f = finProjet(e, cur),
+    n = f ? ecart(cur, f) : 0;
+  return `<button class="pj" style="--c:${coul}" data-a="env" data-x="${esc(e.i)}"><span class="ht"><span><b>${esc(e.n)}</b><small data-p>Objectif de ${eur(e.cible)}</small></span>${p >= 1 ? '<span class="fin">Prêt</span>' : f ? `<span class="fin">${n < 1 ? "Ce mois-ci" : "Dans " + n + " mois"}</span>` : ""}</span><p data-p>${p >= 1 ? "Tout l'argent est de côté." : f ? `En gardant <b>${eur(Math.ceil(m))} par mois</b>, ce sera prêt en ${moLab(f)}.` : "Choisis un montant par mois pour connaître la date."}</p><span class="bs"><strong class="num" data-p>${eur(e.mis)}</strong><small>de côté</small><em class="num">${Math.floor(p * 100)} %</em></span><span class="bar"><i data-w="${p * 100}"></i></span></button>`;
 }
 
 /* ---------- exemple (chiffres inventés) ---------- */
@@ -5884,6 +6924,7 @@ function demo() {
   E.env = [
     { i: "d1", n: "Taxe foncière", cible: 780, ech: M.addM(mc, 10), an: 1, c: "Impôts", mis: 130, fait: "", cre: mc },
     { i: "d2", n: "Vacances", cible: 900, ech: M.addM(mc, 7), an: 0, c: "", mis: 340, fait: "", cre: mc },
+    { i: "d3", n: "Acheter un vélo", cible: 650, ech: "", an: 0, c: "", mis: 195, pm: 65, fait: "", cre: mc },
   ];
   $("ob").classList.remove("on");
   SEL = null;
@@ -5995,7 +7036,8 @@ function vueSolde() {
 const ecart = (a, b) => (+b.slice(0, 4) - +a.slice(0, 4)) * 12 + (+b.slice(5) - +a.slice(5));
 const parMois = (e, cur) => {
   const r = Math.max(0, e.cible - e.mis);
-  return !e.ech || r < 0.005 ? 0 : r / Math.max(1, ecart(cur, e.ech) - (e.fait === cur ? 1 : 0));
+  if (!e.ech) return Math.min(r, e.pm || 0); // sans date : le montant choisi
+  return r < 0.005 ? 0 : r / Math.max(1, ecart(cur, e.ech) - (e.fait === cur ? 1 : 0));
 };
 const aFaireEnv = (cur) => E.env.reduce((a, e) => a + (e.fait === cur ? 0 : parMois(e, cur)), 0);
 const tournerEnv = (cur) =>
@@ -6012,9 +7054,11 @@ function carteEnv(cur) {
   const L = E.env.slice().sort((a, b) => ((a.ech || "9") < (b.ech || "9") ? -1 : 1)),
     af = aFaireEnv(cur),
     PAL = ["#ffcb4d", "#95c2ff", "#ff9d7c", "#86d9a9", "#f9a6cf", "#baa5ff"];
+  const PJ = L.filter((e) => !e.an),
+    AN = L.filter((e) => e.an);
   return `<div class="tot"><span>À mettre de côté ce mois-ci</span><strong class="num" data-p>${eur(af)}</strong><span>${af > 0.5 ? "pour être prêt à temps, sans mauvaise surprise" : L.some((e) => e.fait === cur) ? "c'est fait pour ce mois-ci" : L.length ? "rien à mettre de côté ce mois-ci" : "pour les grosses dépenses de l'année"}</span></div>${
     L.length
-      ? `<div class="bloc" style="margin-top:8px">${L.map((e, i) => {
+      ? `${PJ.map((e, i) => carteProjet(e, cur, PAL[(i + 1) % 6])).join("")}<div class="bloc" style="margin-top:8px">${AN.map((e, i) => {
           const p = e.cible ? e.mis / e.cible : 0,
             m = parMois(e, cur),
             c = CATI[e.c];
@@ -6041,7 +7085,9 @@ function vueEnv() {
           ).join("")}</select></div>`
         : ""
     }
+    ${an ? "" : `<div class="f" id="ePm" ${F.m ? "hidden" : ""}><label for="eP">Combien par mois</label><input id="eP" inputmode="decimal" autocomplete="off" placeholder="0 €" value="${F.pm ? String(F.pm).replace(".", ",") : ""}"><small class="es">L'appli te dira quand ce sera prêt.</small></div>`}
     <button class="btn primary full" data-a="envOk">Enregistrer</button>${e ? `<div class="row2"><button class="btn full" data-a="envPaye">${e.an ? "C'est payé" : "Projet terminé"}</button><button class="btn danger full" data-a="envDel">Supprimer</button></div>` : ""}<button class="btn ghost full" data-a="fermer">Annuler</button>`);
+  if (!an) $("eM").onchange = () => ($("ePm").hidden = !!+$("eM").value); // une date ou un rythme, pas les deux
 }
 const lireEnv = () => {
   F.n = $("eN").value.trim();
@@ -6050,6 +7096,7 @@ const lireEnv = () => {
   F.m = +$("eM").value;
   if ($("eY")) F.y = +$("eY").value;
   if ($("eK")) F.c = $("eK").value;
+  if ($("eP")) F.pm = Math.max(0, num("eP") || 0);
 };
 
 /* Carte « À savoir » et bilan du mois. */
@@ -6967,6 +8014,7 @@ const A = {
   obn: suite,
   ob4x: suite,
 };
+Object.assign(A, actionsBu);
 function suiteDoute(m) {
   garder();
   const p = PREC;
@@ -7090,6 +8138,7 @@ Object.assign(A, {
           n: e.n,
           cible: e.cible,
           mis: e.mis,
+          pm: e.pm || 0,
           m: e.ech ? +e.ech.slice(5) : 0,
           y: e.ech ? +e.ech.slice(0, 4) : +c.slice(0, 4),
           c: e.c,
@@ -7100,6 +8149,8 @@ Object.assign(A, {
   envT: (x) => {
     lireEnv();
     F.an = x ? 1 : 0;
+    // un projet n'a pas forcément de date : on propose d'abord un montant par mois
+    if (!F.e) F.m = F.an ? F.m || +M.addM(M.moisDe(auj(), E.prof.debut), 6).slice(5) : 0;
     vueEnv();
   },
   envOk: () => {
@@ -7110,7 +8161,7 @@ Object.assign(A, {
     let ech = F.m ? (F.an ? c.slice(0, 4) : F.y) + "-" + String(F.m).padStart(2, "0") : "";
     if (F.an && ech < c) ech = M.addM(ech, 12);
     if (!F.an && ech && ech <= c) return toast("Choisis un mois à venir");
-    const z = { n: F.n, cible: M.r2(F.cible), mis: M.r2(F.mis), ech, an: F.an ? 1 : 0, c: F.an ? F.c : "" };
+    const z = { n: F.n, cible: M.r2(F.cible), mis: M.r2(F.mis), ech, an: F.an ? 1 : 0, c: F.an ? F.c : "", pm: F.an || ech ? 0 : M.r2(F.pm || 0) };
     if (F.e) Object.assign(F.e, z);
     else E.env.push(Object.assign({ i: M.uid(), fait: "", cre: c }, z));
     ok("✓ Enregistré");

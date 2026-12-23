@@ -916,6 +916,74 @@ html[data-th="n"] .tu.x:not(.pl) b {
 .search:focus {
   box-shadow: 0 0 0 2px var(--h2);
 }
+/* propositions sous un champ, pendant qu'on écrit */
+.prz {
+  position: relative;
+}
+.pro {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  padding: 6px;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--card) 93%, var(--txt));
+  color: var(--txt);
+  box-shadow: var(--sh), 0 0 0 1px rgba(var(--n), 0.14);
+  text-align: left;
+}
+.pro p {
+  padding: 8px 10px 4px;
+  color: var(--mut);
+  font-size: 13px;
+  font-weight: 700;
+}
+.pro [role="option"] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 6px 10px;
+  border-radius: 18px;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.pro [role="option"].on,
+.pro [role="option"]:active {
+  background: rgba(var(--n), 0.1);
+}
+.pro .r {
+  width: 38px;
+  height: 38px;
+}
+.pro .r svg {
+  width: 18px;
+  height: 18px;
+}
+.pro .n {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+.pro .n b {
+  font-weight: 800;
+}
+.pro .n small {
+  display: block;
+  color: var(--mut);
+  font-size: 13px;
+  font-weight: 600;
+}
+.pro .num {
+  flex: none;
+  font-size: 15px;
+  font-weight: 700;
+}
 .gchips {
   display: flex;
   gap: 8px;
@@ -2559,6 +2627,7 @@ html[data-th="n"] .ov {
   margin-bottom: 16px;
 }
 .f {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -5443,7 +5512,7 @@ function vuePrel(MS, PER, NM) {
 
 /* ---------- opérations ---------- */
 function vueOps() {
-  return `<div class="titre"><h1>Opérations</h1><button class="ib" data-a="importer" aria-label="Importer le fichier de la banque">${svg("imp", 21)}</button><button class="ib" data-a="reglages" aria-label="Réglages">${svg("reg", 21)}</button></div>${pp()}<input class="search" id="q" type="search" enterkeyhint="search" placeholder="Chercher" aria-label="Chercher une opération" value="${esc(FILT.q)}" autocomplete="off"><div class="gchips">${["Tout", "Revenus", ...GROUPES, CL, "Hors budget"].map((g) => `<button class="gchip ${FILT.g === g ? "on" : ""}" data-a="filtre" data-x="${esc(g)}" aria-pressed="${FILT.g === g}">${g !== "Tout" ? `<i style="background:${GC[g]}"></i>` : ""}${esc(g)}</button>`).join("")}</div><div class="opsN" id="opsN"></div><div class="bloc" id="opsL"></div>`;
+  return `<div class="titre"><h1>Opérations</h1><button class="ib" data-a="importer" aria-label="Importer le fichier de la banque">${svg("imp", 21)}</button><button class="ib" data-a="reglages" aria-label="Réglages">${svg("reg", 21)}</button></div>${pp()}<div class="prz"><input class="search" id="q" type="search" enterkeyhint="search" placeholder="Chercher" aria-label="Chercher une opération" value="${esc(FILT.q)}" autocomplete="off"></div><div class="gchips">${["Tout", "Revenus", ...GROUPES, CL, "Hors budget"].map((g) => `<button class="gchip ${FILT.g === g ? "on" : ""}" data-a="filtre" data-x="${esc(g)}" aria-pressed="${FILT.g === g}">${g !== "Tout" ? `<i style="background:${GC[g]}"></i>` : ""}${esc(g)}</button>`).join("")}</div><div class="opsN" id="opsN"></div><div class="bloc" id="opsL"></div>`;
 }
 // liste des opérations, avec recherche et filtre
 function listeOps() {
@@ -5738,7 +5807,7 @@ function formOp(o) {
   if (!o && !MOB()) setTimeout(() => $("fM") && $("fM").focus(), 80);
   if (!o)
     $("fL").onblur = () => {
-      if (F.main) return;
+      if (F.main || F.prop === $("fL").value) return; // catégorie déjà choisie, à la main ou avec la proposition
       const c = existe(M.categorie({ m: F.s, l: $("fL").value, brut: "", ty: "carte", so: "" }, ctx()));
       if (c !== CL && $("fL").value.trim()) {
         F.c = c;
@@ -5759,6 +5828,231 @@ function regle(s, g, c) {
   });
   return n;
 }
+
+/* ---------- propositions pendant qu'on écrit ---------- */
+let PRO = null; // { el : champ, L : propositions, i : ligne choisie au clavier }
+// magasins et prélèvements déjà vus, du plus fréquent au plus rare
+function dejaVus(sens) {
+  const G = new Map();
+  E.ops.forEach((o) => {
+    if (!o.l || (sens && (o.m < 0 ? -1 : 1) !== sens)) return;
+    const k = M.plat(o.l),
+      x = G.get(k) || { n: o.l, nb: 0, d: "", mois: new Set() };
+    x.nb++;
+    x.mois.add(o.d.slice(0, 7));
+    if (o.d >= x.d) Object.assign(x, { n: o.l, d: o.d, m: Math.abs(o.m), c: o.p ? CL : existe(o.c) });
+    G.set(k, x);
+  });
+  return [...G.values()].sort((a, b) => b.nb - a.nb || b.d.localeCompare(a.d));
+}
+const pastC = (n, c) => rond(n, c, CATI[c] ? CATI[c].g : CL);
+// abonnements et charges : l'historique d'abord, puis les marques et factures courantes
+function propCharges(vide) {
+  if (vide) return [];
+  const pris = new Set((B ? B.fx : E.fixes).map((f) => M.plat(f.nom))),
+    H = dejaVus(-1)
+      .filter((x) => x.mois.size > 1)
+      .map((x) => ({ n: x.n, s: "Déjà sur ton relevé", v: eur(x.m, 2), ic: pastC(x.n, x.c), c: x.c, m: x.m, j: +x.d.slice(8), p: 1 })),
+    A1 = ABOS.map((a) => ({ n: a[0], s: a[6] || "Abonnement", ic: pastC(a[0], "Abonnements"), c: existe(a[6] || "Abonnements") })),
+    U = B ? [] : USU.filter((u) => u[0] !== "Abonnements").map((u) => ({ n: u[0], s: "Charge courante", ic: pastC(u[0], existe(u[1])), c: existe(u[1]) }));
+  const vu = new Set();
+  return H.concat(A1, U).filter((x) => {
+    const k = (marqueDe(x.n) || [M.plat(x.n)])[0];
+    return !pris.has(M.plat(x.n)) && !vu.has(k) && vu.add(k);
+  });
+}
+const IDEES = [
+  ["Taxe foncière", 1, 10],
+  ["Noël", 1, 12],
+  ["Vacances d'été", 1, 7],
+  ["Rentrée scolaire", 1, 9],
+  ["Assurance habitation", 1],
+  ["Assurance auto", 1],
+  ["Contrôle technique", 1],
+  ["Entretien de la voiture", 1],
+  ["Impôt sur le revenu", 1, 9],
+  ["Anniversaires", 1],
+  ["Licence de sport", 1, 9],
+  ["Vétérinaire", 1],
+  ["Entretien de la chaudière", 1],
+  ["Vacances", 0],
+  ["Épargne de secours", 0],
+  ["Voiture", 0],
+  ["Travaux", 0],
+  ["Déménagement", 0],
+  ["Vélo", 0],
+  ["Ordinateur", 0],
+  ["Téléphone", 0],
+  ["Permis de conduire", 0],
+  ["Mariage", 0],
+  ["Naissance", 0],
+  ["Meubles", 0],
+];
+const categorieProposee = (c) => {
+  if (F.main || !$("grl") || !CATI[c] || c === CL) return;
+  F.c = c;
+  $("grl").innerHTML = choix();
+};
+// pour chaque champ : ce qu'on propose, et ce que remplit la proposition choisie
+const PROP = {
+  q: {
+    vide: "Souvent dans tes comptes",
+    L: () => {
+      const C = {};
+      OPS.forEach((o) => (C[o.c] = (C[o.c] || 0) + 1));
+      return dejaVus()
+        .map((x) => ({ n: x.n, s: pl(x.nb, "opération"), ic: pastC(x.n, x.c) }))
+        .concat(Object.keys(C).map((c) => ({ n: c, s: "Catégorie, " + pl(C[c], "opération"), ic: pastille(c, CATI[c] ? CATI[c].g : CL), p: 1 })));
+    },
+    ok: () => $("q").blur(),
+  },
+  fL: {
+    L: (vide) =>
+      vide || F.o
+        ? []
+        : dejaVus(F.s)
+            .map((x) => ({ n: x.n, s: x.c === CL ? pl(x.nb, "opération") : x.c, ic: pastC(x.n, x.c), c: x.c }))
+            .concat(F.s < 0 ? ABOS.map((a) => ({ n: a[0], s: a[6] || "Abonnement", ic: pastC(a[0], "Abonnements"), c: existe(a[6] || "Abonnements") })) : []),
+    ok: (x) => {
+      F.prop = x.n;
+      categorieProposee(x.c);
+    },
+  },
+  xN: {
+    L: propCharges,
+    ok: (x) => {
+      if (x.m && !$("xM").value) $("xM").value = String(x.m).replace(".", ",");
+      if (x.j && !F.f) $("xJ").value = x.j;
+      categorieProposee(x.c);
+    },
+  },
+  bN: {
+    L: propCharges,
+    ok: (x) => {
+      const t = B.t;
+      t.nom = x.n;
+      if (CATI[x.c] && x.c !== CL) t.c = x.c;
+      t.m = t.m || x.m || 0;
+      t.j = t.j || x.j || 0;
+      buVoir();
+      $("bM").focus({ preventScroll: true });
+    },
+  },
+  eN: {
+    vide: "Quelques idées",
+    L: () => IDEES.filter((x) => !!x[1] === !!F.an && !E.env.some((e) => e !== F.e && M.plat(e.n) === M.plat(x[0]))).map((x) => ({ n: x[0], s: x[2] ? "En " + MOIS[x[2] - 1] : "", ic: `<span class="r" style="--c:#95c2ff">${ICAT.some((r) => r[0].test(M.plat(x[0]))) ? icCat(x[0]) : svg("pig")}</span>`, mois: x[2] })),
+    ok: (x) => {
+      if (F.an && x.mois && !F.e) $("eM").value = x.mois;
+    },
+  },
+};
+// une lettre de trop, oubliée ou échangée : on propose quand même
+function proche(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+}
+function chercherProp(L, t) {
+  const q = M.plat(t),
+    note = (x) => {
+      const p = M.plat(x.n),
+        k = p.indexOf(q);
+      return k < 0 ? 0 : k === 0 ? 3 : /[^A-Z0-9]/.test(p[k - 1]) ? 2 : q.length > 2 ? 1 : 0;
+    };
+  if (!q) return L.slice(0, 5);
+  let R = L.map((x, i) => [note(x), i, x]).filter((x) => x[0]);
+  if (R.some((x) => x[0] > 1)) R = R.filter((x) => x[0] > 1); // au milieu d'un mot : seulement faute de mieux
+  if (!R.length && q.length > 3)
+    R = L.map((x, i) => [M.plat(x.n).split(/[^A-Z0-9]+/).some((m) => proche(m, q) || proche(m.slice(0, q.length), q)) ? 1 : 0, i, x]).filter((x) => x[0]);
+  const vu = new Set();
+  return R.sort((a, b) => b[0] - a[0] || a[1] - b[1])
+    .map((x) => x[2])
+    .filter((x) => !vu.has(M.plat(x.n)) && vu.add(M.plat(x.n)))
+    .slice(0, 5);
+}
+// met en gras ce qui a été tapé, sans se soucier des accents
+function gras(n, t) {
+  const nu = (s) => [...s].map((c) => c.normalize("NFD")[0].toUpperCase()).join(""),
+    q = nu(t.trim()),
+    k = q ? nu(n).indexOf(q) : -1,
+    C = [...n];
+  return k < 0 ? esc(n) : esc(C.slice(0, k).join("")) + "<b>" + esc(C.slice(k, k + q.length).join("")) + "</b>" + esc(C.slice(k + q.length).join(""));
+}
+function proposer(el) {
+  const P = PROP[el.id],
+    t = el.value,
+    vide = !t.trim();
+  let L = vide && !P.vide ? [] : chercherProp(P.L(vide), t);
+  if (L.length === 1 && M.plat(L[0].n) === M.plat(t) && el.id === "q") L = []; // déjà écrit en entier
+  if (!L.length) return finProp();
+  let z = $("pro");
+  if (!z || z.previousElementSibling !== el) {
+    finProp();
+    z = document.createElement("div");
+    z.id = "pro";
+    z.className = "pro";
+    el.after(z);
+    [
+      ["role", "combobox"],
+      ["aria-autocomplete", "list"],
+      ["aria-controls", "proL"],
+      ["aria-expanded", "true"],
+    ].forEach((a) => el.setAttribute(...a));
+  }
+  PRO = { el, L, i: -1 };
+  el.removeAttribute("aria-activedescendant");
+  z.innerHTML = (vide ? `<p>${P.vide}</p>` : "") + `<div role="listbox" id="proL" aria-label="Propositions">${L.map((x, i) => `<div role="option" id="pro${i}" aria-selected="false" data-a="prop" data-x="${i}">${x.ic}<span class="n">${gras(x.n, t)}${x.s ? `<small>${esc(x.s)}</small>` : ""}</span>${x.v ? `<span class="num" data-p>${x.v}</span>` : ""}</div>`).join("")}</div>`;
+}
+function finProp() {
+  if ($("pro")) $("pro").remove();
+  if (PRO) {
+    PRO.el.setAttribute("aria-expanded", "false");
+    PRO.el.removeAttribute("aria-activedescendant");
+  }
+  PRO = null;
+}
+function prendreProp(i) {
+  if (!PRO) return;
+  const { el, L } = PRO,
+    x = L[i];
+  finProp();
+  el.value = x.n;
+  prendreProp.non = 1; // la liste ne se rouvre pas sur sa propre réponse
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  prendreProp.non = 0;
+  PROP[el.id].ok(x);
+}
+document.addEventListener("input", (e) => PROP[e.target.id] && !prendreProp.non && proposer(e.target));
+document.addEventListener("focusin", (e) => PROP[e.target.id] && !e.target.value.trim() && proposer(e.target));
+document.addEventListener("focusout", (e) => PRO && e.target === PRO.el && finProp());
+// toucher une proposition ne doit pas fermer le clavier avant le choix
+document.addEventListener("pointerdown", (e) => e.target.closest && e.target.closest("#pro") && e.preventDefault());
+document.addEventListener("mousedown", (e) => e.target.closest && e.target.closest("#pro") && e.preventDefault());
+document.addEventListener(
+  "keydown",
+  (e) => {
+    if (!PRO || e.target !== PRO.el || e.isComposing) return;
+    const n = PRO.L.length,
+      pas = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (pas) {
+      PRO.i = PRO.i < 0 && pas < 0 ? n - 1 : (PRO.i + pas + n) % n;
+      document.querySelectorAll("#pro [role=option]").forEach((o, i) => {
+        o.classList.toggle("on", i === PRO.i);
+        o.setAttribute("aria-selected", i === PRO.i);
+      });
+      PRO.el.setAttribute("aria-activedescendant", "pro" + PRO.i);
+    } else if (e.key === "Enter" && PRO.i >= 0) prendreProp(PRO.i);
+    else if (e.key === "Escape") finProp();
+    else {
+      if (e.key === "Enter") finProp();
+      return;
+    }
+    e.preventDefault();
+    e.stopPropagation();
+  },
+  true,
+);
 
 let CQ = [],
   CN = 0,
@@ -6935,7 +7229,7 @@ function buHtml() {
     const t = B.t;
     c =
       hd(marque(t.nom, t.c), t.nom && !t.libre ? esc(t.nom) : "Autre abonnement", "Montant par mois") +
-      (t.libre ? `<input class="bnm" id="bN" maxlength="40" autocomplete="off" placeholder="Nom, comme sur ton relevé" aria-label="Nom" value="${esc(t.nom)}">` : "") +
+      (t.libre ? `<div class="prz"><input class="bnm" id="bN" maxlength="40" autocomplete="off" placeholder="Nom, comme sur ton relevé" aria-label="Nom" value="${esc(t.nom)}"></div>` : "") +
       buMont(t.m, "Montant par mois") +
       buJours(t.j);
   } else if (k === "rev") c = hd(past, titre, sous) + buMont(B.rev, titre) + `<p class="bhi">Sans ce montant, l'anneau montre seulement tes dépenses prévues.</p>`;
@@ -7169,6 +7463,7 @@ const actionsBu = {
     );
   },
   // touche un groupe, dans le schéma ou dans la liste. On change les classes sans redessiner : l'ouverture reste fluide
+  prop: (i) => prendreProp(+i),
   fluxG: (n) => {
     FXS = FXS === n ? "" : n;
     const el = $("flx");

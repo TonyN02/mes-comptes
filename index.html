@@ -2,20 +2,33 @@
 <html lang="fr" data-th="n">
 <head>
 <meta charset="utf-8">
-<title>Mes comptes</title>
+<title>Portefeuille</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="figtree.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#060d1f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Mes comptes">
-<style>/* Mes comptes, version 6 : simple, coloré, une seule chose en avant par écran.
+<meta name="apple-mobile-web-app-title" content="Portefeuille">
+<meta name="description" content="Ton budget, sur ton téléphone uniquement">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Portefeuille">
+<meta property="og:title" content="Portefeuille">
+<meta property="og:description" content="Ton budget, sur ton téléphone uniquement">
+<meta property="og:url" content="https://tonyn02.github.io/mes-comptes/">
+<meta property="og:image" content="https://tonyn02.github.io/mes-comptes/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un portefeuille en cuir avec des billets">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<style>/* Portefeuille, version 6 : simple, coloré, une seule chose en avant par écran.
    Couleurs : variables tout en haut (thème clair), puis le thème sombre « Minuit ».
    L'ambiance (--h, --h2, --hc) est posée par habiller() dans 5-reglages.js. */
 @font-face {
@@ -4671,7 +4684,7 @@ if (typeof module !== "undefined") module.exports = Regles;
 })(typeof self !== "undefined" ? self : globalThis);
 </script>
 <script>"use strict";
-const VERSION = "12.1",
+const VERSION = "12.2",
   DATE_VERSION = "23/12/2026";
 const M = Moteur,
   CL = M.CLASSER;
@@ -6731,7 +6744,7 @@ const champNG = () =>
 
 /* ---------- sauvegarde ---------- */
 const nomSauv = () =>
-  "mes-comptes" +
+  "portefeuille" +
   (E.prof.prenom
     ? "-" +
       M.plat(E.prof.prenom)
@@ -6755,7 +6768,7 @@ const sauvOk = () => {
 };
 function restaurer() {
   feuille(
-    `<h3>Restaurer</h3><p class="sub">Choisis un fichier de sauvegarde « mes-comptes ». ${E.ops.length && !E.demo ? "<b>Il remplacera tout ce qui est actuellement dans l'appli.</b>" : ""}</p><label class="drop">Choisir la sauvegarde<input type="file" id="fr"></label><button class="btn ghost full" data-a="fermer">Annuler</button>`,
+    `<h3>Restaurer</h3><p class="sub">Choisis un fichier de sauvegarde. Son nom commence par « portefeuille », ou « mes-comptes » s'il est plus ancien. ${E.ops.length && !E.demo ? "<b>Il remplacera tout ce qui est actuellement dans l'appli.</b>" : ""}</p><label class="drop">Choisir la sauvegarde<input type="file" id="fr"></label><button class="btn ghost full" data-a="fermer">Annuler</button>`,
   );
   $("fr").onchange = async () => {
     try {
@@ -6899,10 +6912,10 @@ function accueil() {
         ? "Sur iPhone, ce que tu notes ici ne suivrait pas dans l'appli installée. Commence donc par l'installer."
         : "Elle aura sa propre icône et marchera même sans internet.",
       IOS
-        ? `<div class="big3"><div><b>1</b><span>Ouvre cette page dans <strong>Safari</strong>, puis touche le bouton <strong>Partager</strong> (le carré avec une flèche).</span></div><div><b>2</b><span>Choisis <strong>Sur l'écran d'accueil</strong>, puis <strong>Ajouter</strong>.</span></div><div><b>3</b><span>Ouvre <strong>Mes comptes</strong> depuis ton écran d'accueil.</span></div></div>`
+        ? `<div class="big3"><div><b>1</b><span>Ouvre cette page dans <strong>Safari</strong>, puis touche le bouton <strong>Partager</strong> (le carré avec une flèche).</span></div><div><b>2</b><span>Choisis <strong>Sur l'écran d'accueil</strong>, puis <strong>Ajouter</strong>.</span></div><div><b>3</b><span>Ouvre <strong>Portefeuille</strong> depuis ton écran d'accueil.</span></div></div>`
         : PROMPT
           ? ""
-          : `<div class="big3"><div><b>1</b><span>Ouvre cette page dans <strong>Chrome</strong>, puis touche <strong>⋮</strong> en haut à droite.</span></div><div><b>2</b><span>Choisis <strong>Installer l'application</strong> ou <strong>Ajouter à l'écran d'accueil</strong>, puis <strong>Installer</strong>.</span></div><div><b>3</b><span>Ouvre <strong>Mes comptes</strong> depuis ton écran d'accueil.</span></div></div>`,
+          : `<div class="big3"><div><b>1</b><span>Ouvre cette page dans <strong>Chrome</strong>, puis touche <strong>⋮</strong> en haut à droite.</span></div><div><b>2</b><span>Choisis <strong>Installer l'application</strong> ou <strong>Ajouter à l'écran d'accueil</strong>, puis <strong>Installer</strong>.</span></div><div><b>3</b><span>Ouvre <strong>Portefeuille</strong> depuis ton écran d'accueil.</span></div></div>`,
       (PROMPT ? bt("Installer", "installer") : "") + bt("Continuer sans installer", "ob1", PROMPT ? "ghost" : "ghost"),
     );
   }
@@ -8867,7 +8880,7 @@ const A = {
       etape(
         0,
         "C'est installé",
-        "Ferme cette page et ouvre <b>Mes comptes</b> depuis ton écran d'accueil.",
+        "Ferme cette page et ouvre <b>Portefeuille</b> depuis ton écran d'accueil.",
         "",
         bt("Continuer ici", "ob1", "ghost"),
       );

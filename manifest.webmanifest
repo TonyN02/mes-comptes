@@ -1,6 +1,6 @@
 {
- "name": "Mes comptes",
- "short_name": "Mes comptes",
+ "name": "Portefeuille",
+ "short_name": "Portefeuille",
  "id": "./",
  "start_url": "./",
  "scope": "./",
@@ -9,7 +9,7 @@
  "theme_color": "#060d1f",
  "orientation": "portrait",
  "lang": "fr",
- "description": "Mon budget, sur mon t\u00e9l\u00e9phone uniquement",
+ "description": "Ton budget, sur ton t\u00e9l\u00e9phone uniquement",
  "icons": [
   {
    "src": "icon-192.png",

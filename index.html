@@ -1798,15 +1798,63 @@ html[data-th="n"] .tu.x:not(.pl) b {
 }
 .flx .ph {
   margin: 0 2px 18px;
-  font-size: 17px;
-  font-weight: 700;
+}
+.flx .ph p {
+  font-size: 18px;
+  font-weight: 600;
   line-height: 1.35;
   letter-spacing: -0.015em;
   text-wrap: pretty;
 }
+.flx .ph strong {
+  display: block;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.flx .ph b {
+  font-weight: 800;
+}
+.flx .ph small {
+  display: block;
+  margin-top: 6px;
+  color: var(--mut);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.flx .cmp {
+  margin: 10px 2px 4px;
+  color: var(--mut);
+  font-size: 12.5px;
+  font-weight: 600;
+}
 .flx .sch {
   display: block;
   width: 100%;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.flx .rb {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transition: transform 0.6s var(--eo) calc(var(--i) * 45ms);
+}
+.flx .bl,
+.flx .sch g > svg,
+.flx .sch g > text {
+  transition: opacity 0.3s ease-out calc(250ms + var(--i) * 45ms);
+}
+.flx .att .rb {
+  transform: scaleY(0);
+}
+.flx .att .bl,
+.flx .att g > svg,
+.flx .att g > text {
+  opacity: 0;
 }
 .flx .sch text {
   fill: var(--txt);
@@ -1819,7 +1867,6 @@ html[data-th="n"] .tu.x:not(.pl) b {
   font-weight: 800;
 }
 .flx .sch g {
-  cursor: pointer;
   transition: opacity 0.2s ease-out;
 }
 .flx .sch.sel g:not(.on) {
@@ -1924,6 +1971,13 @@ html[data-th="n"] .tu.x:not(.pl) b {
   flex: none;
   font-size: 15px;
   font-weight: 700;
+}
+.flx .fc small {
+  display: block;
+  margin-top: 6px;
+  color: var(--mut);
+  font-size: 13px;
+  font-weight: 600;
 }
 .flx .fc > i {
   display: block;
@@ -7118,8 +7172,7 @@ const actionsBu = {
   fluxG: (n) => {
     FXS = FXS === n ? "" : n;
     const el = $("flx");
-    el.querySelector(".sch").classList.toggle("sel", !!FXS);
-    el.querySelectorAll(".sch g[data-x]").forEach((x) => x.classList.toggle("on", x.dataset.x === FXS));
+    fluxVoir(FXS);
     el.querySelectorAll(".ft[aria-expanded]").forEach((x) => {
       const o = x.dataset.x === FXS;
       x.setAttribute("aria-expanded", o);
@@ -7145,7 +7198,33 @@ $("obi").addEventListener("keydown", (e) => {
 });
 
 /* ---------- « Où part ton argent » : les entrées se partagent entre les groupes ; la liste donne le détail ---------- */
-let FXS = ""; // groupe choisi : mis en avant dans le schéma, déplié dans la liste
+let FXS = "", // groupe choisi : mis en avant dans le schéma, déplié dans la liste
+  FXV = false, // le schéma s'est déjà déroulé une fois
+  FXP = {}; // la phrase de chaque groupe, et la place de chaque bloc
+// ce que chaque groupe et chaque catégorie coûtent d'habitude : moyenne des 3 mois d'avant.
+// Mois en cours : on s'arrête au même jour, sinon tout paraîtrait en baisse.
+function habitude() {
+  const MS = moisSel();
+  if (MS.length > 1) return null;
+  const av = [];
+  for (let k = 1; k <= 3; k++) av.push(M.addM(MS[0], -k));
+  const cours = SEL === donnees().CUR,
+    J = cours ? M.jours(M.bornes(MS[0], E.prof.debut)[0], auj()) : 99,
+    L = av.map((m) => [m, stats(m).ops]).filter((x) => x[1].length);
+  if (L.length < 2) return null;
+  const h = { n: L.length, cours, g: {}, c: {} };
+  L.forEach(([m, ops]) => {
+    const d = M.bornes(m, E.prof.debut)[0];
+    ops.forEach((o) => {
+      if (o.t !== "D" || M.jours(d, o.d) > J) return;
+      h.g[o.g] = (h.g[o.g] || 0) - o.m / L.length;
+      h.c[o.c] = (h.c[o.c] || 0) - o.m / L.length;
+    });
+  });
+  return h;
+}
+// écart qui mérite d'être dit : au moins 5 €, et au moins 5 %
+const ecartH = (v, h) => (Math.abs(v - (h || 0)) < Math.max(5, (h || 0) * 0.05) ? 0 : v - (h || 0));
 function fluxGroupes(S) {
   const par = {};
   S.ops.forEach((o) => {
@@ -7168,7 +7247,9 @@ function flux(S, W) {
   const p100 = (v) => Math.round((v / tot) * 100),
     pc = (v) => (p100(v) < 1 ? "&lt; 1" : p100(v)) + "\u00a0%",
     gros = G.find((x) => !x.fin && x.g !== CL) || G[0],
-    n1 = (v) => v.toFixed(1);
+    n1 = (v) => v.toFixed(1),
+    hab = habitude(),
+    diff = (d, fin = "") => (d ? `<span class="${d > 0 ? "ko" : "ok"}">${eur(Math.abs(d))} de ${d > 0 ? "plus" : "moins"}${fin}</span>` : "Comme d'habitude");
   // la phrase dit l'essentiel, sans avoir à lire le schéma
   const ph =
     ent <= 0
@@ -7176,13 +7257,32 @@ function flux(S, W) {
       : dep - ent > 0.5
         ? `Tu as dépensé ${eur(dep - ent)} de plus que tes entrées. <b>${esc(gros.g)}</b> prend la plus grosse part.`
         : `Sur 100\u00a0€ d'entrées, <b>${esc(gros.g)}</b> prend ${p100(gros.v)}\u00a0€${ent - dep > 0.5 ? ` et tu gardes ${p100(ent - dep)}\u00a0€` : ""}.`;
-  // largeurs : en proportion, avec un minimum pour que chaque groupe reste visible
-  const E1 = 5,
+  // deuxième ligne : le groupe qui a le plus bougé
+  const bouge = hab && G.filter((g) => !g.fin && g.g !== CL).map((g) => [g, ecartH(g.v, hab.g[g.g])]).sort((a, b) => b[1] - a[1])[0],
+    sous = !bouge ? "" : bouge[1] > 0 ? `<b>${esc(bouge[0].g)}</b> monte le plus : <span class="ko">+${eur(bouge[1])}</span>` : "Aucun groupe ne dépasse tes habitudes.";
+  FXP = { "": [ph, sous], x: [] };
+  G.forEach((g) => {
+    const d = hab && !g.fin && g.g !== CL ? ecartH(g.v, hab.g[g.g]) : null;
+    FXP["g" + g.g] = [
+      `<b>${esc(g.g)}</b><strong class="num">${eur(g.v)}</strong>`,
+      (ent > 0 && dep - ent <= 0.5 ? `${pc(g.v)} de tes entrées` : `${pc(g.v)} de tes dépenses`) + (d == null ? "" : d ? ", " + diff(d, " que d'habitude") : ", comme d'habitude"),
+    ];
+  });
+  // largeurs : en proportion, avec un minimum pour que l'icône de chaque groupe reste visible
+  const E1 = 4,
     libre = W - E1 * (G.length - 1),
-    MIN = 9,
-    pet = G.filter((g) => (g.v / tot) * libre < MIN),
-    reste = libre - pet.length * MIN,
-    vg = tot - somme(pet.map((g) => g.v));
+    MIN = Math.min(24, libre / G.length / 1.3);
+  let pet = [],
+    larg = () => 0;
+  for (let k = 0; k < G.length; k++) {
+    const vg = tot - somme(pet.map((g) => g.v)),
+      reste = libre - pet.length * MIN,
+      dp = pet;
+    larg = (g) => (dp.includes(g) ? MIN : (g.v / vg) * reste);
+    const n = G.filter((g) => larg(g) <= MIN);
+    if (n.length === pet.length) break;
+    pet = n;
+  }
   const Y1 = 36,
     Y2 = 112,
     HB = 40;
@@ -7192,11 +7292,13 @@ function flux(S, W) {
     df = "";
   G.forEach((g, i) => {
     const a = (g.v / tot) * W,
-      l = pet.includes(g) ? MIN : (g.v / vg) * reste,
+      l = larg(g),
+      ti = l < 32 ? 15 : 20,
       m = (Y1 + Y2) / 2,
       cx = xb + l / 2;
     df += `<linearGradient id="fx${i}" x1="0" x2="0" y1="0" y2="1"><stop stop-color="${g.c}" stop-opacity=".3"/><stop offset="1" stop-color="${g.c}" stop-opacity=".75"/></linearGradient>`;
-    s += `<g class="${g.g === FXS ? "on" : ""}" data-a="fluxG" data-x="${esc(g.g)}"><path class="rb" fill="url(#fx${i})" d="M${n1(xh)} ${Y1}C${n1(xh)} ${m} ${n1(xb)} ${m} ${n1(xb)} ${Y2}H${n1(xb + l)}C${n1(xb + l)} ${m} ${n1(xh + a)} ${m} ${n1(xh + a)} ${Y1}Z"/><rect x="${n1(xb)}" y="${Y2}" width="${n1(l)}" height="${HB}" rx="${Math.min(10, l / 2)}" fill="${g.c}"/>${l >= 26 ? `<svg x="${n1(cx - 10)}" y="${Y2 + HB / 2 - 10}" width="20" height="20" viewBox="0 0 24 24" class="ic">${g.ic.startsWith("<svg") ? g.ic.replace(/width="\d+" height="\d+"/, "") : ""}</svg>` : ""}${l >= 34 ? `<text x="${n1(cx)}" y="${Y2 + HB + 18}" text-anchor="middle">${pc(g.v)}</text>` : ""}</g>`;
+    s += `<g class="${g.g === FXS ? "on" : ""}" data-x="${esc(g.g)}" style="--i:${i}"><path class="rb" fill="url(#fx${i})" d="M${n1(xh)} ${Y1}C${n1(xh)} ${m} ${n1(xb)} ${m} ${n1(xb)} ${Y2}H${n1(xb + l)}C${n1(xb + l)} ${m} ${n1(xh + a)} ${m} ${n1(xh + a)} ${Y1}Z"/><rect class="bl" x="${n1(xb)}" y="${Y2}" width="${n1(l)}" height="${HB}" rx="${Math.min(10, l / 2)}" fill="${g.c}"/>${l >= 18 ? `<svg x="${n1(cx - ti / 2)}" y="${Y2 + HB / 2 - ti / 2}" width="${ti}" height="${ti}" viewBox="0 0 24 24" class="ic">${g.ic.startsWith("<svg") ? g.ic.replace(/width="\d+" height="\d+"/, "") : ""}</svg>` : ""}${l >= 34 ? `<text x="${n1(cx)}" y="${Y2 + HB + 18}" text-anchor="middle">${pc(g.v)}</text>` : ""}</g>`;
+    FXP.x.push([xb + l + E1 / 2, g.g]);
     xh += a;
     xb += l + E1;
   });
@@ -7207,19 +7309,88 @@ function flux(S, W) {
   const H = Y2 + HB + 26;
   const lignes = G.map((g) => {
     const ouv = g.g === FXS,
-      tete = `<span class="r" style="--c:${g.c}">${g.ic}</span><b>${esc(g.g)}</b><strong class="num" data-p>${eur(g.v)}<small>${pc(g.v)}</small></strong>`;
+      d = hab && !g.fin && g.g !== CL ? ecartH(g.v, hab.g[g.g]) : null,
+      sl = g.fin ? "Ce qui reste de tes entrées" : g.g === CL ? "Range ces achats" : d == null ? "" : diff(d),
+      tete = `<span class="r" style="--c:${g.c}">${g.ic}</span><b>${esc(g.g)}${sl ? `<small data-p>${sl}</small>` : ""}</b><strong class="num" data-p>${eur(g.v)}<small>${pc(g.v)}</small></strong>`;
     if (g.fin) return `<div class="fg"><div class="ft">${tete}<span class="fl"></span></div></div>`;
     if (g.g === CL) return `<div class="fg"><button class="ft" data-a="flux" data-x="${esc(CL)}">${tete}${chev()}</button></div>`;
     return `<div class="fg"><button class="ft" data-a="fluxG" data-x="${esc(g.g)}" aria-expanded="${ouv}">${tete}<span class="fl">${svg("down", 18)}</span></button><div class="fd ${ouv ? "ouv" : ""}" ${ouv ? "" : "inert"}><div>${g.L.map(
-      ([n, v]) =>
-        `<button class="fc" data-a="flux" data-x="${esc(n)}" style="--c:${g.c}"><span><b>${esc(n)}</b><strong class="num" data-p>${eur(v)}</strong></span><i><i style="width:${n1((v / g.v) * 100)}%"></i></i></button>`,
+      ([n, v]) => {
+        const e = hab ? ecartH(v, hab.c[n]) : 0;
+        return `<button class="fc" data-a="flux" data-x="${esc(n)}" style="--c:${g.c}"><span><b>${esc(n)}</b><strong class="num" data-p>${eur(v)}</strong></span><i><i style="width:${n1((v / g.v) * 100)}%"></i></i>${e ? `<small data-p>${diff(e)}</small>` : ""}</button>`;
+      },
     ).join("")}</div></div></div>`;
   }).join("");
-  return `<p class="ph" data-p>${ph}</p><svg class="sch ${G.some((g) => g.g === FXS) ? "sel" : ""}" viewBox="0 0 ${W} ${H}" height="${H}" aria-hidden="true"><defs>${df}</defs>${haut}${s}</svg><div class="fls">${lignes}</div>`;
+  return `<div class="ph" data-p><p></p><small></small></div><svg class="sch ${G.some((g) => g.g === FXS) ? "sel" : ""}" viewBox="0 0 ${W} ${H}" height="${H}" aria-hidden="true"><defs>${df}</defs>${haut}${s}</svg>${hab ? `<p class="cmp">Comparé à tes ${hab.n} derniers mois${hab.cours ? ", au même jour" : ""}</p>` : ""}<div class="fls">${lignes}</div>`;
+}
+// met un groupe en avant dans le schéma et le raconte dans la phrase
+function fluxVoir(n) {
+  const el = $("flx"),
+    [a, b] = FXP["g" + n] || FXP[""],
+    p = el.querySelector(".ph");
+  p.firstChild.innerHTML = a;
+  p.lastChild.innerHTML = b;
+  el.querySelector(".sch").classList.toggle("sel", !!FXP["g" + n]);
+  el.querySelectorAll(".sch g[data-x]").forEach((x) => x.classList.toggle("on", x.dataset.x === n));
 }
 function dessinerFlux() {
   const el = $("flx");
-  if (el) el.innerHTML = flux(stats(moisSel()), el.clientWidth - 32);
+  if (!el) return;
+  el.innerHTML = flux(stats(moisSel()), el.clientWidth - 32);
+  const s = el.querySelector(".sch"),
+    p = el.querySelector(".ph");
+  if (!s) return;
+  if (!FXP["g" + FXS]) FXS = "";
+  // hauteur de la plus longue phrase : on passe d'un groupe à l'autre sans que le reste bouge
+  let hp = 0;
+  ["", ...FXP.x.map((x) => x[1])].forEach((n) => {
+    fluxVoir(n);
+    hp = Math.max(hp, p.offsetHeight);
+  });
+  p.style.minHeight = hp + "px";
+  fluxVoir(FXS);
+  // premier passage : l'argent « coule » quand le schéma arrive à l'écran
+  if (!FXV && "IntersectionObserver" in window) {
+    s.classList.add("att");
+    const o = new IntersectionObserver(
+      (x) => {
+        if (!x[0].isIntersecting) return;
+        o.disconnect();
+        FXV = true;
+        s.classList.remove("att");
+      },
+      { threshold: 0.4 },
+    );
+    o.observe(s);
+  }
+  // le doigt glisse sur le schéma pour lire chaque groupe ; en le levant, le détail s'ouvre dans la liste
+  let doigt = null,
+    vu = "";
+  const lire = (e) => {
+    const r = s.getBoundingClientRect(),
+      x = ((e.clientX - r.left) / r.width) * s.viewBox.baseVal.width,
+      n = (FXP.x.find((b) => x < b[0]) || FXP.x[FXP.x.length - 1])[1];
+    if (n !== vu) fluxVoir((vu = n));
+  };
+  s.onpointerdown = (e) => {
+    if (doigt != null || e.button) return;
+    doigt = e.pointerId;
+    vu = "";
+    s.setPointerCapture(doigt);
+    lire(e);
+  };
+  s.onpointermove = (e) => e.pointerId === doigt && lire(e);
+  s.onpointerup = (e) => {
+    if (e.pointerId !== doigt) return;
+    doigt = null;
+    A.fluxG(vu);
+  };
+  // le téléphone a pris la main pour faire défiler la page
+  s.onpointercancel = (e) => {
+    if (e.pointerId !== doigt) return;
+    doigt = null;
+    fluxVoir(FXS);
+  };
 }
 
 /* ---------- comptes en cartes ---------- */

@@ -141,7 +141,7 @@ summary,
   -webkit-touch-callout: none;
 }
 /* réponse dès que le doigt se pose, pour les lignes et petits boutons sans effet propre */
-:is(.op, button.fr, .fx, .ca, .acc, .env, .sa, .mn, .cj, .lnk, .ins, .more, .chip, .pl, .pv, .tt button, .seg button, .seg2 button, .tabs button, .durs button, .bps button, .bj button, .banner button, .toast button, .amb button, summary):active:not(:disabled) {
+:is(.op, button.ft, .fc, .fx, .ca, .acc, .env, .sa, .mn, .cj, .lnk, .ins, .more, .chip, .pl, .pv, .tt button, .seg button, .seg2 button, .tabs button, .durs button, .bps button, .bj button, .banner button, .toast button, .amb button, summary):active:not(:disabled) {
   opacity: 0.55;
 }
 :focus-visible {
@@ -1794,99 +1794,150 @@ html[data-th="n"] .tu.x:not(.pl) b {
 .flx {
   border-radius: 28px;
   background: var(--card2);
-  padding: 18px 16px 18px 14px;
+  padding: 20px 16px 8px;
 }
-.flx .src {
-  margin: 0 0 14px;
-  font-size: 14px;
+.flx .ph {
+  margin: 0 2px 18px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+.flx .sch {
+  display: block;
+  width: 100%;
+}
+.flx .sch text {
+  fill: var(--txt);
+  font-size: 13px;
   font-weight: 700;
 }
-.flx .src i {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-right: 8px;
-  border-radius: 3px;
+.flx .sch .en {
+  fill: #17141f;
+  font-size: 14.5px;
+  font-weight: 800;
 }
-.flx .src span {
-  display: block;
+.flx .sch g {
+  cursor: pointer;
+  transition: opacity 0.2s ease-out;
 }
-.flx .src span + span {
-  margin-top: 4px;
+.flx .sch.sel g:not(.on) {
+  opacity: 0.25;
 }
-.flx .fz {
-  position: relative;
-}
-.flx svg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  pointer-events: none;
+.flx .sch svg {
+  color: #17141f;
 }
 .flx .rb {
-  opacity: 0.38;
+  stroke: var(--card2);
+  stroke-width: 1.5;
 }
-/* les textes sont de vraies lignes : un nom long passe à la ligne, il n'est jamais coupé */
-.flx .fl {
-  margin-left: 27%;
-}
-.flx .fr {
+.flx .ft {
   display: flex;
   align-items: center;
   gap: 12px;
   width: 100%;
-  min-height: 44px;
-  padding: 4px 0 4px 14px;
+  min-height: 64px;
+  padding: 8px 2px;
   color: var(--txt);
   text-align: left;
 }
-.flx .fr b {
+.flx .fg + .fg {
+  border-top: 1px solid var(--line, rgba(128, 140, 170, 0.18));
+}
+.flx .r {
+  width: 42px;
+  height: 42px;
+}
+.flx .r svg {
+  width: 20px;
+  height: 20px;
+}
+.flx .ft b,
+.flx .fc b {
   flex: 1;
   min-width: 0;
-  font-size: 14.5px;
-  font-weight: 600;
   line-height: 1.25;
   hyphens: auto;
+  hyphenate-limit-chars: 16 6 4;
   overflow-wrap: break-word;
 }
-.flx .fr span {
-  flex: none;
-  font-size: 14.5px;
+.flx .ft b {
+  font-size: 16px;
   font-weight: 700;
+}
+.flx .ft strong {
+  flex: none;
+  font-size: 16px;
+  font-weight: 800;
   line-height: 1.25;
   text-align: right;
 }
-.flx .fr small {
+.flx .ft small {
   display: block;
   color: var(--mut);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
 }
-.flx .gr {
-  min-height: 34px;
-}
-.flx button.gr {
-  min-height: 48px;
-}
-.flx .gr b {
-  font-size: 16px;
-  font-weight: 800;
-}
-.flx .gr span {
-  font-size: 15.5px;
-  font-weight: 800;
-}
-.flx .gr svg {
-  position: static;
+.flx .fl,
+.flx .ft > .chev {
   flex: none;
-  margin-left: -4px;
+  width: 18px;
+  height: 18px;
   color: var(--mut);
+  transition: transform 0.22s cubic-bezier(0.23, 1, 0.32, 1);
 }
-.flx .gr.ouv svg {
+.flx .ft[aria-expanded="true"] .fl {
   transform: rotate(180deg);
 }
-.flx .fg + .fg {
-  margin-top: 14px;
+/* le détail d'un groupe s'ouvre sous sa ligne */
+.flx .fd {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.22s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.flx .fd.ouv {
+  grid-template-rows: 1fr;
+}
+.flx .fd > div {
+  overflow: hidden;
+  padding-left: 54px;
+}
+.flx .fc {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 32px 10px 0;
+  color: var(--txt);
+  text-align: left;
+}
+.flx .fc > span {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.flx .fc b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.flx .fc strong {
+  flex: none;
+  font-size: 15px;
+  font-weight: 700;
+}
+.flx .fc > i {
+  display: block;
+  height: 5px;
+  margin-top: 7px;
+  border-radius: 3px;
+  background: var(--sof2);
+}
+.flx .fc > i i {
+  display: block;
+  height: 100%;
+  min-width: 5px;
+  border-radius: 3px;
+  background: var(--c);
 }
 
 /* ---------- comptes en cartes ---------- */
@@ -3304,8 +3355,8 @@ html.gr .op .n small {
   }
 }
 @media (max-width: 370px) {
-  .flx .fl {
-    margin-left: 19%;
+  .flx .fd > div {
+    padding-left: 12px;
   }
   .titre h1 {
     font-size: 29px;
@@ -4497,7 +4548,7 @@ if (typeof module !== "undefined") module.exports = Regles;
 })(typeof self !== "undefined" ? self : globalThis);
 </script>
 <script>"use strict";
-const VERSION = "12",
+const VERSION = "12.1",
   DATE_VERSION = "23/12/2026";
 const M = Moteur,
   CL = M.CLASSER;
@@ -5387,7 +5438,7 @@ function vueEvol() {
     <p class="hint">${PER ? "Touche un mois : la période se termine sur ce mois." : "Touche un mois pour le voir."}</p></section>`;
   h += `<div class="trio"><div><span>Entrées</span><b class="num ok" data-p>${eur(S.ent)}</b><small data-p>dont ${eur(S.sal)} régulières</small></div><div><span>Dépenses</span><b class="num" data-p>${eur(S.dep)}</b><small data-p>dont ${eur(S.fix)} de charges fixes</small></div><div><span>${S.sol >= 0 ? "Gardé" : "Dépensé en plus des entrées"}</span><b class="num ${S.sol >= 0 ? "ok" : "ko"}" data-p>${eur(Math.abs(S.sol))}</b><small>${S.ent > 0 ? (S.sol >= 0 ? Math.round((S.sol / S.ent) * 100) + " % des entrées" : "les dépenses dépassent les entrées") : "aucune entrée notée"}</small></div></div>`;
   h += bref(S, D.cats, D.dpas, etatFixes(MS), PER, NM, D.FIRST, D.CUR, D.FIN, D.t);
-  if (S.dep > 0.5) h += `<div class="tt"><h2>Où part ton argent</h2><button id="fxb" data-a="fluxT">Regrouper</button></div><div class="flx" id="flx"></div>`;
+  if (S.dep > 0.5) h += `<div class="tt"><h2>Où part ton argent</h2></div><div class="flx" id="flx"></div>`;
   h += `<div class="tt"><h2>Entrées et dépenses</h2></div><div class="clg"><span><i style="background:var(--green)"></i>Entrées</span><span><i style="background:var(--red)"></i>Dépenses</span><span><i style="background:var(--txt);border-radius:50%"></i>Solde</span></div><div class="ch" id="ch"></div><button class="more" data-a="bilan">${svg("bil", 18)}Bilan de ${MOIS[+moisBilan().slice(5) - 1]}</button>`;
   h += cartesComptes(D.t);
   vueEvol.st = st;
@@ -7063,15 +7114,18 @@ const actionsBu = {
       `<h3>Le ${+d.slice(8)} ${MOIS[+d.slice(5, 7) - 1]}</h3><p class="sub">${pl(L.length, "mouvement")}</p>${L.map((p) => `<button class="fx" data-a="${p.op ? "op" : "fixe"}" data-x="${p.op ? esc(p.op) : p.ix}">${rond(p.nom, p.c, (CATI[p.c] || {}).g)}<span class="n"><b>${esc(p.nom)}</b><small>${p.e === "ok" ? (p.m > 0 ? "reçu" : "payé") : p.e === "wait" ? "à venir" : "pas vu ce mois-ci"}</small></span><span class="a num ${p.m > 0 ? "ok" : ""}" data-p>${sg(p.m, 2)}</span></button>`).join("")}<button class="btn ghost full" data-a="fermer">Fermer</button>`,
     );
   },
-  fluxT: () => {
-    FXG = FXG ? null : new Set();
-    dessinerFlux();
-  },
+  // touche un groupe, dans le schéma ou dans la liste. On change les classes sans redessiner : l'ouverture reste fluide
   fluxG: (n) => {
-    FXG.has(n) ? FXG.delete(n) : FXG.add(n);
-    dessinerFlux();
-    const b = [...document.querySelectorAll("#flx .gr")].find((x) => x.dataset.x === n);
-    if (b) b.focus({ preventScroll: true });
+    FXS = FXS === n ? "" : n;
+    const el = $("flx");
+    el.querySelector(".sch").classList.toggle("sel", !!FXS);
+    el.querySelectorAll(".sch g[data-x]").forEach((x) => x.classList.toggle("on", x.dataset.x === FXS));
+    el.querySelectorAll(".ft[aria-expanded]").forEach((x) => {
+      const o = x.dataset.x === FXS;
+      x.setAttribute("aria-expanded", o);
+      x.nextElementSibling.classList.toggle("ouv", o);
+      x.nextElementSibling.inert = !o;
+    });
   },
   flux: (n) => {
     if (n === CL) return A.classer();
@@ -7090,9 +7144,9 @@ $("obi").addEventListener("keydown", (e) => {
   }
 });
 
-/* ---------- « Où part ton argent » : des entrées vers chaque catégorie, rangées par groupe ---------- */
-let FXG = null; // null : tout est détaillé ; sinon, les groupes ouverts
-function flux(S) {
+/* ---------- « Où part ton argent » : les entrées se partagent entre les groupes ; la liste donne le détail ---------- */
+let FXS = ""; // groupe choisi : mis en avant dans le schéma, déplié dans la liste
+function fluxGroupes(S) {
   const par = {};
   S.ops.forEach((o) => {
     if (o.t === "D") (par[o.g] = par[o.g] || {})[o.c] = (par[o.g][o.c] || 0) - o.m;
@@ -7100,67 +7154,72 @@ function flux(S) {
   const G = GROUPES.concat(CL)
     .map((g) => {
       const L = Object.entries(par[g] || {}).filter((x) => x[1] > 0.5).sort((a, b) => b[1] - a[1]);
-      return { g, c: GC[g], v: somme(L.map((x) => x[1])), L };
+      return { g, c: GC[g], v: somme(L.map((x) => x[1])), L, ic: L.length ? icCat(L[0][0]) : "" };
     })
     .filter((x) => x.v > 0)
     .sort((a, b) => b.v - a.v);
   const dep = somme(G.map((x) => x.v));
+  if (dep && S.ent - dep > 0.5) G.push({ g: "Gardé", c: "#5fd39e", v: S.ent - dep, L: [], ic: svg("pig"), fin: 1 });
+  return { G, dep, ent: S.ent, tot: Math.max(S.ent, dep) };
+}
+function flux(S, W) {
+  const { G, dep, ent, tot } = fluxGroupes(S);
   if (!dep) return "";
-  if (S.ent - dep > 0.5) G.push({ g: "Gardé", c: "var(--green)", v: S.ent - dep, L: [], fin: 1 });
-  const tot = Math.max(S.ent, dep),
-    pc = (v) => {
-      const p = Math.round((v / tot) * 100);
-      return (p < 1 ? "&lt; 1" : p) + " %";
-    },
-    // data-v : ce que la ligne pèse dans le schéma ; sans lui, c'est un simple titre
-    ligne = (n, v, c, o) =>
-      `<${o.a ? "button" : "div"} class="fr ${o.k || ""}" ${o.a ? `data-a="${o.a}" data-x="${esc(n)}"` : ""} ${o.e == null ? "" : `aria-expanded="${o.e}"`} ${o.b ? `data-v="${v}" data-c="${c}"` : ""}><b>${esc(n)}</b><span class="num" data-p>${eur(v)}${o.b ? `<small>${pc(v)}</small>` : ""}</span>${o.e == null ? "" : svg("down", 16)}</${o.a ? "button" : "div"}>`;
-  const h = G.map((g) => {
-    const seul = g.fin || (g.L.length === 1 && g.L[0][0] === g.g),
-      ouv = !FXG || FXG.has(g.g);
-    if (seul) return `<div class="fg">${ligne(g.g, g.v, g.c, { b: 1, k: "gr", a: g.fin ? "" : "flux" })}</div>`;
-    return `<div class="fg">${ligne(g.g, g.v, g.c, { b: !ouv, k: "gr" + (ouv ? " ouv" : ""), a: FXG ? "fluxG" : "", e: FXG ? ouv : null })}${ouv ? g.L.map(([n, v]) => ligne(n, v, g.c, { b: 1, a: "flux" })).join("") : ""}</div>`;
+  const p100 = (v) => Math.round((v / tot) * 100),
+    pc = (v) => (p100(v) < 1 ? "&lt; 1" : p100(v)) + "\u00a0%",
+    gros = G.find((x) => !x.fin && x.g !== CL) || G[0],
+    n1 = (v) => v.toFixed(1);
+  // la phrase dit l'essentiel, sans avoir à lire le schéma
+  const ph =
+    ent <= 0
+      ? `<b>${esc(gros.g)}</b> prend la plus grosse part\u00a0: ${pc(gros.v)} de tes dépenses.`
+      : dep - ent > 0.5
+        ? `Tu as dépensé ${eur(dep - ent)} de plus que tes entrées. <b>${esc(gros.g)}</b> prend la plus grosse part.`
+        : `Sur 100\u00a0€ d'entrées, <b>${esc(gros.g)}</b> prend ${p100(gros.v)}\u00a0€${ent - dep > 0.5 ? ` et tu gardes ${p100(ent - dep)}\u00a0€` : ""}.`;
+  // largeurs : en proportion, avec un minimum pour que chaque groupe reste visible
+  const E1 = 5,
+    libre = W - E1 * (G.length - 1),
+    MIN = 9,
+    pet = G.filter((g) => (g.v / tot) * libre < MIN),
+    reste = libre - pet.length * MIN,
+    vg = tot - somme(pet.map((g) => g.v));
+  const Y1 = 36,
+    Y2 = 112,
+    HB = 40;
+  let xh = 0,
+    xb = 0,
+    s = "",
+    df = "";
+  G.forEach((g, i) => {
+    const a = (g.v / tot) * W,
+      l = pet.includes(g) ? MIN : (g.v / vg) * reste,
+      m = (Y1 + Y2) / 2,
+      cx = xb + l / 2;
+    df += `<linearGradient id="fx${i}" x1="0" x2="0" y1="0" y2="1"><stop stop-color="${g.c}" stop-opacity=".3"/><stop offset="1" stop-color="${g.c}" stop-opacity=".75"/></linearGradient>`;
+    s += `<g class="${g.g === FXS ? "on" : ""}" data-a="fluxG" data-x="${esc(g.g)}"><path class="rb" fill="url(#fx${i})" d="M${n1(xh)} ${Y1}C${n1(xh)} ${m} ${n1(xb)} ${m} ${n1(xb)} ${Y2}H${n1(xb + l)}C${n1(xb + l)} ${m} ${n1(xh + a)} ${m} ${n1(xh + a)} ${Y1}Z"/><rect x="${n1(xb)}" y="${Y2}" width="${n1(l)}" height="${HB}" rx="${Math.min(10, l / 2)}" fill="${g.c}"/>${l >= 26 ? `<svg x="${n1(cx - 10)}" y="${Y2 + HB / 2 - 10}" width="20" height="20" viewBox="0 0 24 24" class="ic">${g.ic.startsWith("<svg") ? g.ic.replace(/width="\d+" height="\d+"/, "") : ""}</svg>` : ""}${l >= 34 ? `<text x="${n1(cx)}" y="${Y2 + HB + 18}" text-anchor="middle">${pc(g.v)}</text>` : ""}</g>`;
+    xh += a;
+    xb += l + E1;
+  });
+  const we = (Math.max(0, ent) / tot) * W,
+    plus = W - we > 1,
+    tx = ent > 0 ? "Entrées " + eur(ent) : "";
+  const haut = `${we > 0 ? `<rect width="${n1(plus ? we - 2 : we)}" height="${Y1 - 4}" rx="10" fill="#7fe0c4"/>` : ""}${plus ? `<rect x="${n1(we > 0 ? we + 2 : 0)}" width="${n1(W - (we > 0 ? we + 2 : 0))}" height="${Y1 - 4}" rx="10" fill="#ff9d7c"/>` : ""}${we > 140 ? `<text class="en" data-p x="12" y="21">${tx}</text>` : ent <= 0 ? `<text class="en" data-p x="12" y="21">Dépenses ${eur(dep)}</text>` : ""}${we > 0 && W - we > 78 ? `<text class="en" data-p x="${n1(we + 12)}" y="21">+${eur(dep - ent)}</text>` : ""}`;
+  const H = Y2 + HB + 26;
+  const lignes = G.map((g) => {
+    const ouv = g.g === FXS,
+      tete = `<span class="r" style="--c:${g.c}">${g.ic}</span><b>${esc(g.g)}</b><strong class="num" data-p>${eur(g.v)}<small>${pc(g.v)}</small></strong>`;
+    if (g.fin) return `<div class="fg"><div class="ft">${tete}<span class="fl"></span></div></div>`;
+    if (g.g === CL) return `<div class="fg"><button class="ft" data-a="flux" data-x="${esc(CL)}">${tete}${chev()}</button></div>`;
+    return `<div class="fg"><button class="ft" data-a="fluxG" data-x="${esc(g.g)}" aria-expanded="${ouv}">${tete}<span class="fl">${svg("down", 18)}</span></button><div class="fd ${ouv ? "ouv" : ""}" ${ouv ? "" : "inert"}><div>${g.L.map(
+      ([n, v]) =>
+        `<button class="fc" data-a="flux" data-x="${esc(n)}" style="--c:${g.c}"><span><b>${esc(n)}</b><strong class="num" data-p>${eur(v)}</strong></span><i><i style="width:${n1((v / g.v) * 100)}%"></i></i></button>`,
+    ).join("")}</div></div></div>`;
   }).join("");
-  return `<p class="src"><span data-p><i style="background:#7fe0c4"></i>${S.ent > 0 ? "Entrées " + eur(S.ent) : "Aucune entrée notée"}</span>${dep - S.ent > 0.5 && S.ent > 0 ? `<span data-p><i style="background:var(--red)"></i>Dépensé en plus ${eur(dep - S.ent)}</span>` : ""}</p><div class="fz" data-tot="${tot}" data-ent="${S.ent}"><svg aria-hidden="true"></svg><div class="fl">${h}</div></div>`;
+  return `<p class="ph" data-p>${ph}</p><svg class="sch ${G.some((g) => g.g === FXS) ? "sel" : ""}" viewBox="0 0 ${W} ${H}" height="${H}" aria-hidden="true"><defs>${df}</defs>${haut}${s}</svg><div class="fls">${lignes}</div>`;
 }
 function dessinerFlux() {
   const el = $("flx");
-  if (!el) return;
-  el.innerHTML = flux(stats(moisSel()));
-  const z = el.querySelector(".fz");
-  if (!z) return;
-  // les rubans suivent la vraie hauteur des lignes, quelle que soit la taille du texte
-  const tot = +z.dataset.tot,
-    ent = +z.dataset.ent,
-    L = [...z.querySelectorAll("[data-v]")],
-    k = Math.min(300, Math.max(150, z.offsetHeight * 0.6)) / tot;
-  L.forEach((r) => (r.style.minHeight = Math.max(r.offsetHeight, r.dataset.v * k + 6) + "px"));
-  const H = z.offsetHeight,
-    X = z.querySelector(".fl").offsetLeft,
-    b0 = z.getBoundingClientRect(),
-    zo = b0.height / H || 1, // l'option « grand texte » agrandit la page : on revient aux mesures du dessin
-    n1 = (v) => v.toFixed(1);
-  let y = (H - tot * k) / 2,
-    s = "";
-  const d = y;
-  L.forEach((r) => {
-    const q = r.getBoundingClientRect(),
-      h = r.dataset.v * k,
-      hb = Math.max(3, h),
-      yb = (q.top - b0.top + q.height / 2) / zo - hb / 2,
-      m = (10 + X - 8) / 2;
-    s += `<path class="rb" fill="${r.dataset.c}" d="M10 ${n1(y)}C${m} ${n1(y)} ${m} ${n1(yb)} ${X - 8} ${n1(yb)}V${n1(yb + hb)}C${m} ${n1(yb + hb)} ${m} ${n1(y + h)} 10 ${n1(y + h)}Z"/><rect x="${X - 8}" y="${n1(yb)}" width="9" height="${n1(hb)}" rx="${Math.min(3, hb / 2)}" fill="${r.dataset.c}"/>`;
-    y += h;
-  });
-  const he = ent * k,
-    hs = tot * k;
-  if (he > 0) s += `<rect x="0" y="${n1(d)}" width="10" height="${n1(he)}" rx="3" fill="#7fe0c4"/>`;
-  if (hs - he > 1) s += `<rect x="0" y="${n1(d + he + (he > 0 ? 1 : 0))}" width="10" height="${n1(hs - he - 1)}" rx="3" fill="var(--red)"/>`;
-  const v = z.querySelector("svg");
-  v.setAttribute("width", X + 1);
-  v.setAttribute("height", H);
-  v.innerHTML = s;
-  if ($("fxb")) $("fxb").textContent = FXG ? "Tout voir" : "Regrouper";
+  if (el) el.innerHTML = flux(stats(moisSel()), el.clientWidth - 32);
 }
 
 /* ---------- comptes en cartes ---------- */

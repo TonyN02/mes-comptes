@@ -7132,6 +7132,9 @@ function demo() {
     ["Netflix", 14.99, 18, "Abonnements"],
     ["Spotify", 12, 11, "Abonnements"],
     ["Basic-Fit", 24.99, 28, "Sport"],
+    ["Box internet", 29.99, 26, "Internet / téléphone"],
+    ["Canal+", 22.99, 27, "Abonnements"],
+    ["iCloud", 2.99, 29, "Abonnements"],
   ];
   const V = [
     ["Supermarché", 25, 70, "Courses", 6],
@@ -7150,8 +7153,13 @@ function demo() {
         const d = dj(j);
         if (d <= t) L.push({ i: M.uid(), d, m: M.r2(v), l, c, a: "Compte courant", ty, man: 0 });
       };
-    add("Salaire", 1780 + Math.round(r() * 60), 1, "Salaire", "vir");
+    add("Salaire", 2080 + Math.round(r() * 60), 1, "Salaire", "vir");
     if (r() > 0.5) add("Vente en ligne", 15 + r() * 40, 14, "Remboursements & ventes", "vir");
+    if (!k) {
+      // deux achats que l'appli ne connaît pas, pour montrer le classement
+      add("Atelier Lila", -24.9, Math.max(1, +t.slice(8) - 2), CL, "carte");
+      add("Maison Oriel", -38.5, Math.max(1, +t.slice(8) - 4), CL, "carte");
+    }
     F0.forEach((f) => add(f[0], -f[1], f[2], f[3], "prlv"));
     V.forEach((v) => {
       for (let i = 0; i < v[4]; i++) add(v[0], -(v[1] + r() * (v[2] - v[1])), 1 + Math.floor(r() * 27), v[3], "carte");
@@ -7165,7 +7173,7 @@ function demo() {
     Restaurants: 50,
     Carburant: 95,
     "Médecin / pharmacie": 20,
-    Vêtements: 40,
+    Vêtements: 15,
     "Sorties & loisirs": 25,
     Animaux: 30,
   };
@@ -7175,6 +7183,7 @@ function demo() {
   E.soldes = [
     { a: "Compte courant", d: t, m: 1184.6, x: 0 },
     { a: "Livret A", d: t, m: 2350, x: 1 },
+    { a: "Compte joint", d: t, m: 412.35, x: 1 },
   ];
   E.env = [
     { i: "d1", n: "Taxe foncière", cible: 780, ech: M.addM(mc, 10), an: 1, c: "Impôts", mis: 130, fait: "", cre: mc },

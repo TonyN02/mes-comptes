@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-th="n" data-am="p">
+<html lang="fr" data-th="n" data-am="0">
 <head>
 <meta charset="utf-8">
 <title>Portefeuille</title>
@@ -30,8 +30,8 @@
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <style>/* Portefeuille, version 6 : simple, coloré, une seule chose en avant par écran.
-   Couleurs : variables tout en haut (thème clair), puis le thème sombre, puis l'ambiance « Portefeuille ».
-   L'ambiance (--h, --h2, --hc) est posée par habiller() dans 5-reglages.js. */
+   Couleurs : variables tout en haut, une palette par ambiance, en clair et en sombre.
+   La palette est choisie par habiller() dans 5-reglages.js. */
 @font-face {
   font-family: "Figtree";
   src: url("figtree.woff2") format("woff2");
@@ -46,83 +46,692 @@
 }
 :root {
   --titre: "Rozha One", "Figtree", serif;
-  color-scheme: light;
-  --bg: #fff;
-  --card: #fff;
-  --card2: #f3f3ef;
-  --sof2: #e2e2dc;
-  --line: #ecece8;
-  --txt: #17141f;
-  --mut: #625f6b;
-  --n: 23, 20, 31;
-  --ok: #15794f;
-  --ko: #c0331a;
-  --warn: #8a5a12;
-  --green: #1e9e6a;
-  --red: #d8452e;
-  --blue: var(--h);
-  --h: #2139c4;
-  --h2: #3d58ea;
-  --hc: #cfd9ff;
-  --hb: var(--h);
-  --area: rgba(255, 255, 255, 0.2);
-  --ink: var(--h);
-  --sh: 0 4px 18px rgba(20, 16, 30, 0.1);
   --eo: cubic-bezier(0.16, 1, 0.3, 1);
   --ei: cubic-bezier(0.65, 0, 0.35, 1);
 }
-html[data-th="n"] {
-  color-scheme: dark;
-  --bg: #060d1f;
-  --card: #0e1833;
-  --card2: #111d3a;
-  --sof2: #25345c;
-  --line: #1a2748;
-  --txt: #f4f7ff;
-  --mut: #a3b2d1;
-  --n: 244, 247, 255;
-  --ok: #6fe0ae;
-  --ko: #ff8f75;
-  --warn: #f2c46b;
-  --green: #5fd39e;
-  --red: #ff8f75;
-  --hb: #1d4a3a;
-  --area: var(--h);
-  --sh: 0 8px 30px rgba(0, 0, 0, 0.45);
-}
-/* ambiance « Portefeuille » : crème, sapin, cuir et laiton */
-html[data-am="p"] {
-  --area: var(--h);
+/* palettes : une par ambiance, en clair puis en sombre. Chaque texte a un contraste d'au moins 4,5. */
+/* Portefeuille, clair */
+html[data-am="0"][data-th="c"] {
+  color-scheme: light;
   --bg: #fbf5e8;
   --card: #fffdf7;
   --card2: #f3e9d4;
   --sof2: #e2d2b2;
   --line: #eadfc8;
-  --txt: #35150a;
-  --mut: #6f5546;
-  --n: 53, 21, 10;
-  --ok: #1a6a4a;
-  --ko: #b3301a;
-  --green: #2f8560;
-  --red: #c8472c;
-  --sh: 0 4px 18px rgba(53, 21, 10, 0.12);
+  --txt: #31150b;
+  --mut: #72564d;
+  --n: 49, 21, 11;
+  --ok: #006d3c;
+  --ko: #ad3020;
+  --warn: #805800;
+  --green: #338e5a;
+  --red: #cd472e;
+  --h: #9f4312;
+  --h2: #9f4312;
+  --hc: #f3e2c4;
+  --hb: #1d4a3a;
+  --area: #9f4312;
+  --encre: #270e06;
+  --g0: #74b9ac;
+  --g1: #d791af;
+  --g2: #e0965c;
+  --g3: #a8be68;
+  --g4: #c5a379;
+  --g5: #b59ecf;
+  --g6: #82b1c8;
+  --g7: #ceb058;
+  --g8: #85acde;
+  --g9: #dcaa44;
+  --g10: #7fbb7e;
+  --g11: #e0908e;
+  --g12: #bd9bc6;
+  --g13: #ea8f5e;
+  --grev: #62b899;
+  --gneu: #b0aa9e;
+  --gok: #62bb80;
+  --kop: #7a0000;
+  --koh: #ffbab0;
+  --chko: #fecec5;
+  --ban: #fce1a9;
+  --b0a: #303a64;
+  --b0b: #5267af;
+  --b1a: #0f492b;
+  --b1b: #017e50;
+  --b2a: #652335;
+  --b2b: #aa4362;
+  --b3a: #47315f;
+  --b3b: #7958a7;
+  --b4a: #662703;
+  --b4b: #ac4a13;
+  --b5a: #2b261b;
+  --b5b: #5e5748;
+  --sh: 0 4px 18px rgba(49, 21, 11, 0.11);
 }
-html[data-am="p"][data-th="n"] {
+/* Portefeuille, sombre */
+html[data-am="0"][data-th="n"] {
+  color-scheme: dark;
   --bg: #0a1a14;
   --card: #11291f;
   --card2: #173428;
   --sof2: #2f5444;
   --line: #1f4032;
   --txt: #fbf1de;
-  --mut: #b4c4b3;
+  --mut: #a3bbaf;
   --n: 251, 241, 222;
-  --ok: #86dcae;
-  --ko: #ff9f84;
-  --warn: #f0c56c;
-  --act: #e8c06a;
-  --green: #6fcf9f;
-  --red: #ff9072;
-  --area: var(--h);
+  --ok: #82dba2;
+  --ko: #ff9c8b;
+  --warn: #f1be6a;
+  --green: #72cb93;
+  --red: #f9856e;
+  --h: #a6491b;
+  --h2: #e4b65c;
+  --hc: #f3e2c4;
+  --hb: #1d4a3a;
+  --area: #a6491b;
+  --encre: #270e06;
+  --g0: #95cbbe;
+  --g1: #e5aac1;
+  --g2: #edae7e;
+  --g3: #bfd18a;
+  --g4: #d6b895;
+  --g5: #c8b4dc;
+  --g6: #9fc4d6;
+  --g7: #dec57e;
+  --g8: #a1c0e9;
+  --g9: #ebc071;
+  --g10: #9dcd99;
+  --g11: #eea9a5;
+  --g12: #cfb2d5;
+  --g13: #f6a97f;
+  --grev: #8bcfb2;
+  --gneu: #b4c2bb;
+  --gok: #78d195;
+  --kop: #861309;
+  --koh: #ffbab0;
+  --chko: #fecec5;
+  --ban: #efd49c;
+  --b0a: #262f58;
+  --b0b: #42559c;
+  --b1a: #003e21;
+  --b1b: #006d44;
+  --b2a: #59172b;
+  --b2b: #963051;
+  --b3a: #3d2654;
+  --b3b: #684794;
+  --b4a: #5a1c00;
+  --b4b: #963a00;
+  --b5a: #1d2a24;
+  --b5b: #4b5d55;
+  --sh: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+/* Émeraude, clair */
+html[data-am="1"][data-th="c"] {
+  color-scheme: light;
+  --bg: #f1faf5;
+  --card: #fafefc;
+  --card2: #e0f1e9;
+  --sof2: #bbdbcc;
+  --line: #d3e8de;
+  --txt: #002518;
+  --mut: #486558;
+  --n: 0, 37, 24;
+  --ok: #006d43;
+  --ko: #a93724;
+  --warn: #7b5a01;
+  --green: #19905d;
+  --red: #c84d32;
+  --h: #006c4d;
+  --h2: #006c4d;
+  --hc: #bdead5;
+  --hb: #075c47;
+  --area: #4a8d77;
+  --encre: #001c11;
+  --g0: #64bbb2;
+  --g1: #cf95b5;
+  --g2: #d89a64;
+  --g3: #9cc170;
+  --g4: #bca680;
+  --g5: #aba1d5;
+  --g6: #74b3ce;
+  --g7: #c4b461;
+  --g8: #78aee4;
+  --g9: #d3ae4f;
+  --g10: #70be85;
+  --g11: #d89595;
+  --g12: #b49ecc;
+  --g13: #e29366;
+  --grev: #4dbb9f;
+  --gneu: #a1afa8;
+  --gok: #54bc85;
+  --kop: #7a0000;
+  --koh: #ffbdb3;
+  --chko: #fbcfc5;
+  --ban: #f2e5b1;
+  --b0a: #1b3e68;
+  --b0b: #3b6bb3;
+  --b1a: #004a33;
+  --b1b: #037d5a;
+  --b2a: #5b2c39;
+  --b2b: #a04d67;
+  --b3a: #3a3663;
+  --b3b: #6b5eab;
+  --b4a: #5c300d;
+  --b4b: #a1541e;
+  --b5a: #1d2a24;
+  --b5b: #4b5d55;
+  --sh: 0 4px 18px rgba(0, 37, 24, 0.11);
+}
+/* Émeraude, sombre */
+html[data-am="1"][data-th="n"] {
+  color-scheme: dark;
+  --bg: #051916;
+  --card: #0b2824;
+  --card2: #11352f;
+  --sof2: #26574f;
+  --line: #1a443e;
+  --txt: #ebf6f4;
+  --mut: #9fbbb6;
+  --n: 235, 246, 244;
+  --ok: #74dda5;
+  --ko: #ff9c88;
+  --warn: #eac16e;
+  --green: #63cd95;
+  --red: #f38970;
+  --h: #047252;
+  --h2: #5ed8a9;
+  --hc: #bdead5;
+  --hb: #064a40;
+  --area: #047252;
+  --encre: #001c11;
+  --g0: #86cdc5;
+  --g1: #ddaec7;
+  --g2: #e5b286;
+  --g3: #b3d491;
+  --g4: #ccbc9c;
+  --g5: #beb7e2;
+  --g6: #92c7dc;
+  --g7: #d5c986;
+  --g8: #94c3ef;
+  --g9: #e1c47a;
+  --g10: #8fd0a0;
+  --g11: #e5adac;
+  --g12: #c6b5db;
+  --g13: #eead87;
+  --grev: #7bd1b9;
+  --gneu: #b2c2be;
+  --gok: #6cd39a;
+  --kop: #861309;
+  --koh: #ffbab0;
+  --chko: #fbcfc5;
+  --ban: #e5d8a4;
+  --b0a: #10335c;
+  --b0b: #2959a0;
+  --b1a: #003e2a;
+  --b1b: #006c4c;
+  --b2a: #4f222f;
+  --b2b: #8c3b56;
+  --b3a: #302c57;
+  --b3b: #5a4d98;
+  --b4a: #502601;
+  --b4b: #8e4203;
+  --b5a: #1b2a27;
+  --b5b: #495d59;
+  --sh: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+/* Cobalt, clair */
+html[data-am="2"][data-th="c"] {
+  color-scheme: light;
+  --bg: #f5f7fe;
+  --card: #fcfdfd;
+  --card2: #e5ecfe;
+  --sof2: #c4d2f5;
+  --line: #d9e2f8;
+  --txt: #141d36;
+  --mut: #545d75;
+  --n: 20, 29, 54;
+  --ok: #026c47;
+  --ko: #aa342d;
+  --warn: #7f5800;
+  --green: #208f63;
+  --red: #c94b3b;
+  --h: #2e4ad1;
+  --h2: #2e4ad1;
+  --hc: #d1defe;
+  --hb: #2139c4;
+  --area: #4c74f9;
+  --encre: #0d152a;
+  --g0: #69b9bb;
+  --g1: #d192be;
+  --g2: #da9871;
+  --g3: #9fbf7d;
+  --g4: #bea48b;
+  --g5: #ae9dde;
+  --g6: #79b1d7;
+  --g7: #c6b16f;
+  --g8: #7dabed;
+  --g9: #d5ac5f;
+  --g10: #74bc90;
+  --g11: #db929f;
+  --g12: #b79bd5;
+  --g13: #e49173;
+  --grev: #54b8a9;
+  --gneu: #a6abb7;
+  --gok: #58bb8c;
+  --kop: #7a0000;
+  --koh: #ffbab0;
+  --chko: #fdcecb;
+  --ban: #f5e3bc;
+  --b0a: #233971;
+  --b0b: #4366bd;
+  --b1a: #00483b;
+  --b1b: #047c63;
+  --b2a: #5d2843;
+  --b2b: #a24872;
+  --b3a: #3e316c;
+  --b3b: #6f59b5;
+  --b4a: #5e2d1f;
+  --b4b: #a35133;
+  --b5a: #222630;
+  --b5b: #525866;
+  --sh: 0 4px 18px rgba(20, 29, 54, 0.11);
+}
+/* Cobalt, sombre */
+html[data-am="2"][data-th="n"] {
+  color-scheme: dark;
+  --bg: #101325;
+  --card: #1c2139;
+  --card2: #262b49;
+  --sof2: #424a73;
+  --line: #32395c;
+  --txt: #f1f3fd;
+  --mut: #acb3cf;
+  --n: 241, 243, 253;
+  --ok: #77dcab;
+  --ko: #ff9c90;
+  --warn: #ecc076;
+  --green: #67cc9c;
+  --red: #f48777;
+  --h: #3250d8;
+  --h2: #99b5ff;
+  --hc: #d1defe;
+  --hb: #1c2a78;
+  --area: #3250d8;
+  --encre: #0d152a;
+  --g0: #8bcbce;
+  --g1: #dfabd1;
+  --g2: #e7b092;
+  --g3: #b6d29d;
+  --g4: #cfb9a6;
+  --g5: #c1b4ec;
+  --g6: #96c4e6;
+  --g7: #d7c792;
+  --g8: #99c0f8;
+  --g9: #e4c287;
+  --g10: #93cdab;
+  --g11: #e8abb6;
+  --g12: #c9b2e4;
+  --g13: #f0ab93;
+  --grev: #81cfc3;
+  --gneu: #babdca;
+  --gok: #70d2a2;
+  --kop: #861309;
+  --koh: #ffbab0;
+  --chko: #fdcecb;
+  --ban: #e8d6b0;
+  --b0a: #1a2e65;
+  --b0b: #3354aa;
+  --b1a: #003d31;
+  --b1b: #006b55;
+  --b2a: #511d39;
+  --b2b: #8e3661;
+  --b3a: #342660;
+  --b3b: #5f47a2;
+  --b4a: #522315;
+  --b4b: #903f22;
+  --b5a: #232630;
+  --b5b: #545766;
+  --sh: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+/* Framboise, clair */
+html[data-am="3"][data-th="c"] {
+  color-scheme: light;
+  --bg: #fdf5f6;
+  --card: #fdfcfd;
+  --card2: #fbe6ea;
+  --sof2: #ecc8cf;
+  --line: #f2dbdf;
+  --txt: #31131b;
+  --mut: #72545a;
+  --n: 49, 19, 27;
+  --ok: #006d3f;
+  --ko: #ad2f25;
+  --warn: #815700;
+  --green: #338e5e;
+  --red: #cd4633;
+  --h: #a92057;
+  --h2: #a92057;
+  --hc: #fed0de;
+  --hb: #a3184f;
+  --area: #db5980;
+  --encre: #260c14;
+  --g0: #79b6b4;
+  --g1: #d98eb7;
+  --g2: #e29367;
+  --g3: #abbc73;
+  --g4: #c7a082;
+  --g5: #b89bd7;
+  --g6: #87aed0;
+  --g7: #d0ae64;
+  --g8: #8aa9e6;
+  --g9: #dea852;
+  --g10: #83b987;
+  --g11: #e38d96;
+  --g12: #c098ce;
+  --g13: #ec8c68;
+  --grev: #67b6a1;
+  --gneu: #b6a6a9;
+  --gok: #65b986;
+  --kop: #7a0000;
+  --koh: #fec6be;
+  --chko: #fecdc8;
+  --ban: #ffdfb3;
+  --b0a: #313869;
+  --b0b: #5365b4;
+  --b1a: #104831;
+  --b1b: #027e56;
+  --b2a: #65223a;
+  --b2b: #aa4168;
+  --b3a: #482f64;
+  --b3b: #7a56ac;
+  --b4a: #662711;
+  --b4b: #ac4a22;
+  --b5a: #2f2225;
+  --b5b: #655256;
+  --sh: 0 4px 18px rgba(49, 19, 27, 0.11);
+}
+/* Framboise, sombre */
+html[data-am="3"][data-th="n"] {
+  color-scheme: dark;
+  --bg: #1f0f17;
+  --card: #301b25;
+  --card2: #3f2431;
+  --sof2: #654051;
+  --line: #50313f;
+  --txt: #fbf0f5;
+  --mut: #c6acb7;
+  --n: 251, 240, 245;
+  --ok: #82dba6;
+  --ko: #ff9c8e;
+  --warn: #f1bd6f;
+  --green: #72ca96;
+  --red: #f98471;
+  --h: #b0285c;
+  --h2: #fd96ba;
+  --hc: #fed0de;
+  --hb: #64133a;
+  --area: #b0285c;
+  --encre: #260c14;
+  --g0: #99c8c6;
+  --g1: #e8a7c9;
+  --g2: #f0ac88;
+  --g3: #c2cf94;
+  --g4: #d8b69e;
+  --g5: #cbb1e4;
+  --g6: #a3c2de;
+  --g7: #e1c389;
+  --g8: #a5bef1;
+  --g9: #edbe7c;
+  --g10: #a1cba2;
+  --g11: #f0a7ae;
+  --g12: #d3afdd;
+  --g13: #f9a689;
+  --grev: #90ccbb;
+  --gneu: #c7b9bf;
+  --gok: #7cd09c;
+  --kop: #861309;
+  --koh: #ffbab0;
+  --chko: #fecdc8;
+  --ban: #f2d2a6;
+  --b0a: #272d5d;
+  --b0b: #4353a1;
+  --b1a: #003e27;
+  --b1b: #026c4a;
+  --b2a: #591630;
+  --b2b: #962f57;
+  --b3a: #3d2458;
+  --b3b: #684599;
+  --b4a: #591c04;
+  --b4b: #98370a;
+  --b5a: #2e2328;
+  --b5b: #63535a;
+  --sh: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+/* Terracotta, clair */
+html[data-am="4"][data-th="c"] {
+  color-scheme: light;
+  --bg: #fef5f1;
+  --card: #fffcfa;
+  --card2: #f9e9e0;
+  --sof2: #e8ccbd;
+  --line: #f0ded4;
+  --txt: #301606;
+  --mut: #71574a;
+  --n: 48, 22, 6;
+  --ok: #006d3c;
+  --ko: #ad3020;
+  --warn: #805800;
+  --green: #338e5a;
+  --red: #cd472f;
+  --h: #a54417;
+  --h2: #a54417;
+  --hc: #fdd4be;
+  --hb: #9c3a12;
+  --area: #d2704e;
+  --encre: #260e05;
+  --g0: #79b7ad;
+  --g1: #d98fb0;
+  --g2: #e2945e;
+  --g3: #abbd6a;
+  --g4: #c7a17b;
+  --g5: #b79cd1;
+  --g6: #86b0ca;
+  --g7: #d0ae5a;
+  --g8: #89abe0;
+  --g9: #dea847;
+  --g10: #83ba80;
+  --g11: #e38f90;
+  --g12: #c099c8;
+  --g13: #ec8d60;
+  --grev: #67b79b;
+  --gneu: #b5a8a1;
+  --gok: #65ba81;
+  --kop: #7a0000;
+  --koh: #fed1cb;
+  --chko: #fecec5;
+  --ban: #ffe0ab;
+  --b0a: #303a64;
+  --b0b: #5266af;
+  --b1a: #10492b;
+  --b1b: #027e50;
+  --b2a: #652335;
+  --b2b: #aa4362;
+  --b3a: #47315f;
+  --b3b: #7958a7;
+  --b4a: #662704;
+  --b4b: #ac4a13;
+  --b5a: #2f241e;
+  --b5b: #64544c;
+  --sh: 0 4px 18px rgba(48, 22, 6, 0.11);
+}
+/* Terracotta, sombre */
+html[data-am="4"][data-th="n"] {
+  color-scheme: dark;
+  --bg: #1f110c;
+  --card: #311d16;
+  --card2: #3f271e;
+  --sof2: #664337;
+  --line: #513329;
+  --txt: #fcf1ed;
+  --mut: #c6aea6;
+  --n: 252, 241, 237;
+  --ok: #82dba2;
+  --ko: #ff9c8b;
+  --warn: #f1be6b;
+  --green: #72cb93;
+  --red: #f9856e;
+  --h: #ac4a1e;
+  --h2: #fca676;
+  --hc: #fdd4be;
+  --hb: #6b2a12;
+  --area: #ac4a1e;
+  --encre: #260e05;
+  --g0: #99c9c0;
+  --g1: #e8a8c3;
+  --g2: #f0ad80;
+  --g3: #c2d08c;
+  --g4: #d8b797;
+  --g5: #cbb3de;
+  --g6: #a2c3d8;
+  --g7: #e1c480;
+  --g8: #a4bfeb;
+  --g9: #edbf73;
+  --g10: #a0cc9b;
+  --g11: #f0a8a7;
+  --g12: #d2b0d6;
+  --g13: #f9a781;
+  --grev: #8fcdb4;
+  --gneu: #c9bab5;
+  --gok: #7bd197;
+  --kop: #861309;
+  --koh: #ffbab0;
+  --chko: #fecec5;
+  --ban: #f2d39e;
+  --b0a: #272f59;
+  --b0b: #42559c;
+  --b1a: #003e21;
+  --b1b: #006d44;
+  --b2a: #59172b;
+  --b2b: #963052;
+  --b3a: #3d2654;
+  --b3b: #684794;
+  --b4a: #5a1c00;
+  --b4b: #963a00;
+  --b5a: #2f231f;
+  --b5b: #65544e;
+  --sh: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+/* Minuit, clair */
+html[data-am="5"][data-th="c"] {
+  color-scheme: light;
+  --bg: #f3f8fe;
+  --card: #fcfdfd;
+  --card2: #e2eefe;
+  --sof2: #bfd5f1;
+  --line: #d6e3f5;
+  --txt: #0c1f35;
+  --mut: #4f5f74;
+  --n: 12, 31, 53;
+  --ok: #006c47;
+  --ko: #a9352d;
+  --warn: #7e5900;
+  --green: #1f9063;
+  --red: #c84b3b;
+  --h: #1958e7;
+  --h2: #1958e7;
+  --hc: #cae0ff;
+  --hb: #122a63;
+  --area: #1958e7;
+  --encre: #0b152a;
+  --g0: #67b9bb;
+  --g1: #d092be;
+  --g2: #d99871;
+  --g3: #9ec07d;
+  --g4: #bda48b;
+  --g5: #ad9ede;
+  --g6: #77b1d7;
+  --g7: #c5b26f;
+  --g8: #7baced;
+  --g9: #d4ac5f;
+  --g10: #73bc90;
+  --g11: #da929f;
+  --g12: #b69bd5;
+  --g13: #e39272;
+  --grev: #51b9a9;
+  --gneu: #a3acb6;
+  --gok: #57bb8c;
+  --kop: #7a0000;
+  --koh: #ffbab0;
+  --chko: #fccecb;
+  --ban: #f4e3bc;
+  --b0a: #223a71;
+  --b0b: #4267bd;
+  --b1a: #00493b;
+  --b1b: #037e65;
+  --b2a: #5d2843;
+  --b2b: #a14972;
+  --b3a: #3e316c;
+  --b3b: #6f59b5;
+  --b4a: #5d2e1f;
+  --b4b: #a35133;
+  --b5a: #202730;
+  --b5b: #4f5966;
+  --sh: 0 4px 18px rgba(12, 31, 53, 0.11);
+}
+/* Minuit, sombre */
+html[data-am="5"][data-th="n"] {
+  color-scheme: dark;
+  --bg: #060d1f;
+  --card: #0e1833;
+  --card2: #111d3a;
+  --sof2: #25345c;
+  --line: #1a2748;
+  --txt: #eff4fd;
+  --mut: #a8b5cc;
+  --n: 239, 244, 253;
+  --ok: #77dcab;
+  --ko: #fe9c90;
+  --warn: #ebc076;
+  --green: #66cc9c;
+  --red: #f48877;
+  --h: #1f5fee;
+  --h2: #96c0fe;
+  --hc: #cae0ff;
+  --hb: #0e1a3a;
+  --area: #1f5fee;
+  --encre: #0b152a;
+  --g0: #89cbce;
+  --g1: #deabd1;
+  --g2: #e6b091;
+  --g3: #b5d39d;
+  --g4: #cebaa6;
+  --g5: #c0b5ec;
+  --g6: #95c5e6;
+  --g7: #d6c792;
+  --g8: #97c0f8;
+  --g9: #e3c387;
+  --g10: #91ceaa;
+  --g11: #e7abb6;
+  --g12: #c8b3e4;
+  --g13: #efab93;
+  --grev: #7fcfc3;
+  --gneu: #b7beca;
+  --gok: #6ed2a1;
+  --kop: #861309;
+  --koh: #ffbab0;
+  --chko: #fccecb;
+  --ban: #e6d6af;
+  --b0a: #192f65;
+  --b0b: #3255aa;
+  --b1a: #003d31;
+  --b1b: #046b55;
+  --b2a: #511e39;
+  --b2b: #8e3761;
+  --b3a: #342760;
+  --b3b: #5e47a2;
+  --b4a: #522315;
+  --b4b: #8f4022;
+  --b5a: #212730;
+  --b5b: #505866;
   --sh: 0 8px 30px rgba(0, 0, 0, 0.45);
 }
 * {
@@ -329,7 +938,7 @@ input[type="number"] {
   white-space: nowrap;
 }
 .hero .big.ko {
-  color: #ffb3a3;
+  color: var(--koh);
 }
 .hero .say {
   display: flex;
@@ -347,12 +956,12 @@ input[type="number"] {
   padding: 0 14px;
   border-radius: 18px;
   background: var(--hc);
-  color: #2a120a;
+  color: var(--encre);
   font-size: 15px;
   font-weight: 700;
 }
 .chip.bad {
-  background: #ffd0c4;
+  background: var(--chko);
 }
 button.chip {
   min-height: 44px;
@@ -500,7 +1109,7 @@ button.chip {
 }
 .hero .durs button.on {
   background: #fff;
-  color: #2a120a;
+  color: var(--encre);
 }
 .hint {
   font-size: 14px;
@@ -640,7 +1249,7 @@ button.chip {
   place-items: center;
   flex: none;
   background: var(--c, var(--sof2));
-  color: #2a120a;
+  color: var(--encre);
   font-size: 15px;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -673,7 +1282,7 @@ button.chip {
   place-items: center;
   font-style: normal;
   font-weight: 800;
-  color: #2a120a;
+  color: var(--encre);
 }
 .pile i:first-child {
   margin-left: 0;
@@ -695,7 +1304,7 @@ button.chip {
   overflow: hidden;
   border-radius: 26px;
   background: color-mix(in srgb, var(--c) 34%, var(--card));
-  color: #2a120a;
+  color: var(--encre);
   padding: 14px 15px;
   display: flex;
   flex-direction: column;
@@ -738,25 +1347,25 @@ html[data-th="n"] .tu:not(.pl)::before {
   top: 14px;
   width: 22px;
   height: 22px;
-  color: #2a120a;
+  color: var(--encre);
 }
 .tu b {
   font-size: 23px;
   font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 1.05;
-  color: #2a120a;
+  color: var(--encre);
 }
 .tu span {
   font-size: 13.5px;
   font-weight: 700;
-  color: #2a120a;
+  color: var(--encre);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .tu.x b {
-  color: #9d1d08;
+  color: var(--kop);
 }
 .tu:nth-child(1) {
   grid-column: span 4;
@@ -792,7 +1401,7 @@ html[data-th="n"] .tu .ti {
   color: #fff;
 }
 html[data-th="n"] .tu.x:not(.pl) b {
-  color: #ffb3a3;
+  color: var(--koh);
 }
 
 /* « À venir » : prélèvements des prochains jours */
@@ -1360,7 +1969,7 @@ html[data-th="n"] .tu.x:not(.pl) b {
   color: var(--txt);
 }
 .fx .st.miss {
-  background: color-mix(in srgb, #f2c46b 35%, var(--card));
+  background: color-mix(in srgb, var(--g9) 35%, var(--card));
   color: var(--warn);
 }
 .duo3 {
@@ -1470,7 +2079,7 @@ html[data-th="n"] .tu.x:not(.pl) b {
 }
 .bps .fait i {
   background: var(--c);
-  color: #2a120a;
+  color: var(--encre);
 }
 .bps .on i {
   box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--c);
@@ -1681,7 +2290,7 @@ html[data-th="n"] .tu.x:not(.pl) b {
 }
 .bj button.on {
   background: var(--c);
-  color: #2a120a;
+  color: var(--encre);
 }
 .bt3 {
   display: grid;
@@ -1719,7 +2328,7 @@ html[data-th="n"] .tu.x:not(.pl) b {
 }
 .bt3 button.on {
   background: var(--c);
-  color: #2a120a;
+  color: var(--encre);
 }
 .mq {
   flex: none;
@@ -1807,14 +2416,14 @@ html[data-th="n"] .tu.x:not(.pl) b {
 }
 .fx .fxr .st.ok {
   background: var(--green);
-  color: #0b2418;
+  color: var(--encre);
 }
 .fx .fxr .st.wait {
   background: var(--sof2);
 }
 .fx .fxr .st.miss {
-  background: #f2c46b;
-  color: #2a120a;
+  background: var(--g9);
+  color: var(--encre);
 }
 .cbs.imp .cb:last-child {
   grid-column: span 2;
@@ -1828,11 +2437,11 @@ html[data-th="n"] .tu.x:not(.pl) b {
 }
 .bt3 .on .mq.v {
   background: rgba(255, 255, 255, 0.4);
-  color: #2a120a;
+  color: var(--encre);
 }
 .btn.bc {
   background: var(--c);
-  color: #2a120a;
+  color: var(--encre);
 }
 .brl .ca .r {
   width: 40px;
@@ -1888,7 +2497,7 @@ html[data-th="n"] .tu.x:not(.pl) b {
   font-style: normal;
   font-size: 11px;
   background: var(--c);
-  color: #2a120a;
+  color: var(--encre);
 }
 .cal .cj i svg {
   width: 16px;
@@ -1993,7 +2602,7 @@ html[data-th="n"] .tu.x:not(.pl) b {
   font-weight: 700;
 }
 .flx .sch .en {
-  fill: #2a120a;
+  fill: var(--encre);
   font-size: 14.5px;
   font-weight: 800;
 }
@@ -2004,7 +2613,7 @@ html[data-th="n"] .tu.x:not(.pl) b {
   opacity: 0.25;
 }
 .flx .sch svg {
-  color: #2a120a;
+  color: var(--encre);
 }
 .flx .rb {
   stroke: var(--card2);
@@ -2191,7 +2800,7 @@ html[data-th="n"] .tu.x:not(.pl) b {
   padding: 18px 20px;
   border-radius: 28px;
   background: linear-gradient(150deg, var(--c), color-mix(in srgb, var(--c) 72%, #fff));
-  color: #2a120a;
+  color: var(--encre);
   text-align: left;
   transition: transform 0.15s var(--eo);
 }
@@ -2250,10 +2859,10 @@ html[data-th="n"] .tu.x:not(.pl) b {
 .pj .bar {
   display: block;
   margin-top: 8px;
-  background: rgba(23, 20, 31, 0.16);
+  background: color-mix(in srgb, var(--encre) 18%, transparent);
 }
 .pj .bar i {
-  background: #2a120a;
+  background: var(--encre);
 }
 
 /* ---------- évolution ---------- */
@@ -2470,7 +3079,7 @@ html[data-th="n"] .tu.x:not(.pl) b {
   place-items: center;
   flex: none;
   background: var(--c, var(--sof2));
-  color: #2a120a;
+  color: var(--encre);
 }
 .sa > span {
   flex: 1;
@@ -2511,8 +3120,8 @@ html[data-th="n"] .tu.x:not(.pl) b {
   margin-top: 14px;
   padding: 14px 14px 14px 18px;
   border-radius: 26px;
-  background: #ffe7ad;
-  color: #2a120a;
+  background: var(--ban);
+  color: var(--encre);
   font-size: 15px;
   line-height: 1.4;
 }
@@ -2529,7 +3138,7 @@ html[data-th="n"] .tu.x:not(.pl) b {
   min-height: 44px;
   padding: 0 16px;
   border-radius: 22px;
-  background: #2a120a;
+  background: var(--encre);
   color: #fff;
   font-size: 15px;
   font-weight: 700;
@@ -2599,7 +3208,7 @@ html[data-th="n"] .tu.x:not(.pl) b {
   color: var(--h2);
 }
 html[data-th="n"] .tabbar button.on svg {
-  color: var(--act, #a9c6ff);
+  color: var(--h2);
 }
 .tabbar .add {
   width: 64px;
@@ -3128,7 +3737,7 @@ details.h li {
   font-size: 15px;
   line-height: 1.45;
   margin-bottom: 12px;
-  background: color-mix(in srgb, #f2c46b 30%, var(--card));
+  background: color-mix(in srgb, var(--g9) 30%, var(--card));
 }
 .pill {
   display: inline-flex;
@@ -3159,16 +3768,16 @@ details.h li {
   padding: 18px 20px;
   border-radius: 26px;
   background: var(--hc);
-  color: #2a120a;
+  color: var(--encre);
   font-weight: 700;
 }
 .sl.tt b {
   font-size: 22px;
   font-weight: 800;
-  color: #2a120a;
+  color: var(--encre);
 }
 .sl.tt b.ko {
-  color: #9d1d08;
+  color: var(--kop);
 }
 .sn {
   font-size: 15px;
@@ -3248,7 +3857,7 @@ details.h li {
   height: 56px;
   border-radius: 50%;
   background: var(--hc);
-  color: #2a120a;
+  color: var(--encre);
   display: grid;
   place-items: center;
   font-size: 22px;
@@ -3350,7 +3959,7 @@ details.h li {
   height: 36px;
   border-radius: 50%;
   background: var(--hc);
-  color: #2a120a;
+  color: var(--encre);
   display: grid;
   place-items: center;
   font-size: 16px;
@@ -3392,7 +4001,7 @@ details.h li {
 }
 .gd .ib.on {
   background: #fff;
-  color: #2a120a;
+  color: var(--encre);
 }
 .gd.l {
   flex-direction: column;
@@ -4738,27 +5347,27 @@ if (typeof module !== "undefined") module.exports = Regles;
 })(typeof self !== "undefined" ? self : globalThis);
 </script>
 <script>"use strict";
-const VERSION = "12.3",
+const VERSION = "12.4",
   DATE_VERSION = "23/12/2026";
 const M = Moteur,
   CL = M.CLASSER;
-const GC = { Revenus: "#86d3c0", "Hors budget": "#c2c7d0", [CL]: "#c2c7d0" };
+const GC = { Revenus: "var(--grev)", "Hors budget": "var(--gneu)", [CL]: "var(--gneu)" };
 const GBASE = Object.keys(GC),
   GP = [
-    "#7fd6d0",
-    "#f2a6d4",
-    "#ffb38a",
-    "#bfe08a",
-    "#e0bf9a",
-    "#c9b8f5",
-    "#9cc8e6",
-    "#f2d27a",
-    "#a5c4ea",
-    "#ecc05c",
-    "#93cfa3",
-    "#efb0b4",
-    "#c2b0de",
-    "#eb9a6e",
+    "var(--g0)",
+    "var(--g1)",
+    "var(--g2)",
+    "var(--g3)",
+    "var(--g4)",
+    "var(--g5)",
+    "var(--g6)",
+    "var(--g7)",
+    "var(--g8)",
+    "var(--g9)",
+    "var(--g10)",
+    "var(--g11)",
+    "var(--g12)",
+    "var(--g13)",
   ]; // couleurs douces, lisibles avec une icône foncée ; les 6 dernières : groupes de départ
 const GDEF = ["Logement", "Transport", "Vie courante", "Santé", "Loisirs & achats", "Banque & épargne"];
 let GROUPES = GDEF;
@@ -5294,7 +5903,7 @@ function vueAccueil() {
   if (AC.length) {
     const n = AC.reduce((a, x) => a + x.ops.length, 0),
       L = AC.slice(0, 3);
-    h += `<button class="carte" data-a="classer"><span class="pile">${L.map((x, k) => `<i style="--c:${["#ecc05c", "#a5c4ea", "#efb0b4"][k]}">${k ? "" : n}</i>`).join("")}</span><div><b>${n > 1 ? "Achats" : "Achat"} à classer</b><small>${esc(AC.map((x) => x.ops[0].l).join(", "))}</small></div>${chev()}</button>`;
+    h += `<button class="carte" data-a="classer"><span class="pile">${L.map((x, k) => `<i style="--c:${["var(--g9)", "var(--g8)", "var(--g11)"][k]}">${k ? "" : n}</i>`).join("")}</span><div><b>${n > 1 ? "Achats" : "Achat"} à classer</b><small>${esc(AC.map((x) => x.ops[0].l).join(", "))}</small></div>${chev()}</button>`;
   }
   if (ICI) h += carteSolde() + cartePasses([CUR]);
   if (!E.ops.length)
@@ -5474,7 +6083,7 @@ function vueBudget() {
   if (BSUB === "prel") return h + vuePrel(MS, PER, NM);
   if (BSUB === "cote") return h + carteEnv(D.CUR);
   if (!AB)
-    h += `<button class="carte" style="margin-top:18px" data-a="budgetPas"><span class="r" style="--c:#86d3c0">${svg("bud")}</span><div><b>Créer mon budget pas à pas</b><small>8 questions, tu vois tout de suite ce qu'il reste</small></div>${chev()}</button>`;
+    h += `<button class="carte" style="margin-top:18px" data-a="budgetPas"><span class="r" style="--c:var(--grev)">${svg("bud")}</span><div><b>Créer mon budget pas à pas</b><small>8 questions, tu vois tout de suite ce qu'il reste</small></div>${chev()}</button>`;
   h += roue(D);
   h += `<div class="tt" style="padding-top:18px"><div class="tabs"><button class="${CATMODE === "tout" ? "on" : ""}" data-a="catmode" data-x="tout">Toutes</button><button class="${CATMODE === "over" ? "on" : ""}" data-a="catmode" data-x="over">Dépassées${dpas.length ? " (" + dpas.length + ")" : ""}</button></div></div>`;
   const lst = CATMODE === "over" ? dpas : cats;
@@ -5527,7 +6136,7 @@ function roue(D) {
     return `<circle class="${ROUE ? (x.n === ROUE ? "on" : "off") : ""}" data-i="${i}" cx="110" cy="110" r="${RR}" fill="none" style="stroke:${t}" stroke-dasharray="${Math.max(1.5, l - (RP.length > 1 ? 3 : 0)).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-x.a * C).toFixed(1)}"/>`;
   }).join("");
   const fl = (k, i, l) => `<button class="ib" data-a="rouePas" data-x="${k}" aria-label="${l}" ${RP.length ? "" : "disabled"}>${svg(i, 22)}</button>`;
-  return `<div class="roue">${fl(-1, "left", "Catégorie d'avant")}<div class="donut" id="roue"><svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="${RR}" fill="none" stroke="var(--card2)"/>${arcs}</svg><button class="c" id="roueC" data-a="roueVoir" aria-live="polite" ${ROUE ? "" : "disabled"}>${roueMilieu()}</button></div>${fl(1, "chev", "Catégorie d'après")}</div>`;
+  return `<div class="roue">${fl(-1, "left", "Catégorie d'avant")}<div class="donut" id="roue"><svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="${RR}" fill="none" style="stroke:var(--card2)"/>${arcs}</svg><button class="c" id="roueC" data-a="roueVoir" aria-live="polite" ${ROUE ? "" : "disabled"}>${roueMilieu()}</button></div>${fl(1, "chev", "Catégorie d'après")}</div>`;
 }
 function roueMilieu() {
   const x = RP.find((x) => x.n === ROUE);
@@ -5700,7 +6309,7 @@ function graphe(st, MS) {
     s += `<line x1="${g}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:rgba(var(--n),${Math.abs(v) < 0.1 ? 0.2 : 0.07})"/><text x="${g - 8}" y="${Y(v) + 4}" text-anchor="end">${Math.abs(v) >= 1000 ? (v / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " k" : Math.round(v)}</text>`;
   const barre = (x, v, c, op) => {
     const h = Math.abs(Y(0) - Y(v));
-    return h < 0.5 ? "" : `<rect x="${x}" y="${Math.min(Y(0), Y(v))}" width="${bw}" height="${h}" rx="${Math.min(4, bw / 2, h / 2)}" fill="${c}" opacity="${op}"/>`;
+    return h < 0.5 ? "" : `<rect x="${x}" y="${Math.min(Y(0), Y(v))}" width="${bw}" height="${h}" rx="${Math.min(4, bw / 2, h / 2)}" style="fill:${c}" opacity="${op}"/>`;
   };
   st.forEach((x, i) => {
     const on = MS.includes(x.m) ? 1 : 0.4;
@@ -5711,8 +6320,8 @@ function graphe(st, MS) {
   const P = st.map((x, i) => (x.ops.length ? [X(i), Y(x.sol), x] : null)).filter(Boolean);
   if (P.length)
     s +=
-      `<polyline points="${P.map((p) => p[0] + "," + p[1]).join(" ")}" fill="none" stroke="var(--txt)" stroke-width="2.5" stroke-linejoin="round"/>` +
-      P.map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="${MS.includes(p[2].m) ? 5 : 3}" style="fill:var(--card2)" stroke="var(--txt)" stroke-width="2"/>`).join("");
+      `<polyline points="${P.map((p) => p[0] + "," + p[1]).join(" ")}" fill="none" style="stroke:var(--txt)" stroke-width="2.5" stroke-linejoin="round"/>` +
+      P.map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="${MS.includes(p[2].m) ? 5 : 3}" style="fill:var(--card2);stroke:var(--txt)" stroke-width="2"/>`).join("");
   st.forEach(
     (x, i) =>
       (s += `<rect class="hit" x="${X(i) - cw / 2}" y="0" width="${cw}" height="${H}" data-a="choisir" data-x="${x.m}"><title>${cap(moLab(x.m))} : entrées ${eur(x.ent)}, dépenses ${eur(x.dep)}, solde ${sg(x.sol)}</title></rect>`),
@@ -6006,7 +6615,7 @@ const PROP = {
   },
   eN: {
     vide: "Quelques idées",
-    L: () => IDEES.filter((x) => !!x[1] === !!F.an && !E.env.some((e) => e !== F.e && M.plat(e.n) === M.plat(x[0]))).map((x) => ({ n: x[0], s: x[2] ? "En " + MOIS[x[2] - 1] : "", ic: `<span class="r" style="--c:#a5c4ea">${ICAT.some((r) => r[0].test(M.plat(x[0]))) ? icCat(x[0]) : svg("pig")}</span>`, mois: x[2] })),
+    L: () => IDEES.filter((x) => !!x[1] === !!F.an && !E.env.some((e) => e !== F.e && M.plat(e.n) === M.plat(x[0]))).map((x) => ({ n: x[0], s: x[2] ? "En " + MOIS[x[2] - 1] : "", ic: `<span class="r" style="--c:var(--g8)">${ICAT.some((r) => r[0].test(M.plat(x[0]))) ? icCat(x[0]) : svg("pig")}</span>`, mois: x[2] })),
     ok: (x) => {
       if (F.an && x.mois && !F.e) $("eM").value = x.mois;
     },
@@ -6577,18 +7186,18 @@ function reglages() {
 }
 const champsProfil = () =>
   `<div class="row2"><div class="f"><label for="pP">Prénom</label><input id="pP" value="${esc(E.prof.prenom)}" autocomplete="given-name"></div><div class="f"><label for="pN">Nom (facultatif)</label><input id="pN" value="${esc(E.prof.nom)}" autocomplete="family-name"></div></div><p class="sub">Le nom sert à reconnaître les virements entre tes propres comptes. Il reste sur cet appareil.</p>`;
+// nom et pastille ; les couleurs elles-mêmes sont dans le style, une palette par ambiance
 const AMB = [
-  ["Portefeuille", "#a34a1c", "#a34a1c", "#f3e2c4"],
-  ["Émeraude", "#075c47", "#0d7a5e", "#b9f0d3"],
-  ["Cobalt", "#2139c4", "#3d58ea", "#cfd9ff"],
-  ["Framboise", "#a3184f", "#c9316c", "#ffd3e2"],
-  ["Terracotta", "#9c3a12", "#bf5426", "#ffdcc4"],
-  ["Minuit", "#2457ee", "#3a6cf4", "#cfe0ff"],
+  ["Portefeuille", "#1d4a3a"],
+  ["Émeraude", "#075c47"],
+  ["Cobalt", "#2139c4"],
+  ["Framboise", "#a3184f"],
+  ["Terracotta", "#9c3a12"],
+  ["Minuit", "#0e1a3a"],
 ];
-const SAPIN = "#1d4a3a",
-  NUIT = 5; // « Minuit » et « Portefeuille » sont sombres d'office
+const NUIT = 5; // « Minuit » et « Portefeuille » sont sombres d'office
 const champCoul = () =>
-  `<div class="f" style="margin-bottom:6px"><label>Ambiance</label></div><div class="amb">${AMB.map((a, i) => `<button class="${i === E.prof.coul ? "on" : ""}" data-a="coul" data-x="${i}" aria-pressed="${i === E.prof.coul}"><i style="--c:${i ? (i === NUIT ? "#0e1a3a" : a[1]) : SAPIN}"></i>${a[0]}</button>`).join("")}</div>`;
+  `<div class="f" style="margin-bottom:6px"><label>Ambiance</label></div><div class="amb">${AMB.map((a, i) => `<button class="${i === E.prof.coul ? "on" : ""}" data-a="coul" data-x="${i}" aria-pressed="${i === E.prof.coul}"><i style="--c:${a[1]}"></i>${a[0]}</button>`).join("")}</div>`;
 const champDebut = () =>
   `<div class="f"><label for="pD">Ton mois commence le</label><select id="pD">${Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}" ${E.prof.debut === i + 1 ? "selected" : ""}>${i ? i + 1 : "1er du mois"}</option>`).join("")}</select></div><p class="sub">Si ce jour n'existe pas (le 30 en février, par exemple), ton mois commence le dernier jour du mois.</p>`;
 const champRyt = () =>
@@ -6675,9 +7284,6 @@ const nouvFixes = () =>
 /* ---------- affichage : thème, taille, couleur ---------- */
 const SOMBRE = matchMedia("(prefers-color-scheme: dark)");
 SOMBRE.addEventListener("change", () => habiller());
-// mélange deux couleurs #rrggbb (pour la barre du téléphone)
-const melange = (a, b, k) =>
-  "#" + [1, 3, 5].map((i) => Math.round(parseInt(a.substr(i, 2), 16) * k + parseInt(b.substr(i, 2), 16) * (1 - k)).toString(16).padStart(2, "0")).join("");
 // sombre ou clair : le choix de l'utilisateur, sinon celui de l'ambiance
 const estSombre = () => {
   const th = E.prof.th || 0;
@@ -6685,20 +7291,14 @@ const estSombre = () => {
 };
 // applique l'ambiance, le mode sombre et la taille du texte
 function habiller() {
-  const c = AMB[E.prof.coul] ? E.prof.coul : 0,
-    a = AMB[c],
-    n = estSombre(),
-    h = document.documentElement,
-    hb = c === 0 ? SAPIN : n ? (c === NUIT ? "#0e1a3a" : melange(a[1], "#060d1f", 0.4)) : a[1],
-    fond = c ? (n ? "#060d1f" : "#ffffff") : n ? "#0a1a14" : "#fbf5e8";
-  h.dataset.am = c ? "" : "p";
-  h.dataset.th = n ? "n" : "c";
+  const h = document.documentElement;
+  h.dataset.th = estSombre() ? "n" : "c";
+  h.dataset.am = AMB[E.prof.coul] ? E.prof.coul : 0;
   h.classList.toggle("gr", !!E.prof.gr);
-  h.style.setProperty("--h", a[1]);
-  h.style.setProperty("--h2", c || !n ? a[2] : "#d2a64b");
-  h.style.setProperty("--hc", a[3]);
-  h.style.setProperty("--hb", hb);
-  document.querySelector('meta[name="theme-color"]').content = TAB === "accueil" || TAB === "evol" ? hb : fond;
+  // la barre du téléphone prend la couleur du haut de l'écran
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(h)
+    .getPropertyValue(TAB === "accueil" || TAB === "evol" ? "--hb" : "--bg")
+    .trim();
 }
 function affichage() {
   const seg = (a, v, L) =>
@@ -7004,7 +7604,7 @@ const GUIDE = [
     "Tu récupères le fichier de ta banque",
     "Une ou deux fois par mois, tu télécharges la liste de tes opérations sur le site de ta banque. L'appli te montre où cliquer, banque par banque.",
     () =>
-      `<div class="gd c"><span class="r" style="--c:#a5c4ea">${svg("bank")}</span>${chev()}<span class="r" style="--c:#93cfa3">${svg("imp")}</span><b>Le fichier arrive dans Téléchargements</b></div>`,
+      `<div class="gd c"><span class="r" style="--c:var(--g8)">${svg("bank")}</span>${chev()}<span class="r" style="--c:var(--g10)">${svg("imp")}</span><b>Le fichier arrive dans Téléchargements</b></div>`,
   ],
   [
     "Tu l'ajoutes dans l'appli",
@@ -7106,14 +7706,14 @@ function suite() {
 /* ---------- budget pas à pas : une question à la fois, l'anneau se remplit au fur et à mesure ---------- */
 // [clé, titre, explication, couleur, icône, catégories]
 const BE = [
-  ["rev", "Ce qui rentre chaque mois", "Salaire, pension, aides : le total", "#86d3c0", "wal"],
-  ["loy", "Loyer ou crédit immobilier", "Montant par mois", "#a5c4ea", "home"],
-  ["fac", "Tes factures", "Touche celles que tu paies", "#c9b8f5", "bolt"],
-  ["abo", "Tes abonnements", "Touche ceux que tu as", "#f2a6d4", "rep"],
-  ["tra", "Transport", "Budget par mois", "#ecc05c", "car", ["Carburant", "Péages, parking, transports"]],
-  ["cou", "Courses", "Budget par mois", "#93cfa3", "cart", ["Courses"]],
-  ["sor", "Restaurants et sorties", "Budget par mois", "#eb9a6e", "fork", ["Restaurants", "Sorties & loisirs"]],
-  ["ach", "Achats", "Budget par mois", "#7fd6d0", "bag", ["Vêtements", "Shopping & équipement"]],
+  ["rev", "Ce qui rentre chaque mois", "Salaire, pension, aides : le total", "var(--grev)", "wal"],
+  ["loy", "Loyer ou crédit immobilier", "Montant par mois", "var(--g8)", "home"],
+  ["fac", "Tes factures", "Touche celles que tu paies", "var(--g5)", "bolt"],
+  ["abo", "Tes abonnements", "Touche ceux que tu as", "var(--g1)", "rep"],
+  ["tra", "Transport", "Budget par mois", "var(--g9)", "car", ["Carburant", "Péages, parking, transports"]],
+  ["cou", "Courses", "Budget par mois", "var(--g10)", "cart", ["Courses"]],
+  ["sor", "Restaurants et sorties", "Budget par mois", "var(--g13)", "fork", ["Restaurants", "Sorties & loisirs"]],
+  ["ach", "Achats", "Budget par mois", "var(--g0)", "bag", ["Vêtements", "Shopping & équipement"]],
 ];
 const LOY = "Loyer / crédit immobilier";
 // Logos des abonnements courants, pour les reconnaître d'un coup d'œil. Marques de leurs propriétaires.
@@ -7370,7 +7970,7 @@ function calend(P, de, fin, touche) {
       et = E.ops.length && L.some((q) => q.e === "miss") ? " rate" : L.every((q) => q.e === "ok") ? " fait" : "",
       dit = `${d.getDate()} ${MOIS[d.getMonth()]} : ${L.map((q) => q.nom + " " + eur(Math.abs(q.m), 2)).join(", ")}`,
       tag = touche ? "button" : "span";
-    h += `<${tag} class="cj ev${cl}${et}" ${touche ? `data-a="calJour" data-x="${x}" aria-label="${esc(dit)}"` : ""}>${d.getDate()}<i ${mq ? `class="lg" style="--c:${mq[1]};color:${mq[2]}">${logo(mq)}` : `style="--c:${ca ? GC[ca.g] : "#c2c7d0"}">${icCat(p.c || p.nom)}`}${L.length > 1 ? `<em>${L.length}</em>` : ""}</i><small class="num ${m > 0 ? "ok" : ""}" data-p>${(m > 0 ? "+" : "") + Math.round(Math.abs(m)).toLocaleString("fr-FR")} €</small></${tag}>`;
+    h += `<${tag} class="cj ev${cl}${et}" ${touche ? `data-a="calJour" data-x="${x}" aria-label="${esc(dit)}"` : ""}>${d.getDate()}<i ${mq ? `class="lg" style="--c:${mq[1]};color:${mq[2]}">${logo(mq)}` : `style="--c:${ca ? GC[ca.g] : "var(--gneu)"}">${icCat(p.c || p.nom)}`}${L.length > 1 ? `<em>${L.length}</em>` : ""}</i><small class="num ${m > 0 ? "ok" : ""}" data-p>${(m > 0 ? "+" : "") + Math.round(Math.abs(m)).toLocaleString("fr-FR")} €</small></${tag}>`;
   }
   return `<div class="cal"><div class="js" aria-hidden="true">${["L", "M", "M", "J", "V", "S", "D"].map((j) => `<span>${j}</span>`).join("")}</div><div>${h}</div></div>`;
 }
@@ -7382,7 +7982,7 @@ const passesNonNotes = () => {
 function cartePasses(MS) {
   const L = MS.length === 1 && MS[0] === M.moisDe(auj(), E.prof.debut) ? passesNonNotes() : [];
   return L.length
-    ? `<button class="carte" data-a="toutPaye"><span class="r" style="--c:#93cfa3">${svg("ok")}</span><div><b>Noter ${L.length > 1 ? L.length + " prélèvements comme payés" : "un prélèvement comme payé"}</b><small>${eur(somme(L.map((f) => f.montant)))} prévus avant aujourd'hui</small></div>${chev()}</button>`
+    ? `<button class="carte" data-a="toutPaye"><span class="r" style="--c:var(--g10)">${svg("ok")}</span><div><b>Noter ${L.length > 1 ? L.length + " prélèvements comme payés" : "un prélèvement comme payé"}</b><small>${eur(somme(L.map((f) => f.montant)))} prévus avant aujourd'hui</small></div>${chev()}</button>`
     : "";
 }
 // ce qui passe dans le mois : charges fixes au jour réel si elles sont passées, et les rentrées régulières
@@ -7608,7 +8208,7 @@ function fluxGroupes(S) {
     .filter((x) => x.v > 0)
     .sort((a, b) => b.v - a.v);
   const dep = somme(G.map((x) => x.v));
-  if (dep && S.ent - dep > 0.5) G.push({ g: "Gardé", c: "#5fd39e", v: S.ent - dep, L: [], ic: svg("pig"), fin: 1 });
+  if (dep && S.ent - dep > 0.5) G.push({ g: "Gardé", c: "var(--gok)", v: S.ent - dep, L: [], ic: svg("pig"), fin: 1 });
   return { G, dep, ent: S.ent, tot: Math.max(S.ent, dep) };
 }
 function flux(S, W) {
@@ -7666,8 +8266,8 @@ function flux(S, W) {
       ti = l < 32 ? 15 : 20,
       m = (Y1 + Y2) / 2,
       cx = xb + l / 2;
-    df += `<linearGradient id="fx${i}" x1="0" x2="0" y1="0" y2="1"><stop stop-color="${g.c}" stop-opacity=".3"/><stop offset="1" stop-color="${g.c}" stop-opacity=".75"/></linearGradient>`;
-    s += `<g class="${g.g === FXS ? "on" : ""}" data-x="${esc(g.g)}" style="--i:${i}"><path class="rb" fill="url(#fx${i})" d="M${n1(xh)} ${Y1}C${n1(xh)} ${m} ${n1(xb)} ${m} ${n1(xb)} ${Y2}H${n1(xb + l)}C${n1(xb + l)} ${m} ${n1(xh + a)} ${m} ${n1(xh + a)} ${Y1}Z"/><rect class="bl" x="${n1(xb)}" y="${Y2}" width="${n1(l)}" height="${HB}" rx="${Math.min(10, l / 2)}" fill="${g.c}"/>${l >= 18 ? `<svg x="${n1(cx - ti / 2)}" y="${Y2 + HB / 2 - ti / 2}" width="${ti}" height="${ti}" viewBox="0 0 24 24" class="ic">${g.ic.startsWith("<svg") ? g.ic.replace(/width="\d+" height="\d+"/, "") : ""}</svg>` : ""}${l >= 34 ? `<text x="${n1(cx)}" y="${Y2 + HB + 18}" text-anchor="middle">${pc(g.v)}</text>` : ""}</g>`;
+    df += `<linearGradient id="fx${i}" x1="0" x2="0" y1="0" y2="1"><stop style="stop-color:${g.c}" stop-opacity=".3"/><stop offset="1" style="stop-color:${g.c}" stop-opacity=".75"/></linearGradient>`;
+    s += `<g class="${g.g === FXS ? "on" : ""}" data-x="${esc(g.g)}" style="--i:${i}"><path class="rb" fill="url(#fx${i})" d="M${n1(xh)} ${Y1}C${n1(xh)} ${m} ${n1(xb)} ${m} ${n1(xb)} ${Y2}H${n1(xb + l)}C${n1(xb + l)} ${m} ${n1(xh + a)} ${m} ${n1(xh + a)} ${Y1}Z"/><rect class="bl" x="${n1(xb)}" y="${Y2}" width="${n1(l)}" height="${HB}" rx="${Math.min(10, l / 2)}" style="fill:${g.c}"/>${l >= 18 ? `<svg x="${n1(cx - ti / 2)}" y="${Y2 + HB / 2 - ti / 2}" width="${ti}" height="${ti}" viewBox="0 0 24 24" class="ic">${g.ic.startsWith("<svg") ? g.ic.replace(/width="\d+" height="\d+"/, "") : ""}</svg>` : ""}${l >= 34 ? `<text x="${n1(cx)}" y="${Y2 + HB + 18}" text-anchor="middle">${pc(g.v)}</text>` : ""}</g>`;
     FXP.x.push([xb + l + E1 / 2, g.g]);
     xh += a;
     xb += l + E1;
@@ -7675,7 +8275,7 @@ function flux(S, W) {
   const we = (Math.max(0, ent) / tot) * W,
     plus = W - we > 1,
     tx = ent > 0 ? "Entrées " + eur(ent) : "";
-  const haut = `${we > 0 ? `<rect width="${n1(plus ? we - 2 : we)}" height="${Y1 - 4}" rx="10" fill="#86d3c0"/>` : ""}${plus ? `<rect x="${n1(we > 0 ? we + 2 : 0)}" width="${n1(W - (we > 0 ? we + 2 : 0))}" height="${Y1 - 4}" rx="10" fill="#eb9a6e"/>` : ""}${we > 140 ? `<text class="en" data-p x="12" y="21">${tx}</text>` : ent <= 0 ? `<text class="en" data-p x="12" y="21">Dépenses ${eur(dep)}</text>` : ""}${we > 0 && W - we > 78 ? `<text class="en" data-p x="${n1(we + 12)}" y="21">+${eur(dep - ent)}</text>` : ""}`;
+  const haut = `${we > 0 ? `<rect width="${n1(plus ? we - 2 : we)}" height="${Y1 - 4}" rx="10" style="fill:var(--grev)"/>` : ""}${plus ? `<rect x="${n1(we > 0 ? we + 2 : 0)}" width="${n1(W - (we > 0 ? we + 2 : 0))}" height="${Y1 - 4}" rx="10" style="fill:var(--g13)"/>` : ""}${we > 140 ? `<text class="en" data-p x="12" y="21">${tx}</text>` : ent <= 0 ? `<text class="en" data-p x="12" y="21">Dépenses ${eur(dep)}</text>` : ""}${we > 0 && W - we > 78 ? `<text class="en" data-p x="${n1(we + 12)}" y="21">+${eur(dep - ent)}</text>` : ""}`;
   const H = Y2 + HB + 26;
   const lignes = G.map((g) => {
     const ouv = g.g === FXS,
@@ -7765,12 +8365,12 @@ function dessinerFlux() {
 
 /* ---------- comptes en cartes ---------- */
 const CBC = [
-  ["#1b2a6b", "#3f63e0"],
-  ["#0b4f3f", "#17906c"],
-  ["#6a1238", "#c2356e"],
-  ["#4a2a8c", "#8257d8"],
-  ["#7a3410", "#bd5a22"],
-  ["#22262f", "#59616f"],
+  ["var(--b0a)", "var(--b0b)"],
+  ["var(--b1a)", "var(--b1b)"],
+  ["var(--b2a)", "var(--b2b)"],
+  ["var(--b3a)", "var(--b3b)"],
+  ["var(--b4a)", "var(--b4b)"],
+  ["var(--b5a)", "var(--b5b)"],
 ];
 function cartesComptes(t) {
   const L = comptes().map((a) => [a, E.ops.filter((o) => o.a === a && o.d <= t).reduce((x, o) => (o.d > x ? o.d : x), ""), soldeCpt(a)]),
@@ -7969,7 +8569,7 @@ function calculSolde() {
 function carteSolde() {
   const S = calculSolde();
   if (!S.n) return "";
-  return `<button class="carte" data-a="solde"><span class="r" style="--c:#a5c4ea">${svg("sol", 22)}</span><div><b class="num" data-p>${S.dis < 0 ? "Il manquera " + eur(-S.dis) : eur(S.dis) + " disponibles"}</b><small class="${S.dis < 0 ? "ko" : ""}" data-p>${S.dis < 0 ? "d'ici le " + jm(S.fin) + ", " + eur(S.tot) + " sur " + (S.n > 1 ? "tes comptes" : "ton compte") : S.est != null ? "Le " + jm(S.fin) + ", il restera environ " + eur(Math.round(S.est / 10) * 10) : eur(S.tot) + " sur " + (S.n > 1 ? "tes comptes" : "ton compte")}</small></div>${chev()}</button>`;
+  return `<button class="carte" data-a="solde"><span class="r" style="--c:var(--g8)">${svg("sol", 22)}</span><div><b class="num" data-p>${S.dis < 0 ? "Il manquera " + eur(-S.dis) : eur(S.dis) + " disponibles"}</b><small class="${S.dis < 0 ? "ko" : ""}" data-p>${S.dis < 0 ? "d'ici le " + jm(S.fin) + ", " + eur(S.tot) + " sur " + (S.n > 1 ? "tes comptes" : "ton compte") : S.est != null ? "Le " + jm(S.fin) + ", il restera environ " + eur(Math.round(S.est / 10) * 10) : eur(S.tot) + " sur " + (S.n > 1 ? "tes comptes" : "ton compte")}</small></div>${chev()}</button>`;
 }
 function vueSolde() {
   const S = calculSolde(),
@@ -8000,7 +8600,7 @@ const estAnnuel = (o) => E.env.some((e) => e.an && e.c === o.c && e.ech && o.mo.
 function carteEnv(cur) {
   const L = E.env.slice().sort((a, b) => ((a.ech || "9") < (b.ech || "9") ? -1 : 1)),
     af = aFaireEnv(cur),
-    PAL = ["#ecc05c", "#a5c4ea", "#eb9a6e", "#93cfa3", "#efb0b4", "#c2b0de"];
+    PAL = ["var(--g9)", "var(--g8)", "var(--g13)", "var(--g10)", "var(--g11)", "var(--g12)"];
   const PJ = L.filter((e) => !e.an),
     AN = L.filter((e) => e.an);
   return `<div class="tot"><span>À mettre de côté ce mois-ci</span><strong class="num" data-p>${eur(af)}</strong><span>${af > 0.5 ? "pour être prêt à temps, sans mauvaise surprise" : L.some((e) => e.fait === cur) ? "c'est fait pour ce mois-ci" : L.length ? "rien à mettre de côté ce mois-ci" : "pour les grosses dépenses de l'année"}</span></div>${
@@ -8104,7 +8704,7 @@ function aSavoir(ici, cur) {
     DT = listeDoutes(),
     pv = M.addM(cur, -1),
     li = (ic, t, s, a, x = "") =>
-      `<div class="sa" data-a="${a}" data-x="${x}" role="button" tabindex="0"><i style="--c:${{ res: "#ecc05c", cat: "#efb0b4", bil: "#93cfa3", sol: "#a5c4ea", up: "#ecc05c" }[ic] || "var(--sof2)"}">${svg(ic, 21)}</i><span><b>${esc(t)}</b><small>${esc(s)}</small></span><em>›</em></div>`;
+      `<div class="sa" data-a="${a}" data-x="${x}" role="button" tabindex="0"><i style="--c:${{ res: "var(--g9)", cat: "var(--g11)", bil: "var(--g10)", sol: "var(--g8)", up: "var(--g9)" }[ic] || "var(--sof2)"}">${svg(ic, 21)}</i><span><b>${esc(t)}</b><small>${esc(s)}</small></span><em>›</em></div>`;
   let h = "";
   if (DT.length)
     h += li(

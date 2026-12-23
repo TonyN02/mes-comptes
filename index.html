@@ -206,6 +206,7 @@ input[type="number"] {
   line-height: 1.1;
 }
 .ib {
+  flex: none;
   width: 48px;
   height: 48px;
   border-radius: 50%;
@@ -247,6 +248,7 @@ input[type="number"] {
   align-items: center;
   gap: 8px;
   min-height: 56px;
+  margin-right: -4px;
 }
 .hero .ib {
   background: rgba(255, 255, 255, 0.14);
@@ -1948,11 +1950,10 @@ html[data-th="n"] .tu.x:not(.pl) b {
 .evo {
   padding-bottom: 26px;
 }
-.evo h1 {
-  font-size: 36px;
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  padding: 6px 0 14px;
+/* même place que dans les autres onglets : l'en-tête coloré a déjà ses propres marges */
+.evo .titre {
+  margin-right: -4px;
+  padding: 8px 0 14px;
 }
 .evo .k {
   font-size: 17px;
@@ -3229,6 +3230,9 @@ html.gr .op .n small {
   }
 }
 @media (max-width: 370px) {
+  .titre h1 {
+    font-size: 29px;
+  }
   .tabbar button {
     font-size: 11px;
     letter-spacing: -0.02em;
@@ -5257,7 +5261,7 @@ function vuePrel(MS, PER, NM) {
 
 /* ---------- opérations ---------- */
 function vueOps() {
-  return `<div class="titre"><h1>Opérations</h1><button class="ib" data-a="importer" aria-label="Importer le fichier de la banque">${svg("imp", 21)}</button></div>${pp()}<input class="search" id="q" type="search" enterkeyhint="search" placeholder="Chercher" aria-label="Chercher une opération" value="${esc(FILT.q)}" autocomplete="off"><div class="gchips">${["Tout", "Revenus", ...GROUPES, CL, "Hors budget"].map((g) => `<button class="gchip ${FILT.g === g ? "on" : ""}" data-a="filtre" data-x="${esc(g)}" aria-pressed="${FILT.g === g}">${g !== "Tout" ? `<i style="background:${GC[g]}"></i>` : ""}${esc(g)}</button>`).join("")}</div><div class="opsN" id="opsN"></div><div class="bloc" id="opsL"></div>`;
+  return `<div class="titre"><h1>Opérations</h1><button class="ib" data-a="importer" aria-label="Importer le fichier de la banque">${svg("imp", 21)}</button><button class="ib" data-a="reglages" aria-label="Réglages">${svg("reg", 21)}</button></div>${pp()}<input class="search" id="q" type="search" enterkeyhint="search" placeholder="Chercher" aria-label="Chercher une opération" value="${esc(FILT.q)}" autocomplete="off"><div class="gchips">${["Tout", "Revenus", ...GROUPES, CL, "Hors budget"].map((g) => `<button class="gchip ${FILT.g === g ? "on" : ""}" data-a="filtre" data-x="${esc(g)}" aria-pressed="${FILT.g === g}">${g !== "Tout" ? `<i style="background:${GC[g]}"></i>` : ""}${esc(g)}</button>`).join("")}</div><div class="opsN" id="opsN"></div><div class="bloc" id="opsL"></div>`;
 }
 // liste des opérations, avec recherche et filtre
 function listeOps() {
@@ -5294,7 +5298,7 @@ function vueEvol() {
   for (let k = Math.max(NM, 12) - 1; k >= 0; k--) mois.push(M.addM(LAST, -k));
   const st = mois.map((m) => Object.assign({ m }, stats(m))),
     mx = Math.max(1, ...st.map((x) => x.dep));
-  let h = `<section class="hero evo"><h1>Évolution</h1>${durees()}<div class="hbar" style="margin-top:8px">${pp()}</div>
+  let h = `<section class="hero evo"><div class="titre"><h1>Évolution</h1><button class="ib" data-a="reglages" aria-label="Réglages">${svg("reg", 21)}</button></div>${durees()}<div class="hbar" style="margin-top:8px">${pp()}</div>
     <div class="k">${PER ? "Dépensé en " + NM + " mois" : "Dépensé en " + MOIS[+LAST.slice(5) - 1]}</div><div class="big num" id="depN" data-p></div>
     <div class="d" data-p>${PER ? eur(S.dep / NM) + " par mois en moyenne" : S.ent ? "pour " + eur(S.ent) + " d'entrées" : ""}</div>
     <div class="col" role="group" aria-label="Dépenses par mois">${st

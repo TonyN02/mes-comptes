@@ -1,7 +1,7 @@
 // Garde l'appli sur l'appareil pour qu'elle s'ouvre sans internet. Aucune donnée personnelle ne passe ici.
 // Chaque version est téléchargée en entier, puis remplace la précédente d'un coup : changer V à chaque mise en ligne.
-const V = "mes-comptes-13.2",
-  SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "favicon.svg", "outfit.woff2", "coeur.css?v=13.2", "style.css?v=13.2", "cartes.css?v=13.2", "sons.js?v=13.2", "coeur.js?v=13.2", "appli.js?v=13.2", "ia.js?v=13.2", "ville.js?v=13.2", "img/chapeau.png", "img/coupe.png", "img/fusee.png", "img/pion.png", "img/logo.svg"];
+const V = "mes-comptes-13.3",
+  SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "favicon.svg", "outfit.woff2", "coeur.css?v=13.3", "style.css?v=13.3", "cartes.css?v=13.3", "sons.js?v=13.3", "coeur.js?v=13.3", "appli.js?v=13.3", "ia.js?v=13.3", "ville.js?v=13.3", "img/chapeau.png", "img/coupe.png", "img/fusee.png", "img/pion.png", "img/logo.svg"];
 self.addEventListener("install", (e) =>
   e.waitUntil(
     caches

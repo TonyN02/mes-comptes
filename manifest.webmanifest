@@ -5,11 +5,11 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#1d4a3a",
- "theme_color": "#1d4a3a",
+ "background_color": "#0d1438",
+ "theme_color": "#0d1438",
  "orientation": "portrait",
  "lang": "fr",
- "description": "Ton budget, sur ton t\u00e9l\u00e9phone uniquement",
+ "description": "Ton budget, sur ton appareil uniquement",
  "icons": [
   {
    "src": "icon-192.png",

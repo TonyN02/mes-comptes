@@ -23,12 +23,12 @@
 <meta property="og:image:alt" content="Une ville dans un portefeuille">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
-<script>const VERSION = "13.0", DATE_VERSION = "29/12/2026";</script>
-<link rel="stylesheet" href="coeur.css?v=13.0"><link rel="stylesheet" href="style.css?v=13.0"><link rel="stylesheet" href="cartes.css?v=13.0"></head><body class="film" data-p="accueil">
+<script>const VERSION = "13.1", DATE_VERSION = "29/12/2026";</script>
+<link rel="stylesheet" href="coeur.css?v=13.1"><link rel="stylesheet" href="style.css?v=13.1"><link rel="stylesheet" href="cartes.css?v=13.1"></head><body class="film" data-p="accueil">
 <canvas id="ville" aria-hidden="true"></canvas><div id="etiq"></div>
 <header><strong class="marque" aria-label="Portefeuille"><img src="img/logo.svg" alt="" width="36" height="34"><span>Portefeuille</span></strong><button class="exe" id="exe" data-a="finDemo" hidden><span class="lg">Exemple : </span>Mes vrais chiffres</button><span class="outils"><button class="vue" id="bVue" data-a="vue"></button><button class="rond carre" data-a="parler" id="bParler" aria-label="Parler à l’assistant"></button><button class="rond" data-a="reglages" aria-label="Réglages"><span>Réglages</span><img id="moi" src="img/pion.png" alt=""></button></span></header>
 <section id="hud" aria-label="Ce qu’il te reste"></section>
-<main class="app" id="app" tabindex="-1"></main>
+<div id="feuille"><main class="app" id="app" tabindex="-1"></main></div>
 <nav class="navi" id="tabbar" aria-label="Écrans"><button data-t="ops" data-a="onglet" data-x="ops">Achats</button><button data-t="factures" data-a="onglet" data-x="factures">Factures</button><button data-t="accueil" data-a="onglet" data-x="accueil">Accueil</button><button class="plus" data-a="ajouter" aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Ajouter</span></button><button data-t="epargne" data-a="onglet" data-x="epargne">Épargne</button><button data-t="evol" data-a="onglet" data-x="evol">Bilan</button></nav>
 <section id="ia" aria-label="Assistant" hidden><div class="iah"><b>Assistant</b><button class="ib" data-a="iaReg" aria-label="Droits de l’assistant" id="iaR"></button><button class="ib" data-a="iaFerme" aria-label="Fermer l’assistant" id="iaX"></button></div><div id="fil" role="log" aria-live="polite"></div><div id="idees"></div></section>
 <form id="dem" autocomplete="off"><label class="sr" for="dq">Demande à l’assistant</label><input id="dq" enterkeyhint="send" placeholder="Une question sur ton budget ?" maxlength="400"><button id="dEnv" aria-label="Envoyer"></button></form>
@@ -36,7 +36,7 @@
 <div class="ob" id="ob"><div class="in" id="obi"></div></div>
 <div class="ov" id="ov"><div class="modal" id="mod" role="dialog" aria-modal="true"></div></div>
 <div id="vol" aria-hidden="true"></div><div class="toast" id="toast" role="status"></div><div class="load" id="load"><div class="spin"></div></div>
-<script src="sons.js?v=13.0"></script><script src="coeur.js?v=13.0"></script><script src="appli.js?v=13.0"></script><script src="ia.js?v=13.0"></script><script>lancer();
+<script src="sons.js?v=13.1"></script><script src="coeur.js?v=13.1"></script><script src="appli.js?v=13.1"></script><script src="ia.js?v=13.1"></script><script>lancer();
 // une nouvelle version s'installe en entier avant de remplacer l'ancienne, puis on propose de recharger
 if ("serviceWorker" in navigator) {
   const avant = !!navigator.serviceWorker.controller;
